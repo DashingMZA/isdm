@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="isdm.core.TestHttpDownloadEdgeCases" time="18.053" tests="3" errors="0" skipped="0" failures="1" flakes="0">
+  <properties>
+    <property name="java.specification.version" value="25"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="C:\dev\appbuilddev\isdm\source\isdm-core\target\test-classes;C:\dev\appbuilddev\isdm\source\isdm-core\target\classes;C:\Users\donpely\.m2\repository\org\junit\jupiter\junit-jupiter\5.11.4\junit-jupiter-5.11.4.jar;C:\Users\donpely\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.11.4\junit-jupiter-api-5.11.4.jar;C:\Users\donpely\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\donpely\.m2\repository\org\junit\platform\junit-platform-commons\1.11.4\junit-platform-commons-1.11.4.jar;C:\Users\donpely\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\donpely\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.11.4\junit-jupiter-params-5.11.4.jar;C:\Users\donpely\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.11.4\junit-jupiter-engine-5.11.4.jar;C:\Users\donpely\.m2\repository\org\junit\platform\junit-platform-engine\1.11.4\junit-platform-engine-1.11.4.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-stdlib-jdk8\2.3.21\kotlin-stdlib-jdk8-2.3.21.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-stdlib\2.3.21\kotlin-stdlib-2.3.21.jar;C:\Users\donpely\.m2\repository\org\jetbrains\annotations\13.0\annotations-13.0.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-stdlib-jdk7\2.3.21\kotlin-stdlib-jdk7-2.3.21.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-test-junit5\2.3.21\kotlin-test-junit5-2.3.21.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-test\2.3.21\kotlin-test-2.3.21.jar;C:\Users\donpely\.m2\repository\org\junit\platform\junit-platform-launcher\1.10.1\junit-platform-launcher-1.10.1.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlinx\kotlinx-serialization-json\1.10.0\kotlinx-serialization-json-1.10.0.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlinx\kotlinx-serialization-json-jvm\1.10.0\kotlinx-serialization-json-jvm-1.10.0.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlinx\kotlinx-serialization-core-jvm\1.10.0\kotlinx-serialization-core-jvm-1.10.0.jar;C:\Users\donpely\.m2\repository\com\squareup\okhttp3\okhttp-jvm\5.5.1\okhttp-jvm-5.5.1.jar;C:\Users\donpely\.m2\repository\com\squareup\okio\okio-jvm\3.18.1\okio-jvm-3.18.1.jar;C:\Users\donpely\.m2\repository\org\conscrypt\conscrypt-openjdk-uber\2.7.0\conscrypt-openjdk-uber-2.7.0.jar;"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="Africa/Lagos"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="25"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.boot.library.path" value="C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot\bin"/>
+    <property name="sun.java.command" value="C:\Users\donpely\AppData\Local\Temp\surefire11689001958242187498\surefirebooter-20261128034919572_193.jar C:\Users\donpely\AppData\Local\Temp\surefire11689001958242187498 2026-11-28T03-49-19_038-jvmRun1 surefire-20261128034919572_191tmp surefire_26-20261128034919572_192tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="C:\dev\appbuilddev\isdm\source\isdm-core\target\test-classes;C:\dev\appbuilddev\isdm\source\isdm-core\target\classes;C:\Users\donpely\.m2\repository\org\junit\jupiter\junit-jupiter\5.11.4\junit-jupiter-5.11.4.jar;C:\Users\donpely\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.11.4\junit-jupiter-api-5.11.4.jar;C:\Users\donpely\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\donpely\.m2\repository\org\junit\platform\junit-platform-commons\1.11.4\junit-platform-commons-1.11.4.jar;C:\Users\donpely\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\donpely\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.11.4\junit-jupiter-params-5.11.4.jar;C:\Users\donpely\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.11.4\junit-jupiter-engine-5.11.4.jar;C:\Users\donpely\.m2\repository\org\junit\platform\junit-platform-engine\1.11.4\junit-platform-engine-1.11.4.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-stdlib-jdk8\2.3.21\kotlin-stdlib-jdk8-2.3.21.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-stdlib\2.3.21\kotlin-stdlib-2.3.21.jar;C:\Users\donpely\.m2\repository\org\jetbrains\annotations\13.0\annotations-13.0.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-stdlib-jdk7\2.3.21\kotlin-stdlib-jdk7-2.3.21.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-test-junit5\2.3.21\kotlin-test-junit5-2.3.21.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-test\2.3.21\kotlin-test-2.3.21.jar;C:\Users\donpely\.m2\repository\org\junit\platform\junit-platform-launcher\1.10.1\junit-platform-launcher-1.10.1.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlinx\kotlinx-serialization-json\1.10.0\kotlinx-serialization-json-1.10.0.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlinx\kotlinx-serialization-json-jvm\1.10.0\kotlinx-serialization-json-jvm-1.10.0.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlinx\kotlinx-serialization-core-jvm\1.10.0\kotlinx-serialization-core-jvm-1.10.0.jar;C:\Users\donpely\.m2\repository\com\squareup\okhttp3\okhttp-jvm\5.5.1\okhttp-jvm-5.5.1.jar;C:\Users\donpely\.m2\repository\com\squareup\okio\okio-jvm\3.18.1\okio-jvm-3.18.1.jar;C:\Users\donpely\.m2\repository\org\conscrypt\conscrypt-openjdk-uber\2.7.0\conscrypt-openjdk-uber-2.7.0.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\donpely"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-11-17"/>
+    <property name="java.home" value="C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="C:\dev\appbuilddev\isdm\source\isdm-core"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="C:\Users\donpely\AppData\Local\Temp\surefire11689001958242187498\surefirebooter-20261128034919572_193.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="25.0.5.1+2-LTS"/>
+    <property name="user.name" value="donpely"/>
+    <property name="stdout.encoding" value="Cp1252"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="skipTests" value="false"/>
+    <property name="java.vendor.version" value="Temurin-25.0.5.1+2"/>
+    <property name="localRepository" value="C:\Users\donpely\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="C:\Users\donpely\AppData\Local\Temp\"/>
+    <property name="java.version" value="25.0.5.1"/>
+    <property name="user.dir" value="C:\dev\appbuilddev\isdm\source\isdm-core"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="native.encoding" value="Cp1252"/>
+    <property name="java.library.path" value="C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Users\donpely\AppData\Local\Programs\@codebufffreebuff-desktop\resources\git\ucrt64\bin;C:\Users\donpely\AppData\Local\Programs\@codebufffreebuff-desktop\resources\git\usr\bin;C:\Users\donpely\bin;C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot\bin;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.5\bin\x64;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.5\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\dev\Python315\Scripts;C:\dev\Python315;C:\dev\Python314\Scripts;C:\dev\Python314;C:\dev\Python313\Scripts;C:\dev\Python313;C:\Program Files\Microsoft\jdk-21.0.12.101-hotspot\bin;C:\Python315\Scripts;C:\Python315;C:\Python314\Scripts;C:\Python314;C:\Python313\Scripts;C:\Python313;C:\Program Files\Microsoft MPI\Bin;C:\Program Files (x86)\VMware\VMware Workstation\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0;C:\Windows\System32\OpenSSH;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet;C:\Program Files\CMake\bin;C:\php;C:\ProgramData\ComposerSetup\bin;C:\Program Files\WindowsPowerShell\Scripts;C:\Users\donpely\AppData\Local\UniGetUI\Chocolatey\bin;C:\Program Files\Python311\Scripts;C:\Program Files\Python311;C:\Users\donpely\AppData\Roaming\Composer\vendor\bin;C:\Users\donpely\AppData\Local\Microsoft\WindowsApps;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0;C:\WINDOWS\System32\OpenSSH;C:\Program Files\Microsoft VS Code\bin;C:\Program Files\usbipd-win;C:\Program Files\Tailscale;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\Go\bin;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit;C:\dev\nodejs;C:\Program Files\Git\cmd;C:\Program Files\GitHub CLI;C:\Program Files\Git\usr\bin;C:\dev\laragon\bin\php\php-8.3.33-Win32-vs16-x64;C:\dev\laragon\bin\mysql\mysql-9.6.0-winx64\bin;C:\dev\redis;C:\Users\donpely\.cargo\bin;C:\Ruby34-x64\bin;C:\dev\bin;C:\Program Files (x86)\GnuWin32\bin;C:\Users\donpely\AppData\Local\Microsoft\WinGet\Packages\JernejSimoncic.Wget_Microsoft.Winget.Source_8wekyb3d8bbwe;C:\Program Files (x86)\cloudflared;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\NVIDIA Corporation\Nsight Compute 2026.4.0;C:\Program Files\PowerShell\7;C:\Users\donpely\AppData\Local\UniGetUI\Chocolatey\lib\maven\apache-maven-3.10.2\bin;C:\Users\donpely\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="Cp1252"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="25.0.5.1+2-LTS"/>
+    <property name="stdin.encoding" value="Cp1252"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="69.0"/>
+  </properties>
+  <testcase name="connectionDrop_midTransport_resumesAndCompletes" classname="isdm.core.TestHttpDownloadEdgeCases" time="5.558">
+    <system-out><![CDATA[[ ISDM ] Shared TLS context: SunJSSE
+[ main ] Unable to load saved download state, starting new download: 30
+[ Thread-4 ] -9085810925435487766 Allocating buffer
+[ Thread-4 ] RequestData(url=http://127.0.0.1:15896/drop, offset=0, downloaded=0, length=0, firstRequest=true)
+[ ISDM ] No length for chunk, using offset only
+[ Thread-4 ] start: 0, end: null
+[ ISDM ] Chunk: -9085810925435487766 - Connecting to url http://127.0.0.1:15896/drop
+[ Thread-4 ] Range(start=0, end=null)
+[ ISDM ] Chunk connected -9085810925435487766
+[ ISDM ] copyDataWithLength
+[ ISDM ] Temp file created with size 524288
+[ ISDM ] Error reading data for chunk  -9085810925435487766
+[ ISDM ] Retrying download for chunk -9085810925435487766 from copy data
+[ ISDM ] Retry after sleep -9085810925435487766
+[ Thread-4 ] RequestData(url=http://127.0.0.1:15896/drop, offset=0, downloaded=0, length=524288, firstRequest=false)
+[ Thread-4 ] start: 0, end: 524288
+[ ISDM ] Chunk: -9085810925435487766 - Connecting to url http://127.0.0.1:15896/drop
+[ Thread-4 ] Range(start=0, end=524287)
+[ ISDM ] Chunk connected -9085810925435487766
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -9085810925435487766
+[ ISDM ] Chunk -9085810925435487766 copy_data done
+[ ISDM ] All chunks downloaded
+[ ISDM ] Move file success: - Success(fileName=out-30.bin, outputDir=C:\Users\donpely\AppData\Local\Temp\xdm-http-test9650930107907868078\out)
+[ Thread-4 ] Time taken 5.14 sec
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+]]></system-out>
+  </testcase>
+  <testcase name="speedLimit_isRespectedOnPlainDownload" classname="isdm.core.TestHttpDownloadEdgeCases" time="2.204">
+    <failure message="expected throttled download, took only 1957ms ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: expected throttled download, took only 1957ms ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at isdm.core.TestHttpDownloadEdgeCases.speedLimit_isRespectedOnPlainDownload(TestHttpDownloadEdgeCases.kt:70)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+]]></failure>
+    <system-out><![CDATA[[ main ] Unable to load saved download state, starting new download: 33
+[ Thread-13 ] 7683022405806572304 Allocating buffer
+[ Thread-13 ] RequestData(url=http://127.0.0.1:47067/limited, offset=0, downloaded=0, length=0, firstRequest=true)
+[ ISDM ] No length for chunk, using offset only
+[ Thread-13 ] start: 0, end: null
+[ ISDM ] Chunk: 7683022405806572304 - Connecting to url http://127.0.0.1:47067/limited
+[ Thread-13 ] Range(start=0, end=null)
+[ ISDM ] Chunk connected 7683022405806572304
+[ ISDM ] Max chunk found: 7683022405806572304 with length 2097152
+[ ISDM ] Splitting chunk 7683022405806572304 into 1048576 and 1048576
+[ Thread-14 ] -6846498247765665431 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-14 ] RequestData(url=http://127.0.0.1:47067/limited, offset=1048576, downloaded=0, length=1048576, firstRequest=false)
+[ Thread-14 ] start: 1048576, end: 2097152
+[ ISDM ] Chunk: -6846498247765665431 - Connecting to url http://127.0.0.1:47067/limited
+[ Thread-14 ] Range(start=1048576, end=2097151)
+[ ISDM ] Temp file created with size 2097152
+[ ISDM ] Max chunk found: -6846498247765665431 with length 1048576
+[ ISDM ] Splitting chunk -6846498247765665431 into 1572864 and 524288
+[ Thread-15 ] 8612029027481119496 Allocating buffer
+[ ISDM ] Chunk connected -6846498247765665431
+[ ISDM ] Max chunk found: 7683022405806572304 with length 983040
+[ ISDM ] Splitting chunk 7683022405806572304 into 557056 and 491520
+[ ISDM ] copyDataWithLength
+[ Thread-15 ] RequestData(url=http://127.0.0.1:47067/limited, offset=1572864, downloaded=0, length=524288, firstRequest=false)
+[ Thread-15 ] start: 1572864, end: 2097152
+[ ISDM ] Chunk: 8612029027481119496 - Connecting to url http://127.0.0.1:47067/limited
+[ Thread-15 ] Range(start=1572864, end=2097151)
+[ Thread-16 ] -1232320415124069934 Allocating buffer
+[ Thread-16 ] RequestData(url=http://127.0.0.1:47067/limited, offset=557056, downloaded=0, length=491520, firstRequest=false)
+[ Thread-16 ] start: 557056, end: 1048576
+[ ISDM ] Chunk: -1232320415124069934 - Connecting to url http://127.0.0.1:47067/limited
+[ Thread-16 ] Range(start=557056, end=1048575)
+[ ISDM ] Chunk connected 8612029027481119496
+[ ISDM ] copyDataWithLength
+[ ISDM ] Chunk connected -1232320415124069934
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 7683022405806572304
+[ ISDM ] Chunk 7683022405806572304 copy_data done
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -6846498247765665431
+[ ISDM ] Chunk -6846498247765665431 copy_data done
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 8612029027481119496
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -1232320415124069934
+[ ISDM ] Chunk -1232320415124069934 copy_data done
+[ ISDM ] Chunk 8612029027481119496 copy_data done
+[ ISDM ] All chunks downloaded
+[ ISDM ] Move file success: - Success(fileName=out-33.bin, outputDir=C:\Users\donpely\AppData\Local\Temp\xdm-http-test5887080705751677684\out)
+[ Thread-15 ] Time taken 1.955 sec
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+]]></system-out>
+  </testcase>
+  <testcase name="connectionDrop_everyEarlyAttemptDrops_stillCompletes" classname="isdm.core.TestHttpDownloadEdgeCases" time="10.271">
+    <system-out><![CDATA[[ main ] Unable to load saved download state, starting new download: 31
+[ Thread-24 ] 3553786540418554134 Allocating buffer
+[ Thread-24 ] RequestData(url=http://127.0.0.1:44177/dropx2, offset=0, downloaded=0, length=0, firstRequest=true)
+[ ISDM ] No length for chunk, using offset only
+[ Thread-24 ] start: 0, end: null
+[ ISDM ] Chunk: 3553786540418554134 - Connecting to url http://127.0.0.1:44177/dropx2
+[ Thread-24 ] Range(start=0, end=null)
+[ ISDM ] Chunk connected 3553786540418554134
+[ ISDM ] copyDataWithLength
+[ ISDM ] Temp file created with size 524288
+[ ISDM ] Error reading data for chunk  3553786540418554134
+[ ISDM ] Retrying download for chunk 3553786540418554134 from copy data
+[ ISDM ] Retry after sleep 3553786540418554134
+[ Thread-24 ] RequestData(url=http://127.0.0.1:44177/dropx2, offset=0, downloaded=0, length=524288, firstRequest=false)
+[ Thread-24 ] start: 0, end: 524288
+[ ISDM ] Chunk: 3553786540418554134 - Connecting to url http://127.0.0.1:44177/dropx2
+[ Thread-24 ] Range(start=0, end=524287)
+[ ISDM ] Chunk connected 3553786540418554134
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  3553786540418554134
+[ ISDM ] Retrying download for chunk 3553786540418554134 from copy data
+[ Thread-24 ] RequestData(url=http://127.0.0.1:44177/dropx2, offset=0, downloaded=57344, length=524288, firstRequest=false)
+[ Thread-24 ] start: 57344, end: 524288
+[ ISDM ] Chunk: 3553786540418554134 - Connecting to url http://127.0.0.1:44177/dropx2
+[ Thread-24 ] Range(start=57344, end=524287)
+[ ISDM ] Chunk connected 3553786540418554134
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 3553786540418554134
+[ ISDM ] Chunk 3553786540418554134 copy_data done
+[ ISDM ] All chunks downloaded
+[ ISDM ] Move file success: - Success(fileName=out-31.bin, outputDir=C:\Users\donpely\AppData\Local\Temp\xdm-http-test6577281119336384848\out)
+[ Thread-24 ] Time taken 10.033 sec
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+]]></system-out>
+  </testcase>
+</testsuite>

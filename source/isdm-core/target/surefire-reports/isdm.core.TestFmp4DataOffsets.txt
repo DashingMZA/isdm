@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: isdm.core.TestFmp4DataOffsets
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.103 s -- in isdm.core.TestFmp4DataOffsets

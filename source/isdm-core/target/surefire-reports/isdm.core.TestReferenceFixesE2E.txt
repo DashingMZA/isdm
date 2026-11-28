@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: isdm.core.TestReferenceFixesE2E
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 8, Time elapsed: 0.063 s -- in isdm.core.TestReferenceFixesE2E

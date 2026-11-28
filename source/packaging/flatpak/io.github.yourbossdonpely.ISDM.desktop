@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Internet Supreme Download Manager - ISDM
+GenericName=Download Manager
+Comment=Download accelerator and video downloader
+# Flatpak rewrites Exec on install to `flatpak run --command=isdm-app io.github.yourbossdonpely.ISDM %U`.
+Exec=isdm-app %U
+Icon=io.github.yourbossdonpely.ISDM
+Terminal=false
+Categories=Network;FileTransfer;
+Keywords=download;accelerator;video;hls;dash;
+MimeType=x-scheme-handler/isdm-app;x-scheme-handler/magnet;application/x-bittorrent;
+# Same reason as packaging/linux/isdm-app.desktop (PACKAGING.md 7.2).
+StartupNotify=false
+# X11 window class; under native Wayland the app id is the Flatpak ID (WaylandToolkit), matching this file's name.
+StartupWMClass=isdm-app-AppMain

@@ -1,0 +1,649 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="isdm.core.TestHttpConnectionLimit" time="3.679" tests="2" errors="0" skipped="0" failures="0" flakes="0">
+  <properties>
+    <property name="java.specification.version" value="25"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="C:\dev\appbuilddev\isdm\source\isdm-core\target\test-classes;C:\dev\appbuilddev\isdm\source\isdm-core\target\classes;C:\Users\donpely\.m2\repository\org\junit\jupiter\junit-jupiter\5.11.4\junit-jupiter-5.11.4.jar;C:\Users\donpely\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.11.4\junit-jupiter-api-5.11.4.jar;C:\Users\donpely\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\donpely\.m2\repository\org\junit\platform\junit-platform-commons\1.11.4\junit-platform-commons-1.11.4.jar;C:\Users\donpely\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\donpely\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.11.4\junit-jupiter-params-5.11.4.jar;C:\Users\donpely\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.11.4\junit-jupiter-engine-5.11.4.jar;C:\Users\donpely\.m2\repository\org\junit\platform\junit-platform-engine\1.11.4\junit-platform-engine-1.11.4.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-stdlib-jdk8\2.3.21\kotlin-stdlib-jdk8-2.3.21.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-stdlib\2.3.21\kotlin-stdlib-2.3.21.jar;C:\Users\donpely\.m2\repository\org\jetbrains\annotations\13.0\annotations-13.0.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-stdlib-jdk7\2.3.21\kotlin-stdlib-jdk7-2.3.21.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-test-junit5\2.3.21\kotlin-test-junit5-2.3.21.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-test\2.3.21\kotlin-test-2.3.21.jar;C:\Users\donpely\.m2\repository\org\junit\platform\junit-platform-launcher\1.10.1\junit-platform-launcher-1.10.1.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlinx\kotlinx-serialization-json\1.10.0\kotlinx-serialization-json-1.10.0.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlinx\kotlinx-serialization-json-jvm\1.10.0\kotlinx-serialization-json-jvm-1.10.0.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlinx\kotlinx-serialization-core-jvm\1.10.0\kotlinx-serialization-core-jvm-1.10.0.jar;C:\Users\donpely\.m2\repository\com\squareup\okhttp3\okhttp-jvm\5.5.1\okhttp-jvm-5.5.1.jar;C:\Users\donpely\.m2\repository\com\squareup\okio\okio-jvm\3.18.1\okio-jvm-3.18.1.jar;C:\Users\donpely\.m2\repository\org\conscrypt\conscrypt-openjdk-uber\2.7.0\conscrypt-openjdk-uber-2.7.0.jar;"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="Africa/Lagos"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="25"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.boot.library.path" value="C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot\bin"/>
+    <property name="sun.java.command" value="C:\Users\donpely\AppData\Local\Temp\surefire11689001958242187498\surefirebooter-20261128034919572_188.jar C:\Users\donpely\AppData\Local\Temp\surefire11689001958242187498 2026-11-28T03-49-19_038-jvmRun1 surefire-20261128034919572_186tmp surefire_25-20261128034919572_187tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="C:\dev\appbuilddev\isdm\source\isdm-core\target\test-classes;C:\dev\appbuilddev\isdm\source\isdm-core\target\classes;C:\Users\donpely\.m2\repository\org\junit\jupiter\junit-jupiter\5.11.4\junit-jupiter-5.11.4.jar;C:\Users\donpely\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.11.4\junit-jupiter-api-5.11.4.jar;C:\Users\donpely\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\donpely\.m2\repository\org\junit\platform\junit-platform-commons\1.11.4\junit-platform-commons-1.11.4.jar;C:\Users\donpely\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\donpely\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.11.4\junit-jupiter-params-5.11.4.jar;C:\Users\donpely\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.11.4\junit-jupiter-engine-5.11.4.jar;C:\Users\donpely\.m2\repository\org\junit\platform\junit-platform-engine\1.11.4\junit-platform-engine-1.11.4.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-stdlib-jdk8\2.3.21\kotlin-stdlib-jdk8-2.3.21.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-stdlib\2.3.21\kotlin-stdlib-2.3.21.jar;C:\Users\donpely\.m2\repository\org\jetbrains\annotations\13.0\annotations-13.0.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-stdlib-jdk7\2.3.21\kotlin-stdlib-jdk7-2.3.21.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-test-junit5\2.3.21\kotlin-test-junit5-2.3.21.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-test\2.3.21\kotlin-test-2.3.21.jar;C:\Users\donpely\.m2\repository\org\junit\platform\junit-platform-launcher\1.10.1\junit-platform-launcher-1.10.1.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlinx\kotlinx-serialization-json\1.10.0\kotlinx-serialization-json-1.10.0.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlinx\kotlinx-serialization-json-jvm\1.10.0\kotlinx-serialization-json-jvm-1.10.0.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlinx\kotlinx-serialization-core-jvm\1.10.0\kotlinx-serialization-core-jvm-1.10.0.jar;C:\Users\donpely\.m2\repository\com\squareup\okhttp3\okhttp-jvm\5.5.1\okhttp-jvm-5.5.1.jar;C:\Users\donpely\.m2\repository\com\squareup\okio\okio-jvm\3.18.1\okio-jvm-3.18.1.jar;C:\Users\donpely\.m2\repository\org\conscrypt\conscrypt-openjdk-uber\2.7.0\conscrypt-openjdk-uber-2.7.0.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\donpely"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-11-17"/>
+    <property name="java.home" value="C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="C:\dev\appbuilddev\isdm\source\isdm-core"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="C:\Users\donpely\AppData\Local\Temp\surefire11689001958242187498\surefirebooter-20261128034919572_188.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="25.0.5.1+2-LTS"/>
+    <property name="user.name" value="donpely"/>
+    <property name="stdout.encoding" value="Cp1252"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="skipTests" value="false"/>
+    <property name="java.vendor.version" value="Temurin-25.0.5.1+2"/>
+    <property name="localRepository" value="C:\Users\donpely\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="C:\Users\donpely\AppData\Local\Temp\"/>
+    <property name="java.version" value="25.0.5.1"/>
+    <property name="user.dir" value="C:\dev\appbuilddev\isdm\source\isdm-core"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="native.encoding" value="Cp1252"/>
+    <property name="java.library.path" value="C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Users\donpely\AppData\Local\Programs\@codebufffreebuff-desktop\resources\git\ucrt64\bin;C:\Users\donpely\AppData\Local\Programs\@codebufffreebuff-desktop\resources\git\usr\bin;C:\Users\donpely\bin;C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot\bin;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.5\bin\x64;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.5\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\dev\Python315\Scripts;C:\dev\Python315;C:\dev\Python314\Scripts;C:\dev\Python314;C:\dev\Python313\Scripts;C:\dev\Python313;C:\Program Files\Microsoft\jdk-21.0.12.101-hotspot\bin;C:\Python315\Scripts;C:\Python315;C:\Python314\Scripts;C:\Python314;C:\Python313\Scripts;C:\Python313;C:\Program Files\Microsoft MPI\Bin;C:\Program Files (x86)\VMware\VMware Workstation\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0;C:\Windows\System32\OpenSSH;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet;C:\Program Files\CMake\bin;C:\php;C:\ProgramData\ComposerSetup\bin;C:\Program Files\WindowsPowerShell\Scripts;C:\Users\donpely\AppData\Local\UniGetUI\Chocolatey\bin;C:\Program Files\Python311\Scripts;C:\Program Files\Python311;C:\Users\donpely\AppData\Roaming\Composer\vendor\bin;C:\Users\donpely\AppData\Local\Microsoft\WindowsApps;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0;C:\WINDOWS\System32\OpenSSH;C:\Program Files\Microsoft VS Code\bin;C:\Program Files\usbipd-win;C:\Program Files\Tailscale;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\Go\bin;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit;C:\dev\nodejs;C:\Program Files\Git\cmd;C:\Program Files\GitHub CLI;C:\Program Files\Git\usr\bin;C:\dev\laragon\bin\php\php-8.3.33-Win32-vs16-x64;C:\dev\laragon\bin\mysql\mysql-9.6.0-winx64\bin;C:\dev\redis;C:\Users\donpely\.cargo\bin;C:\Ruby34-x64\bin;C:\dev\bin;C:\Program Files (x86)\GnuWin32\bin;C:\Users\donpely\AppData\Local\Microsoft\WinGet\Packages\JernejSimoncic.Wget_Microsoft.Winget.Source_8wekyb3d8bbwe;C:\Program Files (x86)\cloudflared;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\NVIDIA Corporation\Nsight Compute 2026.4.0;C:\Program Files\PowerShell\7;C:\Users\donpely\AppData\Local\UniGetUI\Chocolatey\lib\maven\apache-maven-3.10.2\bin;C:\Users\donpely\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="Cp1252"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="25.0.5.1+2-LTS"/>
+    <property name="stdin.encoding" value="Cp1252"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="69.0"/>
+  </properties>
+  <testcase name="forbiddenBeyondServerLimit_completesIntact" classname="isdm.core.TestHttpConnectionLimit" time="1.445">
+    <system-out><![CDATA[[ ISDM ] Shared TLS context: SunJSSE
+[ main ] Unable to load saved download state, starting new download: 501
+[ Thread-3 ] -3625635342647174398 Allocating buffer
+[ Thread-3 ] RequestData(url=http://127.0.0.1:3292/limit403, offset=0, downloaded=0, length=0, firstRequest=true)
+[ ISDM ] No length for chunk, using offset only
+[ Thread-3 ] start: 0, end: null
+[ ISDM ] Chunk: -3625635342647174398 - Connecting to url http://127.0.0.1:3292/limit403
+[ Thread-3 ] Range(start=0, end=null)
+[ ISDM ] Chunk connected -3625635342647174398
+[ ISDM ] Max chunk found: -3625635342647174398 with length 6292233
+[ ISDM ] Splitting chunk -3625635342647174398 into 3146117 and 3146116
+[ Thread-4 ] -8534333351936212113 Allocating buffer
+[ Thread-4 ] RequestData(url=http://127.0.0.1:3292/limit403, offset=3146117, downloaded=0, length=3146116, firstRequest=false)
+[ ISDM ] copyDataWithLength
+[ Thread-4 ] start: 3146117, end: 6292233
+[ ISDM ] Chunk: -8534333351936212113 - Connecting to url http://127.0.0.1:3292/limit403
+[ Thread-4 ] Range(start=3146117, end=6292232)
+[ ISDM ] Temp file created with size 6292233
+[ ISDM ] Chunk connected -8534333351936212113
+[ ISDM ] Max chunk found: -3625635342647174398 with length 3146117
+[ ISDM ] Splitting chunk -3625635342647174398 into 1573059 and 1573058
+[ ISDM ] copyDataWithLength
+[ Thread-5 ] -7535209366225276335 Allocating buffer
+[ Thread-5 ] RequestData(url=http://127.0.0.1:3292/limit403, offset=1573059, downloaded=0, length=1573058, firstRequest=false)
+[ Thread-5 ] start: 1573059, end: 3146117
+[ ISDM ] Chunk: -7535209366225276335 - Connecting to url http://127.0.0.1:3292/limit403
+[ Thread-5 ] Range(start=1573059, end=3146116)
+[ ISDM ] Chunk connected -7535209366225276335
+[ ISDM ] Max chunk found: -8534333351936212113 with length 3146116
+[ ISDM ] Splitting chunk -8534333351936212113 into 4719175 and 1573058
+[ ISDM ] copyDataWithLength
+[ ISDM ] Max chunk found: -8534333351936212113 with length 1573058
+[ ISDM ] Splitting chunk -8534333351936212113 into 3932646 and 786529
+[ Thread-6 ] -7830245357938900195 Allocating buffer
+[ Thread-6 ] RequestData(url=http://127.0.0.1:3292/limit403, offset=4719175, downloaded=0, length=1573058, firstRequest=false)
+[ Thread-7 ] 4299735261440975396 Allocating buffer
+[ Thread-6 ] start: 4719175, end: 6292233
+[ ISDM ] Chunk: -7830245357938900195 - Connecting to url http://127.0.0.1:3292/limit403
+[ Thread-6 ] Range(start=4719175, end=6292232)
+[ Thread-7 ] RequestData(url=http://127.0.0.1:3292/limit403, offset=3932646, downloaded=0, length=786529, firstRequest=false)
+[ Thread-7 ] start: 3932646, end: 4719175
+[ ISDM ] Chunk: 4299735261440975396 - Connecting to url http://127.0.0.1:3292/limit403
+[ Thread-7 ] Range(start=3932646, end=4719174)
+[ Thread-7 ] HTTP 403 127.0.0.1
+Date: Sat, 28 Nov 2026 02:50:06 GMT
+Content-length: 0
+[ Thread-6 ] HTTP 403 127.0.0.1
+Date: Sat, 28 Nov 2026 02:50:06 GMT
+Content-length: 0
+[ ISDM ] Chunk: 4299735261440975396 - link refused with 403 after partial download
+[ ISDM ] Chunk: -7830245357938900195 - link refused with 403 after partial download
+[ ISDM ] Chunk 4299735261440975396 refused while the download is receiving data: server limit, waiting
+[ ISDM ] Chunk -7830245357938900195 refused while the download is receiving data: server limit, waiting
+[ ISDM ] Chunk found for takeover: 4299735261440975396
+[ ISDM ] Takeover chunk 4299735261440975396 with Chunk(id=-8534333351936212113, offset=3146117, length=786529, downloaded=786529, status=Downloading, fileHandle=isdm.core.storage.PositionalView@fdb2eab, lastTakeOver=0, synced=0, response=isdm.core.network.http.HttpResponseImpl@64cd08dd)
+[ ISDM ] Chunk 4299735261440975396 removed with len 786529
+[ ISDM ] Max chunk found: -7830245357938900195 with length 1573058
+[ ISDM ] Splitting chunk -7830245357938900195 into 5505704 and 786529
+[ Thread-8 ] -6057195025671411857 Allocating buffer
+[ ISDM ] Takeover done, length increased for chunk -8534333351936212113
+[ Thread-8 ] RequestData(url=http://127.0.0.1:3292/limit403, offset=5505704, downloaded=0, length=786529, firstRequest=false)
+[ Thread-8 ] start: 5505704, end: 6292233
+[ ISDM ] Chunk: -6057195025671411857 - Connecting to url http://127.0.0.1:3292/limit403
+[ Thread-6 ] RequestData(url=http://127.0.0.1:3292/limit403, offset=4719175, downloaded=0, length=786529, firstRequest=false)
+[ Thread-8 ] Range(start=5505704, end=6292232)
+[ Thread-6 ] start: 4719175, end: 5505704
+[ ISDM ] Chunk: -7830245357938900195 - Connecting to url http://127.0.0.1:3292/limit403
+[ Thread-6 ] Range(start=4719175, end=5505703)
+[ Thread-6 ] HTTP 403 127.0.0.1
+Date: Sat, 28 Nov 2026 02:50:07 GMT
+Content-length: 0
+[ ISDM ] Chunk: -7830245357938900195 - link refused with 403 after partial download
+[ ISDM ] Chunk -7830245357938900195 refused while the download is receiving data: server limit, waiting
+[ Thread-8 ] HTTP 403 127.0.0.1
+Date: Sat, 28 Nov 2026 02:50:07 GMT
+Content-length: 0
+[ ISDM ] Chunk: -6057195025671411857 - link refused with 403 after partial download
+[ ISDM ] Chunk -6057195025671411857 refused while the download is receiving data: server limit, waiting
+[ Thread-8 ] RequestData(url=http://127.0.0.1:3292/limit403, offset=5505704, downloaded=0, length=786529, firstRequest=false)
+[ Thread-8 ] start: 5505704, end: 6292233
+[ ISDM ] Chunk: -6057195025671411857 - Connecting to url http://127.0.0.1:3292/limit403
+[ Thread-8 ] Range(start=5505704, end=6292232)
+[ Thread-8 ] HTTP 403 127.0.0.1
+Date: Sat, 28 Nov 2026 02:50:07 GMT
+Content-length: 0
+[ ISDM ] Chunk: -6057195025671411857 - link refused with 403 after partial download
+[ ISDM ] Chunk -6057195025671411857 refused while the download is receiving data: server limit, waiting
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -3625635342647174398
+[ ISDM ] Chunk -3625635342647174398 copy_data done
+[ ISDM ] Max chunk found: -7830245357938900195 with length 786529
+[ ISDM ] Splitting chunk -7830245357938900195 into 5112440 and 393264
+[ Thread-9 ] 1893605863641922778 Allocating buffer
+[ Thread-9 ] RequestData(url=http://127.0.0.1:3292/limit403, offset=5112440, downloaded=0, length=393264, firstRequest=false)
+[ Thread-9 ] start: 5112440, end: 5505704
+[ ISDM ] Chunk: 1893605863641922778 - Connecting to url http://127.0.0.1:3292/limit403
+[ Thread-9 ] Range(start=5112440, end=5505703)
+[ Thread-9 ] HTTP 403 127.0.0.1
+Date: Sat, 28 Nov 2026 02:50:07 GMT
+Content-length: 0
+[ ISDM ] Chunk: 1893605863641922778 - link refused with 403 after partial download
+[ ISDM ] Chunk 1893605863641922778 refused while the download is receiving data: server limit, waiting
+[ ISDM ] Chunk found for takeover: -7830245357938900195
+[ ISDM ] Takeover chunk -7830245357938900195 with Chunk(id=-8534333351936212113, offset=3146117, length=1573058, downloaded=1573058, status=Downloading, fileHandle=isdm.core.storage.PositionalView@fdb2eab, lastTakeOver=1795834207027, synced=0, response=isdm.core.network.http.HttpResponseImpl@64cd08dd)
+[ ISDM ] Chunk -7830245357938900195 removed with len 393265
+[ ISDM ] Max chunk found: -6057195025671411857 with length 786529
+[ ISDM ] Splitting chunk -6057195025671411857 into 5898969 and 393264
+[ Thread-10 ] -6230706631998283760 Allocating buffer
+[ ISDM ] Takeover done, length increased for chunk -8534333351936212113
+[ Thread-10 ] RequestData(url=http://127.0.0.1:3292/limit403, offset=5898969, downloaded=0, length=393264, firstRequest=false)
+[ Thread-10 ] start: 5898969, end: 6292233
+[ ISDM ] Chunk: -6230706631998283760 - Connecting to url http://127.0.0.1:3292/limit403
+[ Thread-10 ] Range(start=5898969, end=6292232)
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -7535209366225276335
+[ ISDM ] Chunk -7535209366225276335 copy_data done
+[ ISDM ] Max chunk found: -6057195025671411857 with length 393265
+[ ISDM ] Splitting chunk -6057195025671411857 into 5702337 and 196632
+[ Thread-10 ] HTTP 403 127.0.0.1
+Date: Sat, 28 Nov 2026 02:50:07 GMT
+Content-length: 0
+[ ISDM ] Chunk: -6230706631998283760 - link refused with 403 after partial download
+[ ISDM ] Chunk -6230706631998283760 refused while the download is receiving data: server limit, waiting
+[ Thread-11 ] 6616406173764729046 Allocating buffer
+[ Thread-11 ] RequestData(url=http://127.0.0.1:3292/limit403, offset=5702337, downloaded=0, length=196632, firstRequest=false)
+[ Thread-11 ] start: 5702337, end: 5898969
+[ ISDM ] Chunk: 6616406173764729046 - Connecting to url http://127.0.0.1:3292/limit403
+[ Thread-11 ] Range(start=5702337, end=5898968)
+[ ISDM ] Chunk connected 6616406173764729046
+[ ISDM ] Max chunk found: 1893605863641922778 with length 393264
+[ ISDM ] Splitting chunk 1893605863641922778 into 5309072 and 196632
+[ ISDM ] copyDataWithLength
+[ Thread-12 ] -8248916856372219352 Allocating buffer
+[ Thread-12 ] RequestData(url=http://127.0.0.1:3292/limit403, offset=5309072, downloaded=0, length=196632, firstRequest=false)
+[ Thread-12 ] start: 5309072, end: 5505704
+[ ISDM ] Chunk: -8248916856372219352 - Connecting to url http://127.0.0.1:3292/limit403
+[ Thread-12 ] Range(start=5309072, end=5505703)
+[ Thread-12 ] HTTP 403 127.0.0.1
+Date: Sat, 28 Nov 2026 02:50:07 GMT
+Content-length: 0
+[ ISDM ] Chunk: -8248916856372219352 - link refused with 403 after partial download
+[ ISDM ] Chunk -8248916856372219352 refused while the download is receiving data: server limit, waiting
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 6616406173764729046
+[ ISDM ] Chunk 6616406173764729046 copy_data done
+[ ISDM ] Max chunk found: -6230706631998283760 with length 393264
+[ ISDM ] Splitting chunk -6230706631998283760 into 6095601 and 196632
+[ Thread-13 ] -2459291935001781506 Allocating buffer
+[ Thread-13 ] RequestData(url=http://127.0.0.1:3292/limit403, offset=6095601, downloaded=0, length=196632, firstRequest=false)
+[ Thread-13 ] start: 6095601, end: 6292233
+[ ISDM ] Chunk: -2459291935001781506 - Connecting to url http://127.0.0.1:3292/limit403
+[ Thread-13 ] Range(start=6095601, end=6292232)
+[ ISDM ] Chunk connected -2459291935001781506
+[ ISDM ] Starting a tail racer for chunk -6057195025671411857
+[ ISDM ] Starting a tail racer for chunk 1893605863641922778
+[ ISDM ] copyDataWithLength
+[ ISDM ] Chunk found for takeover: 1893605863641922778
+[ ISDM ] Takeover chunk 1893605863641922778 with Chunk(id=-8534333351936212113, offset=3146117, length=1966323, downloaded=1966323, status=Downloading, fileHandle=isdm.core.storage.PositionalView@fdb2eab, lastTakeOver=1795834207289, synced=0, response=isdm.core.network.http.HttpResponseImpl@64cd08dd)
+[ ISDM ] Chunk 1893605863641922778 removed with len 196632
+[ ISDM ] Starting a tail racer for chunk -8534333351936212113
+[ ISDM ] Takeover done, length increased for chunk -8534333351936212113
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -2459291935001781506
+[ ISDM ] Chunk -2459291935001781506 copy_data done
+[ ISDM ] Starting a tail racer for chunk -8248916856372219352
+[ ISDM ] Chunk found for takeover: -8248916856372219352
+[ ISDM ] Takeover chunk -8248916856372219352 with Chunk(id=-8534333351936212113, offset=3146117, length=2162955, downloaded=2162955, status=Downloading, fileHandle=isdm.core.storage.PositionalView@fdb2eab, lastTakeOver=1795834207423, synced=0, response=isdm.core.network.http.HttpResponseImpl@64cd08dd)
+[ ISDM ] Chunk -8248916856372219352 removed with len 196632
+[ ISDM ] Starting a tail racer for chunk -6230706631998283760
+[ ISDM ] Takeover done, length increased for chunk -8534333351936212113
+[ Thread-10 ] RequestData(url=http://127.0.0.1:3292/limit403, offset=5898969, downloaded=0, length=196632, firstRequest=false)
+[ Thread-10 ] start: 5898969, end: 6095601
+[ ISDM ] Chunk: -6230706631998283760 - Connecting to url http://127.0.0.1:3292/limit403
+[ Thread-10 ] Range(start=5898969, end=6095600)
+[ ISDM ] Chunk connected -6230706631998283760
+[ ISDM ] copyDataWithLength
+[ ISDM ] Chunk found for takeover: -6057195025671411857
+[ ISDM ] Takeover chunk -6057195025671411857 with Chunk(id=-8534333351936212113, offset=3146117, length=2359587, downloaded=2359587, status=Downloading, fileHandle=isdm.core.storage.PositionalView@fdb2eab, lastTakeOver=1795834207489, synced=0, response=isdm.core.network.http.HttpResponseImpl@64cd08dd)
+[ ISDM ] Chunk -6057195025671411857 removed with len 196633
+[ ISDM ] Takeover done, length increased for chunk -8534333351936212113
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -6230706631998283760
+[ ISDM ] Chunk -6230706631998283760 copy_data done
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -8534333351936212113
+[ ISDM ] Chunk -8534333351936212113 copy_data done
+[ ISDM ] All chunks downloaded
+[ ISDM ] Move file success: - Success(fileName=out-501.bin, outputDir=C:\Users\donpely\AppData\Local\Temp\xdm-http-test15402729988741571002\out)
+[ Thread-4 ] Time taken 0.998 sec
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+]]></system-out>
+  </testcase>
+  <testcase name="forbiddenBeyondServerLimit_resumeCompletesIntact" classname="isdm.core.TestHttpConnectionLimit" time="2.216">
+    <system-out><![CDATA[[ main ] Unable to load saved download state, starting new download: 502
+[ Thread-20 ] 8868285217688747124 Allocating buffer
+[ Thread-20 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=0, downloaded=0, length=0, firstRequest=true)
+[ ISDM ] No length for chunk, using offset only
+[ Thread-20 ] start: 0, end: null
+[ ISDM ] Chunk: 8868285217688747124 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-20 ] Range(start=0, end=null)
+[ ISDM ] Chunk connected 8868285217688747124
+[ ISDM ] Max chunk found: 8868285217688747124 with length 6291555
+[ ISDM ] Splitting chunk 8868285217688747124 into 3145778 and 3145777
+[ Thread-21 ] 7133807421486188801 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-21 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=3145778, downloaded=0, length=3145777, firstRequest=false)
+[ Thread-21 ] start: 3145778, end: 6291555
+[ ISDM ] Chunk: 7133807421486188801 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-21 ] Range(start=3145778, end=6291554)
+[ ISDM ] Temp file created with size 6291555
+[ ISDM ] Max chunk found: 7133807421486188801 with length 3145777
+[ ISDM ] Splitting chunk 7133807421486188801 into 4718667 and 1572888
+[ ISDM ] Chunk connected 7133807421486188801
+[ ISDM ] Max chunk found: 8868285217688747124 with length 3080242
+[ ISDM ] Splitting chunk 8868285217688747124 into 1605657 and 1540121
+[ Thread-22 ] 1052335532021008090 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-22 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=4718667, downloaded=0, length=1572888, firstRequest=false)
+[ Thread-22 ] start: 4718667, end: 6291555
+[ ISDM ] Chunk: 1052335532021008090 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-22 ] Range(start=4718667, end=6291554)
+[ Thread-23 ] 1453390251975215934 Allocating buffer
+[ Thread-23 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=1605657, downloaded=0, length=1540121, firstRequest=false)
+[ Thread-23 ] start: 1605657, end: 3145778
+[ ISDM ] Chunk: 1453390251975215934 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-23 ] Range(start=1605657, end=3145777)
+[ Thread-23 ] HTTP 403 127.0.0.1
+Date: Sat, 28 Nov 2026 02:50:07 GMT
+Content-length: 0
+[ ISDM ] Chunk connected 1052335532021008090
+[ ISDM ] Chunk: 1453390251975215934 - link refused with 403 after partial download
+[ ISDM ] Max chunk found: 1052335532021008090 with length 1572888
+[ ISDM ] Splitting chunk 1052335532021008090 into 5505111 and 786444
+[ ISDM ] copyDataWithLength
+[ ISDM ] Chunk 1453390251975215934 refused while the download is receiving data: server limit, waiting
+[ Thread-24 ] -5530845490859512409 Allocating buffer
+[ Thread-24 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=5505111, downloaded=0, length=786444, firstRequest=false)
+[ Thread-24 ] start: 5505111, end: 6291555
+[ ISDM ] Chunk: -5530845490859512409 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-24 ] Range(start=5505111, end=6291554)
+[ Thread-24 ] HTTP 403 127.0.0.1
+Date: Sat, 28 Nov 2026 02:50:07 GMT
+Content-length: 0
+[ ISDM ] Chunk: -5530845490859512409 - link refused with 403 after partial download
+[ ISDM ] Chunk -5530845490859512409 refused while the download is receiving data: server limit, waiting
+[ Thread-20 ] Chunk cancelled: 8868285217688747124
+[ Thread-22 ] Chunk cancelled: 1052335532021008090
+[ ISDM ] Chunk 8868285217688747124 cancelled during copy_data
+[ ISDM ] Chunk 1052335532021008090 cancelled during copy_data
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ Thread-21 ] Chunk cancelled: 7133807421486188801
+[ ISDM ] Chunk 7133807421486188801 cancelled during copy_data
+[ ISDM ] Restored state for download 502
+[ Thread-28 ] 8868285217688747124 Allocating buffer
+[ Thread-31 ] 1052335532021008090 Allocating buffer
+[ Thread-30 ] 7133807421486188801 Allocating buffer
+[ Thread-29 ] 1453390251975215934 Allocating buffer
+[ Thread-29 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=1605657, downloaded=0, length=1540121, firstRequest=false)
+[ Thread-30 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=3145778, downloaded=393216, length=1572889, firstRequest=false)
+[ Thread-30 ] start: 3538994, end: 4718667
+[ ISDM ] Chunk: 7133807421486188801 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-30 ] Range(start=3538994, end=4718666)
+[ Thread-28 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=0, downloaded=393216, length=1605657, firstRequest=false)
+[ Thread-31 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=4718667, downloaded=327680, length=786444, firstRequest=false)
+[ Thread-31 ] start: 5046347, end: 5505111
+[ ISDM ] Chunk: 1052335532021008090 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-31 ] Range(start=5046347, end=5505110)
+[ Thread-28 ] start: 393216, end: 1605657
+[ Thread-29 ] start: 1605657, end: 3145778
+[ ISDM ] Chunk: 1453390251975215934 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-29 ] Range(start=1605657, end=3145777)
+[ ISDM ] Chunk: 8868285217688747124 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-28 ] Range(start=393216, end=1605656)
+[ Thread-32 ] -5530845490859512409 Allocating buffer
+[ Thread-32 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=5505111, downloaded=0, length=786444, firstRequest=false)
+[ Thread-32 ] start: 5505111, end: 6291555
+[ ISDM ] Chunk: -5530845490859512409 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-32 ] Range(start=5505111, end=6291554)
+[ ISDM ] Chunk connected 7133807421486188801
+[ Thread-32 ] HTTP 403 127.0.0.1
+Date: Sat, 28 Nov 2026 02:50:08 GMT
+Content-length: 0
+[ ISDM ] Chunk: -5530845490859512409 - link refused with 403 after partial download
+[ ISDM ] Max chunk found: 1453390251975215934 with length 1540121
+[ ISDM ] Splitting chunk 1453390251975215934 into 2375718 and 770060
+[ Thread-31 ] HTTP 403 127.0.0.1
+Date: Sat, 28 Nov 2026 02:50:08 GMT
+Content-length: 0
+[ ISDM ] Chunk: 1052335532021008090 - link refused with 403 after partial download
+[ ISDM ] copyDataWithLength
+[ ISDM ] Chunk -5530845490859512409 refused while the download is receiving data: server limit, waiting
+[ ISDM ] Chunk connected 8868285217688747124
+[ Thread-33 ] 4151942638144915782 Allocating buffer
+[ ISDM ] Temp file created already
+[ ISDM ] Chunk connected 1453390251975215934
+[ ISDM ] Chunk 1052335532021008090 refused while the download is receiving data: server limit, waiting
+[ ISDM ] Max chunk found: 8868285217688747124 with length 1212441
+[ ISDM ] Splitting chunk 8868285217688747124 into 999437 and 606220
+[ ISDM ] copyDataWithLength
+[ ISDM ] Max chunk found: 7133807421486188801 with length 1179673
+[ ISDM ] Splitting chunk 7133807421486188801 into 4128831 and 589836
+[ Thread-34 ] -1707602015570198711 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-33 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=2375718, downloaded=0, length=770060, firstRequest=false)
+[ Thread-33 ] start: 2375718, end: 3145778
+[ ISDM ] Chunk: 4151942638144915782 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-33 ] Range(start=2375718, end=3145777)
+[ Thread-35 ] -5953545089990814763 Allocating buffer
+[ Thread-35 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=4128831, downloaded=0, length=589836, firstRequest=false)
+[ Thread-35 ] start: 4128831, end: 4718667
+[ ISDM ] Chunk: -5953545089990814763 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-35 ] Range(start=4128831, end=4718666)
+[ Thread-34 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=999437, downloaded=0, length=606220, firstRequest=false)
+[ Thread-34 ] start: 999437, end: 1605657
+[ ISDM ] Chunk: -1707602015570198711 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-34 ] Range(start=999437, end=1605656)
+[ Thread-34 ] HTTP 403 127.0.0.1
+Date: Sat, 28 Nov 2026 02:50:08 GMT
+Content-length: 0
+[ ISDM ] Chunk: -1707602015570198711 - link refused with 403 after partial download
+[ ISDM ] Chunk -1707602015570198711 refused while the download is receiving data: server limit, waiting
+[ Thread-33 ] HTTP 403 127.0.0.1
+Date: Sat, 28 Nov 2026 02:50:08 GMT
+Content-length: 0
+[ ISDM ] Chunk: 4151942638144915782 - link refused with 403 after partial download
+[ ISDM ] Chunk 4151942638144915782 refused while the download is receiving data: server limit, waiting
+[ Thread-35 ] HTTP 403 127.0.0.1
+Date: Sat, 28 Nov 2026 02:50:08 GMT
+Content-length: 0
+[ ISDM ] Chunk: -5953545089990814763 - link refused with 403 after partial download
+[ ISDM ] Chunk -5953545089990814763 refused while the download is receiving data: server limit, waiting
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 7133807421486188801
+[ ISDM ] Chunk 7133807421486188801 copy_data done
+[ ISDM ] Max chunk found: -5530845490859512409 with length 786444
+[ ISDM ] Splitting chunk -5530845490859512409 into 5898333 and 393222
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 8868285217688747124
+[ Thread-36 ] -5049018460387629079 Allocating buffer
+[ ISDM ] Chunk 8868285217688747124 copy_data done
+[ ISDM ] Max chunk found: 4151942638144915782 with length 770060
+[ ISDM ] Splitting chunk 4151942638144915782 into 2760748 and 385030
+[ Thread-36 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=5898333, downloaded=0, length=393222, firstRequest=false)
+[ Thread-36 ] start: 5898333, end: 6291555
+[ ISDM ] Chunk: -5049018460387629079 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-36 ] Range(start=5898333, end=6291554)
+[ Thread-37 ] 1554233598241663364 Allocating buffer
+[ Thread-37 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=2760748, downloaded=0, length=385030, firstRequest=false)
+[ Thread-37 ] start: 2760748, end: 3145778
+[ ISDM ] Chunk: 1554233598241663364 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-37 ] Range(start=2760748, end=3145777)
+[ Thread-36 ] HTTP 403 127.0.0.1
+Date: Sat, 28 Nov 2026 02:50:08 GMT
+Content-length: 0
+[ ISDM ] Chunk: -5049018460387629079 - link refused with 403 after partial download
+[ ISDM ] Chunk -5049018460387629079 refused while the download is receiving data: server limit, waiting
+[ Thread-37 ] HTTP 403 127.0.0.1
+Date: Sat, 28 Nov 2026 02:50:08 GMT
+Content-length: 0
+[ ISDM ] Chunk: 1554233598241663364 - link refused with 403 after partial download
+[ ISDM ] Chunk 1554233598241663364 refused while the download is receiving data: server limit, waiting
+[ Thread-31 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=4718667, downloaded=327680, length=786444, firstRequest=false)
+[ Thread-31 ] start: 5046347, end: 5505111
+[ ISDM ] Chunk: 1052335532021008090 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-31 ] Range(start=5046347, end=5505110)
+[ Thread-31 ] HTTP 403 127.0.0.1
+Date: Sat, 28 Nov 2026 02:50:08 GMT
+Content-length: 0
+[ ISDM ] Chunk: 1052335532021008090 - link refused with 403 after partial download
+[ ISDM ] Chunk 1052335532021008090 refused while the download is receiving data: server limit, waiting
+[ Thread-35 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=4128831, downloaded=0, length=589836, firstRequest=false)
+[ Thread-35 ] start: 4128831, end: 4718667
+[ ISDM ] Chunk: -5953545089990814763 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-35 ] Range(start=4128831, end=4718666)
+[ Thread-35 ] HTTP 403 127.0.0.1
+Date: Sat, 28 Nov 2026 02:50:08 GMT
+Content-length: 0
+[ ISDM ] Chunk: -5953545089990814763 - link refused with 403 after partial download
+[ ISDM ] Chunk -5953545089990814763 refused while the download is receiving data: server limit, waiting
+[ Thread-34 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=999437, downloaded=0, length=606220, firstRequest=false)
+[ Thread-34 ] start: 999437, end: 1605657
+[ ISDM ] Chunk: -1707602015570198711 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-34 ] Range(start=999437, end=1605656)
+[ Thread-34 ] HTTP 403 127.0.0.1
+Date: Sat, 28 Nov 2026 02:50:08 GMT
+Content-length: 0
+[ ISDM ] Chunk: -1707602015570198711 - link refused with 403 after partial download
+[ ISDM ] Chunk -1707602015570198711 refused while the download is receiving data: server limit, waiting
+[ Thread-32 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=5505111, downloaded=0, length=393222, firstRequest=false)
+[ Thread-32 ] start: 5505111, end: 5898333
+[ ISDM ] Chunk: -5530845490859512409 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-32 ] Range(start=5505111, end=5898332)
+[ Thread-32 ] HTTP 403 127.0.0.1
+Date: Sat, 28 Nov 2026 02:50:08 GMT
+Content-length: 0
+[ ISDM ] Chunk: -5530845490859512409 - link refused with 403 after partial download
+[ ISDM ] Chunk -5530845490859512409 refused while the download is receiving data: server limit, waiting
+[ Thread-33 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=2375718, downloaded=0, length=385030, firstRequest=false)
+[ Thread-33 ] start: 2375718, end: 2760748
+[ ISDM ] Chunk: 4151942638144915782 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-33 ] Range(start=2375718, end=2760747)
+[ Thread-33 ] HTTP 403 127.0.0.1
+Date: Sat, 28 Nov 2026 02:50:08 GMT
+Content-length: 0
+[ ISDM ] Chunk: 4151942638144915782 - link refused with 403 after partial download
+[ ISDM ] Chunk 4151942638144915782 refused while the download is receiving data: server limit, waiting
+[ ISDM ] Chunk found for takeover: 4151942638144915782
+[ ISDM ] Takeover chunk 4151942638144915782 with Chunk(id=1453390251975215934, offset=1605657, length=770061, downloaded=770061, status=Downloading, fileHandle=isdm.core.storage.PositionalView@71c26340, lastTakeOver=0, synced=0, response=isdm.core.network.http.HttpResponseImpl@75fdf9a0)
+[ ISDM ] Chunk 4151942638144915782 removed with len 385030
+[ ISDM ] Max chunk found: -1707602015570198711 with length 606220
+[ ISDM ] Splitting chunk -1707602015570198711 into 1302547 and 303110
+[ Thread-38 ] 919658125915877834 Allocating buffer
+[ ISDM ] Takeover done, length increased for chunk 1453390251975215934
+[ Thread-38 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=1302547, downloaded=0, length=303110, firstRequest=false)
+[ Thread-38 ] start: 1302547, end: 1605657
+[ ISDM ] Chunk: 919658125915877834 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-38 ] Range(start=1302547, end=1605656)
+[ Thread-38 ] HTTP 403 127.0.0.1
+Date: Sat, 28 Nov 2026 02:50:08 GMT
+Content-length: 0
+[ ISDM ] Chunk: 919658125915877834 - link refused with 403 after partial download
+[ ISDM ] Chunk 919658125915877834 refused while the download is receiving data: server limit, waiting
+[ ISDM ] Chunk found for takeover: 1554233598241663364
+[ ISDM ] Takeover chunk 1554233598241663364 with Chunk(id=1453390251975215934, offset=1605657, length=1155091, downloaded=1155091, status=Downloading, fileHandle=isdm.core.storage.PositionalView@71c26340, lastTakeOver=1795834208372, synced=0, response=isdm.core.network.http.HttpResponseImpl@75fdf9a0)
+[ ISDM ] Chunk 1554233598241663364 removed with len 385030
+[ ISDM ] Max chunk found: -5953545089990814763 with length 589836
+[ ISDM ] Splitting chunk -5953545089990814763 into 4423749 and 294918
+[ Thread-39 ] -4775886841632483267 Allocating buffer
+[ ISDM ] Takeover done, length increased for chunk 1453390251975215934
+[ Thread-39 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=4423749, downloaded=0, length=294918, firstRequest=false)
+[ Thread-39 ] start: 4423749, end: 4718667
+[ ISDM ] Chunk: -4775886841632483267 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-39 ] Range(start=4423749, end=4718666)
+[ ISDM ] Chunk connected -4775886841632483267
+[ ISDM ] copyDataWithLength
+[ Thread-36 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=5898333, downloaded=0, length=393222, firstRequest=false)
+[ Thread-36 ] start: 5898333, end: 6291555
+[ ISDM ] Chunk: -5049018460387629079 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-36 ] Range(start=5898333, end=6291554)
+[ ISDM ] Chunk connected -5049018460387629079
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -4775886841632483267
+[ ISDM ] Chunk -4775886841632483267 copy_data done
+[ ISDM ] Max chunk found: 1052335532021008090 with length 458764
+[ ISDM ] Splitting chunk 1052335532021008090 into 5275729 and 229382
+[ Thread-38 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=1302547, downloaded=0, length=303110, firstRequest=false)
+[ Thread-38 ] start: 1302547, end: 1605657
+[ ISDM ] Chunk: 919658125915877834 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-38 ] Range(start=1302547, end=1605656)
+[ Thread-40 ] 5761447676501548383 Allocating buffer
+[ Thread-40 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=5275729, downloaded=0, length=229382, firstRequest=false)
+[ Thread-40 ] start: 5275729, end: 5505111
+[ ISDM ] Chunk: 5761447676501548383 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-40 ] Range(start=5275729, end=5505110)
+[ Thread-40 ] HTTP 403 127.0.0.1
+Date: Sat, 28 Nov 2026 02:50:08 GMT
+Content-length: 0
+[ ISDM ] Chunk: 5761447676501548383 - link refused with 403 after partial download
+[ ISDM ] Chunk 5761447676501548383 refused while the download is receiving data: server limit, waiting
+[ ISDM ] Chunk connected 919658125915877834
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 1453390251975215934
+[ ISDM ] Chunk 1453390251975215934 copy_data done
+[ ISDM ] Max chunk found: -5530845490859512409 with length 393222
+[ ISDM ] Splitting chunk -5530845490859512409 into 5701722 and 196611
+[ Thread-41 ] 7404124815735753638 Allocating buffer
+[ Thread-41 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=5701722, downloaded=0, length=196611, firstRequest=false)
+[ Thread-41 ] start: 5701722, end: 5898333
+[ ISDM ] Chunk: 7404124815735753638 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-41 ] Range(start=5701722, end=5898332)
+[ ISDM ] Chunk connected 7404124815735753638
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -5049018460387629079
+[ ISDM ] Chunk -5049018460387629079 copy_data done
+[ ISDM ] Max chunk found: -1707602015570198711 with length 303110
+[ ISDM ] Splitting chunk -1707602015570198711 into 1150992 and 151555
+[ Thread-42 ] 8069835049588941016 Allocating buffer
+[ Thread-42 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=1150992, downloaded=0, length=151555, firstRequest=false)
+[ Thread-42 ] start: 1150992, end: 1302547
+[ ISDM ] Chunk: 8069835049588941016 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-42 ] Range(start=1150992, end=1302546)
+[ ISDM ] Chunk connected 8069835049588941016
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 7404124815735753638
+[ ISDM ] Chunk 7404124815735753638 copy_data done
+[ ISDM ] Max chunk found: -5953545089990814763 with length 294918
+[ ISDM ] Splitting chunk -5953545089990814763 into 4276290 and 147459
+[ Thread-43 ] 3551190317694181787 Allocating buffer
+[ Thread-43 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=4276290, downloaded=0, length=147459, firstRequest=false)
+[ Thread-43 ] start: 4276290, end: 4423749
+[ ISDM ] Chunk: 3551190317694181787 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-43 ] Range(start=4276290, end=4423748)
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 919658125915877834
+[ ISDM ] Chunk 919658125915877834 copy_data done
+[ ISDM ] Starting a tail racer for chunk 1052335532021008090
+[ ISDM ] Chunk connected 3551190317694181787
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 8069835049588941016
+[ ISDM ] Chunk 8069835049588941016 copy_data done
+[ ISDM ] Starting a tail racer for chunk 5761447676501548383
+[ Thread-32 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=5505111, downloaded=0, length=196611, firstRequest=false)
+[ Thread-32 ] start: 5505111, end: 5701722
+[ ISDM ] Chunk: -5530845490859512409 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-32 ] Range(start=5505111, end=5701721)
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 3551190317694181787
+[ ISDM ] Chunk 3551190317694181787 copy_data done
+[ ISDM ] Starting a tail racer for chunk -5530845490859512409
+[ ISDM ] Chunk connected -5530845490859512409
+[ ISDM ] copyDataWithLength
+[ Thread-34 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=999437, downloaded=0, length=151555, firstRequest=false)
+[ Thread-34 ] start: 999437, end: 1150992
+[ ISDM ] Chunk: -1707602015570198711 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-34 ] Range(start=999437, end=1150991)
+[ ISDM ] Chunk connected -1707602015570198711
+[ ISDM ] copyDataWithLength
+[ Thread-31 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=4718667, downloaded=327680, length=557062, firstRequest=false)
+[ Thread-31 ] start: 5046347, end: 5275729
+[ ISDM ] Chunk: 1052335532021008090 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-31 ] Range(start=5046347, end=5275728)
+[ ISDM ] Chunk connected 1052335532021008090
+[ ISDM ] copyDataWithLength
+[ Thread-35 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=4128831, downloaded=0, length=147459, firstRequest=false)
+[ Thread-35 ] start: 4128831, end: 4276290
+[ ISDM ] Chunk: -5953545089990814763 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-35 ] Range(start=4128831, end=4276289)
+[ Thread-35 ] HTTP 403 127.0.0.1
+Date: Sat, 28 Nov 2026 02:50:08 GMT
+Content-length: 0
+[ ISDM ] Chunk: -5953545089990814763 - link refused with 403 after partial download
+[ ISDM ] Chunk -5953545089990814763 refused while the download is receiving data: server limit, waiting
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -5530845490859512409
+[ ISDM ] Chunk -5530845490859512409 copy_data done
+[ ISDM ] Starting a tail racer for chunk -5953545089990814763
+[ Thread-40 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=5275729, downloaded=0, length=229382, firstRequest=false)
+[ Thread-40 ] start: 5275729, end: 5505111
+[ ISDM ] Chunk: 5761447676501548383 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-40 ] Range(start=5275729, end=5505110)
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -1707602015570198711
+[ ISDM ] Chunk -1707602015570198711 copy_data done
+[ ISDM ] Chunk connected 5761447676501548383
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 1052335532021008090
+[ ISDM ] Chunk 1052335532021008090 copy_data done
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 5761447676501548383
+[ ISDM ] Chunk 5761447676501548383 copy_data done
+[ Thread-35 ] RequestData(url=http://127.0.0.1:15260/limit403-resume, offset=4128831, downloaded=0, length=147459, firstRequest=false)
+[ Thread-35 ] start: 4128831, end: 4276290
+[ ISDM ] Chunk: -5953545089990814763 - Connecting to url http://127.0.0.1:15260/limit403-resume
+[ Thread-35 ] Range(start=4128831, end=4276289)
+[ ISDM ] Chunk connected -5953545089990814763
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -5953545089990814763
+[ ISDM ] Chunk -5953545089990814763 copy_data done
+[ ISDM ] All chunks downloaded
+[ ISDM ] Move file success: - Success(fileName=out-502.bin, outputDir=C:\Users\donpely\AppData\Local\Temp\xdm-http-test122622510166141276\out)
+[ Thread-35 ] Time taken 1.759 sec
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Connection pool clean up.. triggering GC
+]]></system-out>
+  </testcase>
+</testsuite>

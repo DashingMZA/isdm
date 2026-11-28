@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: isdm.core.TestSubtitleTimingE2E
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 8, Time elapsed: 1.360 s -- in isdm.core.TestSubtitleTimingE2E

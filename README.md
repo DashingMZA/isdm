@@ -1,0 +1,97 @@
+<p align="center">
+  <img src="branding/isdm-gold-icon.jpg" height="120" alt="ISDM gold download icon"/>
+</p>
+
+<h1 align="center">Internet Supreme Download Manager (ISDM)</h1>
+
+<p align="center">
+  <b>Fast, resumable downloads with a premium gold + black UI — free and open-source forever.</b>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-gold?style=flat-square" alt="Platforms"/>
+  <img src="https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square" alt="GPL-3.0"/>
+  <img src="https://img.shields.io/badge/UI-gold%20%2B%20black-black?style=flat-square" alt="Gold UI"/>
+</p>
+
+> **Status:** Day 1 — project bootstrapped from `source/` . Gold redesign in progress.
+> Android / iOS apps come after desktop.
+
+## ✨ What is ISDM?
+
+ISDM is a desktop download manager for **Windows, macOS, and Linux**:
+
+- Multi-connection segmented downloads, resume, refresh expired links
+- Video grabber: HLS / DASH to MP4, torrents / magnet links, batch + bulk social downloads
+- Browser integration (Chrome / Firefox / Edge / Brave) over local-only `127.0.0.1`
+- Scheduler, queues, categories, checksum verify, antivirus hook, proxy + auth
+- **New premium UI:** gold-shine light theme + black-gold dark theme, multicolor category/file-type icons, gold selection highlight, gold download popups
+
+GPL does not mean "no one can sell it" — it means anyone who distributes it must also share source under the same license. That keeps ISDM free and open forever.
+
+## 🖼️ Icon
+
+Gold rounded-square, black interior, gold down-arrow with sparkles. Used for app, installers, README, and later mobile.
+
+- `branding/isdm-gold-icon.jpg` — canonical
+- `assets/icons/isdm-gold-icon.jpg` — app copy
+- `app-icon.jpg` / `isdm-icon.jpg` — original upload, kept for history
+
+## 📁 Layout
+
+```
+isdm/
+  source/          # upstream code we are rebranding (isdm-app, isdm-core, browser-extension, packaging)
+  branding/        # gold icon + theme specs
+  docs/GOLD-UI-PLAN.md
+  assets/icons/
+  README.md LICENSE ATTRIBUTION.md
+```
+
+## 🎨 Gold UI plan
+
+Full spec: [`docs/GOLD-UI-PLAN.md`](docs/GOLD-UI-PLAN.md)
+
+- Light: warm champagne gold surfaces, black text, gold selection `#D4A017` glow
+- Dark: rich black `#0E0D0B`, gold accents, shining gradient headers
+- Multicolor file-type tiles: zip, video, audio, docs, programs each get own color on gold base
+- Download dialog + progress + complete windows all gold/black, no dull grays
+
+Theme data lives in FlatLaf properties — see `branding/isdm-gold-light.properties` and `branding/isdm-gold-dark.properties` (drop-in for `source/isdm-app/src/main/resources/isdm/app/themes/`).
+
+## 🛠️ Build from source
+
+Requirements: JDK 25 (Maven toolchain) + Maven. Same as upstream.
+
+```bash
+# 1. Point Maven at JDK 25
+cp source/packaging/toolchains.sample.xml ~/.m2/toolchains.xml   # then edit jdkHome
+
+# 2. Build (fat jar)
+mvn -q -pl source/isdm-app -am package -f source/pom.xml
+
+# 3. Run
+java -jar source/isdm-app/target/isdm-app.jar
+```
+
+Packaging scripts (Windows / Linux / Flatpak / macOS) live in `source/packaging/`.
+
+## 📦 Releases
+
+No binaries yet. Release plan:
+
+- `v0.1.0-isdm` — rebrand + gold theme preview (Windows / macOS / Linux)
+- `v1.0.0` — first stable gold release with signed installers
+- Tags + GitHub Releases with images, checksums, notes
+
+## 🤝 Contributing + lawful use
+
+- Use ISDM only for content you own or are authorized to download. No DRM circumvention.
+- No analytics, no accounts. Data stays on your machine.
+- Issues / ideas welcome. Code PRs: keep the gold theme keys (`ISDM.*`) and run existing tests.
+
+## ⚖️ License
+
+GPL-3.0-or-later. See `LICENSE`. Original MIT notice preserved in `ATTRIBUTION.md`.
+
+<p align="center">Made for downloaders who like gold. 🏆</p>

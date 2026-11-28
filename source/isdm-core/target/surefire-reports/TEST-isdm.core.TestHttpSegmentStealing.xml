@@ -1,0 +1,2939 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="isdm.core.TestHttpSegmentStealing" time="159.943" tests="13" errors="0" skipped="0" failures="0" flakes="0">
+  <properties>
+    <property name="java.specification.version" value="25"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="C:\dev\appbuilddev\isdm\source\isdm-core\target\test-classes;C:\dev\appbuilddev\isdm\source\isdm-core\target\classes;C:\Users\donpely\.m2\repository\org\junit\jupiter\junit-jupiter\5.11.4\junit-jupiter-5.11.4.jar;C:\Users\donpely\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.11.4\junit-jupiter-api-5.11.4.jar;C:\Users\donpely\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\donpely\.m2\repository\org\junit\platform\junit-platform-commons\1.11.4\junit-platform-commons-1.11.4.jar;C:\Users\donpely\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\donpely\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.11.4\junit-jupiter-params-5.11.4.jar;C:\Users\donpely\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.11.4\junit-jupiter-engine-5.11.4.jar;C:\Users\donpely\.m2\repository\org\junit\platform\junit-platform-engine\1.11.4\junit-platform-engine-1.11.4.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-stdlib-jdk8\2.3.21\kotlin-stdlib-jdk8-2.3.21.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-stdlib\2.3.21\kotlin-stdlib-2.3.21.jar;C:\Users\donpely\.m2\repository\org\jetbrains\annotations\13.0\annotations-13.0.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-stdlib-jdk7\2.3.21\kotlin-stdlib-jdk7-2.3.21.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-test-junit5\2.3.21\kotlin-test-junit5-2.3.21.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-test\2.3.21\kotlin-test-2.3.21.jar;C:\Users\donpely\.m2\repository\org\junit\platform\junit-platform-launcher\1.10.1\junit-platform-launcher-1.10.1.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlinx\kotlinx-serialization-json\1.10.0\kotlinx-serialization-json-1.10.0.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlinx\kotlinx-serialization-json-jvm\1.10.0\kotlinx-serialization-json-jvm-1.10.0.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlinx\kotlinx-serialization-core-jvm\1.10.0\kotlinx-serialization-core-jvm-1.10.0.jar;C:\Users\donpely\.m2\repository\com\squareup\okhttp3\okhttp-jvm\5.5.1\okhttp-jvm-5.5.1.jar;C:\Users\donpely\.m2\repository\com\squareup\okio\okio-jvm\3.18.1\okio-jvm-3.18.1.jar;C:\Users\donpely\.m2\repository\org\conscrypt\conscrypt-openjdk-uber\2.7.0\conscrypt-openjdk-uber-2.7.0.jar;"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="Africa/Lagos"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="25"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.boot.library.path" value="C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot\bin"/>
+    <property name="sun.java.command" value="C:\Users\donpely\AppData\Local\Temp\surefire11689001958242187498\surefirebooter-20261128034919572_319.jar C:\Users\donpely\AppData\Local\Temp\surefire11689001958242187498 2026-11-28T03-49-19_038-jvmRun1 surefire-20261128034919572_317tmp surefire_34-20261128034919572_318tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="C:\dev\appbuilddev\isdm\source\isdm-core\target\test-classes;C:\dev\appbuilddev\isdm\source\isdm-core\target\classes;C:\Users\donpely\.m2\repository\org\junit\jupiter\junit-jupiter\5.11.4\junit-jupiter-5.11.4.jar;C:\Users\donpely\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.11.4\junit-jupiter-api-5.11.4.jar;C:\Users\donpely\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\donpely\.m2\repository\org\junit\platform\junit-platform-commons\1.11.4\junit-platform-commons-1.11.4.jar;C:\Users\donpely\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\donpely\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.11.4\junit-jupiter-params-5.11.4.jar;C:\Users\donpely\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.11.4\junit-jupiter-engine-5.11.4.jar;C:\Users\donpely\.m2\repository\org\junit\platform\junit-platform-engine\1.11.4\junit-platform-engine-1.11.4.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-stdlib-jdk8\2.3.21\kotlin-stdlib-jdk8-2.3.21.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-stdlib\2.3.21\kotlin-stdlib-2.3.21.jar;C:\Users\donpely\.m2\repository\org\jetbrains\annotations\13.0\annotations-13.0.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-stdlib-jdk7\2.3.21\kotlin-stdlib-jdk7-2.3.21.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-test-junit5\2.3.21\kotlin-test-junit5-2.3.21.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-test\2.3.21\kotlin-test-2.3.21.jar;C:\Users\donpely\.m2\repository\org\junit\platform\junit-platform-launcher\1.10.1\junit-platform-launcher-1.10.1.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlinx\kotlinx-serialization-json\1.10.0\kotlinx-serialization-json-1.10.0.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlinx\kotlinx-serialization-json-jvm\1.10.0\kotlinx-serialization-json-jvm-1.10.0.jar;C:\Users\donpely\.m2\repository\org\jetbrains\kotlinx\kotlinx-serialization-core-jvm\1.10.0\kotlinx-serialization-core-jvm-1.10.0.jar;C:\Users\donpely\.m2\repository\com\squareup\okhttp3\okhttp-jvm\5.5.1\okhttp-jvm-5.5.1.jar;C:\Users\donpely\.m2\repository\com\squareup\okio\okio-jvm\3.18.1\okio-jvm-3.18.1.jar;C:\Users\donpely\.m2\repository\org\conscrypt\conscrypt-openjdk-uber\2.7.0\conscrypt-openjdk-uber-2.7.0.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\donpely"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-11-17"/>
+    <property name="java.home" value="C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="C:\dev\appbuilddev\isdm\source\isdm-core"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="C:\Users\donpely\AppData\Local\Temp\surefire11689001958242187498\surefirebooter-20261128034919572_319.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="25.0.5.1+2-LTS"/>
+    <property name="user.name" value="donpely"/>
+    <property name="stdout.encoding" value="Cp1252"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="skipTests" value="false"/>
+    <property name="java.vendor.version" value="Temurin-25.0.5.1+2"/>
+    <property name="localRepository" value="C:\Users\donpely\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="C:\Users\donpely\AppData\Local\Temp\"/>
+    <property name="java.version" value="25.0.5.1"/>
+    <property name="user.dir" value="C:\dev\appbuilddev\isdm\source\isdm-core"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="native.encoding" value="Cp1252"/>
+    <property name="java.library.path" value="C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Users\donpely\AppData\Local\Programs\@codebufffreebuff-desktop\resources\git\ucrt64\bin;C:\Users\donpely\AppData\Local\Programs\@codebufffreebuff-desktop\resources\git\usr\bin;C:\Users\donpely\bin;C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot\bin;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.5\bin\x64;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.5\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\dev\Python315\Scripts;C:\dev\Python315;C:\dev\Python314\Scripts;C:\dev\Python314;C:\dev\Python313\Scripts;C:\dev\Python313;C:\Program Files\Microsoft\jdk-21.0.12.101-hotspot\bin;C:\Python315\Scripts;C:\Python315;C:\Python314\Scripts;C:\Python314;C:\Python313\Scripts;C:\Python313;C:\Program Files\Microsoft MPI\Bin;C:\Program Files (x86)\VMware\VMware Workstation\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0;C:\Windows\System32\OpenSSH;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet;C:\Program Files\CMake\bin;C:\php;C:\ProgramData\ComposerSetup\bin;C:\Program Files\WindowsPowerShell\Scripts;C:\Users\donpely\AppData\Local\UniGetUI\Chocolatey\bin;C:\Program Files\Python311\Scripts;C:\Program Files\Python311;C:\Users\donpely\AppData\Roaming\Composer\vendor\bin;C:\Users\donpely\AppData\Local\Microsoft\WindowsApps;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0;C:\WINDOWS\System32\OpenSSH;C:\Program Files\Microsoft VS Code\bin;C:\Program Files\usbipd-win;C:\Program Files\Tailscale;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\Go\bin;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit;C:\dev\nodejs;C:\Program Files\Git\cmd;C:\Program Files\GitHub CLI;C:\Program Files\Git\usr\bin;C:\dev\laragon\bin\php\php-8.3.33-Win32-vs16-x64;C:\dev\laragon\bin\mysql\mysql-9.6.0-winx64\bin;C:\dev\redis;C:\Users\donpely\.cargo\bin;C:\Ruby34-x64\bin;C:\dev\bin;C:\Program Files (x86)\GnuWin32\bin;C:\Users\donpely\AppData\Local\Microsoft\WinGet\Packages\JernejSimoncic.Wget_Microsoft.Winget.Source_8wekyb3d8bbwe;C:\Program Files (x86)\cloudflared;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\NVIDIA Corporation\Nsight Compute 2026.4.0;C:\Program Files\PowerShell\7;C:\Users\donpely\AppData\Local\UniGetUI\Chocolatey\lib\maven\apache-maven-3.10.2\bin;C:\Users\donpely\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="Cp1252"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="25.0.5.1+2-LTS"/>
+    <property name="stdin.encoding" value="Cp1252"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="69.0"/>
+  </properties>
+  <testcase name="failedSegment_isRestartedWhenAnotherFinishes" classname="isdm.core.TestHttpSegmentStealing" time="10.604">
+    <system-out><![CDATA[[ ISDM ] Shared TLS context: SunJSSE
+[ main ] Unable to load saved download state, starting new download: 303
+[ Thread-3 ] 7119000684362452028 Allocating buffer
+[ Thread-3 ] RequestData(url=http://127.0.0.1:35854/retry-first, offset=0, downloaded=0, length=0, firstRequest=true)
+[ ISDM ] No length for chunk, using offset only
+[ Thread-3 ] start: 0, end: null
+[ ISDM ] Chunk: 7119000684362452028 - Connecting to url http://127.0.0.1:35854/retry-first
+[ Thread-3 ] Range(start=0, end=null)
+[ ISDM ] Chunk connected 7119000684362452028
+[ ISDM ] Max chunk found: 7119000684362452028 with length 4194304
+[ ISDM ] Splitting chunk 7119000684362452028 into 2097152 and 2097152
+[ Thread-4 ] -5094577992740038277 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-4 ] RequestData(url=http://127.0.0.1:35854/retry-first, offset=2097152, downloaded=0, length=2097152, firstRequest=false)
+[ Thread-4 ] start: 2097152, end: 4194304
+[ ISDM ] Chunk: -5094577992740038277 - Connecting to url http://127.0.0.1:35854/retry-first
+[ Thread-4 ] Range(start=2097152, end=4194303)
+[ ISDM ] Temp file created with size 4194304
+[ ISDM ] Chunk connected -5094577992740038277
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  -5094577992740038277
+[ ISDM ] Retrying download for chunk -5094577992740038277 from copy data
+[ Thread-4 ] RequestData(url=http://127.0.0.1:35854/retry-first, offset=2097152, downloaded=65536, length=2097152, firstRequest=false)
+[ Thread-4 ] start: 2162688, end: 4194304
+[ ISDM ] Chunk: -5094577992740038277 - Connecting to url http://127.0.0.1:35854/retry-first
+[ Thread-4 ] Range(start=2162688, end=4194303)
+[ Thread-4 ] HTTP 404 127.0.0.1
+Date: Sat, 28 Nov 2026 02:53:06 GMT
+Content-length: 0
+[ ISDM ] Chunk -5094577992740038277 failed during connect
+[ Thread-5 ] -5094577992740038277 Allocating buffer
+[ Thread-5 ] RequestData(url=http://127.0.0.1:35854/retry-first, offset=2097152, downloaded=65536, length=2097152, firstRequest=false)
+[ Thread-5 ] start: 2162688, end: 4194304
+[ ISDM ] Chunk: -5094577992740038277 - Connecting to url http://127.0.0.1:35854/retry-first
+[ Thread-5 ] Range(start=2162688, end=4194303)
+[ ISDM ] Chunk connected -5094577992740038277
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -5094577992740038277
+[ ISDM ] Chunk -5094577992740038277 copy_data done
+[ ISDM ] Max chunk found: 7119000684362452028 with length 917504
+[ ISDM ] Splitting chunk 7119000684362452028 into 1638400 and 458752
+[ Thread-6 ] -2546546513946496760 Allocating buffer
+[ Thread-6 ] RequestData(url=http://127.0.0.1:35854/retry-first, offset=1638400, downloaded=0, length=458752, firstRequest=false)
+[ Thread-6 ] start: 1638400, end: 2097152
+[ ISDM ] Chunk: -2546546513946496760 - Connecting to url http://127.0.0.1:35854/retry-first
+[ Thread-6 ] Range(start=1638400, end=2097151)
+[ ISDM ] Chunk connected -2546546513946496760
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -2546546513946496760
+[ ISDM ] Chunk -2546546513946496760 copy_data done
+[ ISDM ] Starting a tail racer for chunk 7119000684362452028
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 7119000684362452028
+[ ISDM ] Chunk 7119000684362452028 copy_data done
+[ ISDM ] All chunks downloaded
+[ ISDM ] Move file success: - Success(fileName=out-303.bin, outputDir=C:\Users\donpely\AppData\Local\Temp\xdm-http-test13351922771980132545\out)
+[ Thread-3 ] Time taken 10.153 sec
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+]]></system-out>
+    <system-err><![CDATA[[ ISDM ] Invalid status code: 404
+]]></system-err>
+  </testcase>
+  <testcase name="takingOver_neverExceedsMaxSegments" classname="isdm.core.TestHttpSegmentStealing" time="0.627">
+    <system-out><![CDATA[[ main ] Unable to load saved download state, starting new download: 301
+[ Thread-13 ] 8839713925287118272 Allocating buffer
+[ Thread-13 ] RequestData(url=http://127.0.0.1:14260/cap, offset=0, downloaded=0, length=0, firstRequest=true)
+[ ISDM ] No length for chunk, using offset only
+[ Thread-13 ] start: 0, end: null
+[ ISDM ] Chunk: 8839713925287118272 - Connecting to url http://127.0.0.1:14260/cap
+[ Thread-13 ] Range(start=0, end=null)
+[ ISDM ] Chunk connected 8839713925287118272
+[ ISDM ] Max chunk found: 8839713925287118272 with length 12582912
+[ ISDM ] Splitting chunk 8839713925287118272 into 6291456 and 6291456
+[ Thread-14 ] -3540630052418098219 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-14 ] RequestData(url=http://127.0.0.1:14260/cap, offset=6291456, downloaded=0, length=6291456, firstRequest=false)
+[ Thread-14 ] start: 6291456, end: 12582912
+[ ISDM ] Chunk: -3540630052418098219 - Connecting to url http://127.0.0.1:14260/cap
+[ Thread-14 ] Range(start=6291456, end=12582911)
+[ ISDM ] Temp file created with size 12582912
+[ ISDM ] Max chunk found: -3540630052418098219 with length 6291456
+[ ISDM ] Splitting chunk -3540630052418098219 into 9437184 and 3145728
+[ ISDM ] Chunk connected -3540630052418098219
+[ ISDM ] Max chunk found: 8839713925287118272 with length 6225920
+[ ISDM ] Splitting chunk 8839713925287118272 into 3178496 and 3112960
+[ Thread-15 ] -4415950253243418516 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-15 ] RequestData(url=http://127.0.0.1:14260/cap, offset=9437184, downloaded=0, length=3145728, firstRequest=false)
+[ Thread-15 ] start: 9437184, end: 12582912
+[ ISDM ] Chunk: -4415950253243418516 - Connecting to url http://127.0.0.1:14260/cap
+[ Thread-15 ] Range(start=9437184, end=12582911)
+[ Thread-16 ] -3224872356956489842 Allocating buffer
+[ Thread-16 ] RequestData(url=http://127.0.0.1:14260/cap, offset=3178496, downloaded=0, length=3112960, firstRequest=false)
+[ Thread-16 ] start: 3178496, end: 6291456
+[ ISDM ] Chunk: -3224872356956489842 - Connecting to url http://127.0.0.1:14260/cap
+[ Thread-16 ] Range(start=3178496, end=6291455)
+[ ISDM ] Chunk connected -3224872356956489842
+[ ISDM ] Chunk connected -4415950253243418516
+[ ISDM ] copyDataWithLength
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -4415950253243418516
+[ ISDM ] Chunk -4415950253243418516 copy_data done
+[ ISDM ] Max chunk found: -3224872356956489842 with length 3047424
+[ ISDM ] Splitting chunk -3224872356956489842 into 4767744 and 1523712
+[ Thread-17 ] -4024186239014964544 Allocating buffer
+[ Thread-17 ] RequestData(url=http://127.0.0.1:14260/cap, offset=4767744, downloaded=0, length=1523712, firstRequest=false)
+[ Thread-17 ] start: 4767744, end: 6291456
+[ ISDM ] Chunk: -4024186239014964544 - Connecting to url http://127.0.0.1:14260/cap
+[ Thread-17 ] Range(start=4767744, end=6291455)
+[ ISDM ] Chunk connected -4024186239014964544
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -3224872356956489842
+[ ISDM ] Chunk -3224872356956489842 copy_data done
+[ ISDM ] Max chunk found: 8839713925287118272 with length 1081344
+[ ISDM ] Splitting chunk 8839713925287118272 into 2637824 and 540672
+[ Thread-18 ] 2797602765510232752 Allocating buffer
+[ Thread-18 ] RequestData(url=http://127.0.0.1:14260/cap, offset=2637824, downloaded=0, length=540672, firstRequest=false)
+[ Thread-18 ] start: 2637824, end: 3178496
+[ ISDM ] Chunk: 2797602765510232752 - Connecting to url http://127.0.0.1:14260/cap
+[ Thread-18 ] Range(start=2637824, end=3178495)
+[ ISDM ] Chunk connected 2797602765510232752
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -3540630052418098219
+[ ISDM ] Chunk -3540630052418098219 copy_data done
+[ ISDM ] Max chunk found: 2797602765510232752 with length 409600
+[ ISDM ] Splitting chunk 2797602765510232752 into 2973696 and 204800
+[ Thread-19 ] -8662374236554557921 Allocating buffer
+[ Thread-19 ] RequestData(url=http://127.0.0.1:14260/cap, offset=2973696, downloaded=0, length=204800, firstRequest=false)
+[ Thread-19 ] start: 2973696, end: 3178496
+[ ISDM ] Chunk: -8662374236554557921 - Connecting to url http://127.0.0.1:14260/cap
+[ Thread-19 ] Range(start=2973696, end=3178495)
+[ ISDM ] Chunk connected -8662374236554557921
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -4024186239014964544
+[ ISDM ] Chunk -4024186239014964544 copy_data done
+[ ISDM ] Starting a tail racer for chunk -8662374236554557921
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 8839713925287118272
+[ ISDM ] Chunk 8839713925287118272 copy_data done
+[ ISDM ] Starting a tail racer for chunk 2797602765510232752
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 2797602765510232752
+[ ISDM ] Chunk 2797602765510232752 copy_data done
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -8662374236554557921
+[ ISDM ] Chunk -8662374236554557921 copy_data done
+[ ISDM ] All chunks downloaded
+[ ISDM ] Move file success: - Success(fileName=out-301.bin, outputDir=C:\Users\donpely\AppData\Local\Temp\xdm-http-test8885886989419561224\out)
+[ Thread-19 ] Time taken 0.37 sec
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+]]></system-out>
+  </testcase>
+  <testcase name="loneSegmentAfterTakeover_isSplitOnceCooldownEnds" classname="isdm.core.TestHttpSegmentStealing" time="14.67">
+    <system-out><![CDATA[[ main ] Unable to load saved download state, starting new download: 303
+[ Thread-26 ] -3429638133062922758 Allocating buffer
+[ Thread-26 ] RequestData(url=http://127.0.0.1:14267/cooldown, offset=0, downloaded=0, length=0, firstRequest=true)
+[ ISDM ] No length for chunk, using offset only
+[ Thread-26 ] start: 0, end: null
+[ ISDM ] Chunk: -3429638133062922758 - Connecting to url http://127.0.0.1:14267/cooldown
+[ Thread-26 ] Range(start=0, end=null)
+[ ISDM ] Chunk connected -3429638133062922758
+[ ISDM ] Max chunk found: -3429638133062922758 with length 3145728
+[ ISDM ] Splitting chunk -3429638133062922758 into 1572864 and 1572864
+[ Thread-27 ] 4193977045987826092 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-27 ] RequestData(url=http://127.0.0.1:14267/cooldown, offset=1572864, downloaded=0, length=1572864, firstRequest=false)
+[ Thread-27 ] start: 1572864, end: 3145728
+[ ISDM ] Chunk: 4193977045987826092 - Connecting to url http://127.0.0.1:14267/cooldown
+[ Thread-27 ] Range(start=1572864, end=3145727)
+[ ISDM ] Temp file created with size 3145728
+[ ISDM ] Chunk found for takeover: 4193977045987826092
+[ ISDM ] Takeover chunk 4193977045987826092 with Chunk(id=-3429638133062922758, offset=0, length=1572864, downloaded=1572864, status=Downloading, fileHandle=isdm.core.storage.PositionalView@1932df8f, lastTakeOver=0, synced=0, response=isdm.core.network.http.HttpResponseImpl@1d0d5871)
+[ ISDM ] Chunk 4193977045987826092 removed with len 1572864
+[ ISDM ] Takeover done, length increased for chunk -3429638133062922758
+[ ISDM ] Max chunk found: -3429638133062922758 with length 458752
+[ ISDM ] Splitting chunk -3429638133062922758 into 2916352 and 229376
+[ Thread-28 ] 5774652239010660998 Allocating buffer
+[ Thread-28 ] RequestData(url=http://127.0.0.1:14267/cooldown, offset=2916352, downloaded=0, length=229376, firstRequest=false)
+[ Thread-28 ] start: 2916352, end: 3145728
+[ ISDM ] Chunk: 5774652239010660998 - Connecting to url http://127.0.0.1:14267/cooldown
+[ Thread-28 ] Range(start=2916352, end=3145727)
+[ ISDM ] Chunk connected 5774652239010660998
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -3429638133062922758
+[ ISDM ] Chunk -3429638133062922758 copy_data done
+[ ISDM ] Starting a tail racer for chunk 5774652239010660998
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 5774652239010660998
+[ ISDM ] Chunk 5774652239010660998 copy_data done
+[ ISDM ] All chunks downloaded
+[ ISDM ] Move file success: - Success(fileName=out-303.bin, outputDir=C:\Users\donpely\AppData\Local\Temp\xdm-http-test2752204285518929735\out)
+[ Thread-28 ] Time taken 14.429 sec
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Chunk 4193977045987826092 cancelled during retry
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+]]></system-out>
+    <system-err><![CDATA[[ ISDM ] Connect error
+java.net.SocketException: Socket closed
+	at java.base/sun.nio.ch.NioSocketImpl.endRead(NioSocketImpl.java:242)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:321)
+	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:354)
+	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:798)
+	at java.base/java.net.Socket$SocketInputStream.implRead(Socket.java:974)
+	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:964)
+	at okio.internal.DefaultSocket$SocketSource.read(DefaultSocket.kt:124)
+	at okio.RealBufferedSource.indexOf(RealBufferedSource.kt:457)
+	at okio.RealBufferedSource.readUtf8LineStrict(RealBufferedSource.kt:350)
+	at okhttp3.internal.http1.HeadersReader.readLine(HeadersReader.kt:32)
+	at okhttp3.internal.http1.Http1ExchangeCodec.readResponseHeaders(Http1ExchangeCodec.kt:215)
+	at okhttp3.internal.connection.Exchange.readResponseHeaders(Exchange.kt:117)
+	at okhttp3.internal.http.CallServerInterceptor.intercept(CallServerInterceptor.kt:97)
+	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+	at isdm.core.network.http.impl.HostFirst.intercept(HttpClientImpl.kt:377)
+	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+	at okhttp3.internal.connection.ConnectInterceptor.intercept(ConnectInterceptor.kt:34)
+	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+	at okhttp3.internal.cache.CacheInterceptor.intercept(CacheInterceptor.kt:98)
+	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+	at okhttp3.internal.http.BridgeInterceptor.intercept(BridgeInterceptor.kt:83)
+	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+	at okhttp3.internal.http.RetryAndFollowUpInterceptor.intercept(RetryAndFollowUpInterceptor.kt:72)
+	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+	at okhttp3.internal.connection.RealCall.getResponseWithInterceptorChain$okhttp(RealCall.kt:234)
+	at okhttp3.internal.connection.RealCall.execute(RealCall.kt:189)
+	at isdm.core.network.http.impl.HttpClientImpl.getResponse-BWLJW6A(HttpClientImpl.kt:258)
+	at isdm.core.downloaders.web.http.HttpChunkRetriever.connect(HttpChunkRetriever.kt:202)
+	at isdm.core.downloaders.web.http.HttpChunkRetriever.retrieveChunkInternal(HttpChunkRetriever.kt:68)
+	at isdm.core.downloaders.web.http.HttpChunkRetriever.retrieveChunk(HttpChunkRetriever.kt:39)
+	at isdm.core.downloaders.web.http.HttpDownloaderTask.startChunk$lambda$0(HttpDownloader.kt:816)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+]]></system-err>
+  </testcase>
+  <testcase name="singleSegment_finishingDoesNotSpawnMore" classname="isdm.core.TestHttpSegmentStealing" time="0.287">
+    <system-out><![CDATA[[ main ] Unable to load saved download state, starting new download: 302
+[ Thread-35 ] 9007955186669315060 Allocating buffer
+[ Thread-35 ] RequestData(url=http://127.0.0.1:53739/one, offset=0, downloaded=0, length=0, firstRequest=true)
+[ ISDM ] No length for chunk, using offset only
+[ Thread-35 ] start: 0, end: null
+[ ISDM ] Chunk: 9007955186669315060 - Connecting to url http://127.0.0.1:53739/one
+[ Thread-35 ] Range(start=0, end=null)
+[ ISDM ] Chunk connected 9007955186669315060
+[ ISDM ] copyDataWithLength
+[ ISDM ] Temp file created with size 2097152
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 9007955186669315060
+[ ISDM ] Chunk 9007955186669315060 copy_data done
+[ ISDM ] All chunks downloaded
+[ ISDM ] Move file success: - Success(fileName=out-302.bin, outputDir=C:\Users\donpely\AppData\Local\Temp\xdm-http-test17562800034990827535\out)
+[ Thread-35 ] Time taken 0.049 sec
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+]]></system-out>
+  </testcase>
+  <testcase name="serverAllowsOneConnection_everyConnectionCut_completesIntact" classname="isdm.core.TestHttpSegmentStealing" time="22.457">
+    <system-out><![CDATA[[ main ] Unable to load saved download state, starting new download: 332
+[ Thread-42 ] -2954324848046933579 Allocating buffer
+[ Thread-42 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut332, offset=0, downloaded=0, length=0, firstRequest=true)
+[ ISDM ] No length for chunk, using offset only
+[ Thread-42 ] start: 0, end: null
+[ ISDM ] Chunk: -2954324848046933579 - Connecting to url http://127.0.0.1:53745/one-slot-cut332
+[ Thread-42 ] Range(start=0, end=null)
+[ ISDM ] Chunk connected -2954324848046933579
+[ ISDM ] Max chunk found: -2954324848046933579 with length 2097484
+[ ISDM ] Splitting chunk -2954324848046933579 into 1048742 and 1048742
+[ Thread-43 ] 1455428457029596909 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-43 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut332, offset=1048742, downloaded=0, length=1048742, firstRequest=false)
+[ Thread-43 ] start: 1048742, end: 2097484
+[ ISDM ] Chunk: 1455428457029596909 - Connecting to url http://127.0.0.1:53745/one-slot-cut332
+[ Thread-43 ] Range(start=1048742, end=2097483)
+[ ISDM ] Temp file created with size 2097484
+[ ISDM ] Max chunk found: 1455428457029596909 with length 1048742
+[ ISDM ] Splitting chunk 1455428457029596909 into 1573113 and 524371
+[ Thread-43 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:53:26 GMT
+Content-length: 0
+[ ISDM ] Chunk 1455428457029596909: server busy, again in 215 ms
+[ Thread-44 ] -2743823224349155589 Allocating buffer
+[ Thread-44 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut332, offset=1573113, downloaded=0, length=524371, firstRequest=false)
+[ Thread-44 ] start: 1573113, end: 2097484
+[ ISDM ] Chunk: -2743823224349155589 - Connecting to url http://127.0.0.1:53745/one-slot-cut332
+[ Thread-44 ] Range(start=1573113, end=2097483)
+[ Thread-44 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:53:26 GMT
+Content-length: 0
+[ ISDM ] Chunk -2743823224349155589: server busy, again in 228 ms
+[ ISDM ] Error reading data for chunk  -2954324848046933579
+[ ISDM ] Retrying download for chunk -2954324848046933579 from copy data
+[ Thread-43 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut332, offset=1048742, downloaded=0, length=524371, firstRequest=false)
+[ Thread-43 ] start: 1048742, end: 1573113
+[ ISDM ] Chunk: 1455428457029596909 - Connecting to url http://127.0.0.1:53745/one-slot-cut332
+[ Thread-43 ] Range(start=1048742, end=1573112)
+[ ISDM ] Chunk connected 1455428457029596909
+[ ISDM ] Max chunk found: -2954324848046933579 with length 870347
+[ ISDM ] Splitting chunk -2954324848046933579 into 613569 and 435173
+[ ISDM ] copyDataWithLength
+[ Thread-45 ] -6394488383042301499 Allocating buffer
+[ Thread-45 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut332, offset=613569, downloaded=0, length=435173, firstRequest=false)
+[ Thread-45 ] start: 613569, end: 1048742
+[ ISDM ] Chunk: -6394488383042301499 - Connecting to url http://127.0.0.1:53745/one-slot-cut332
+[ Thread-45 ] Range(start=613569, end=1048741)
+[ Thread-45 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:53:26 GMT
+Content-length: 0
+[ ISDM ] Chunk -6394488383042301499: server busy, again in 238 ms
+[ Thread-44 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut332, offset=1573113, downloaded=0, length=524371, firstRequest=false)
+[ Thread-44 ] start: 1573113, end: 2097484
+[ ISDM ] Chunk: -2743823224349155589 - Connecting to url http://127.0.0.1:53745/one-slot-cut332
+[ Thread-44 ] Range(start=1573113, end=2097483)
+[ Thread-44 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:53:26 GMT
+Content-length: 0
+[ ISDM ] Chunk -2743823224349155589: server busy, again in 431 ms
+[ ISDM ] Error reading data for chunk  1455428457029596909
+[ ISDM ] Retrying download for chunk 1455428457029596909 from copy data
+[ Thread-45 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut332, offset=613569, downloaded=0, length=435173, firstRequest=false)
+[ Thread-45 ] start: 613569, end: 1048742
+[ ISDM ] Chunk: -6394488383042301499 - Connecting to url http://127.0.0.1:53745/one-slot-cut332
+[ Thread-45 ] Range(start=613569, end=1048741)
+[ ISDM ] Chunk connected -6394488383042301499
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  -6394488383042301499
+[ ISDM ] Retrying download for chunk -6394488383042301499 from copy data
+[ Thread-44 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut332, offset=1573113, downloaded=0, length=524371, firstRequest=false)
+[ Thread-44 ] start: 1573113, end: 2097484
+[ ISDM ] Chunk: -2743823224349155589 - Connecting to url http://127.0.0.1:53745/one-slot-cut332
+[ Thread-44 ] Range(start=1573113, end=2097483)
+[ ISDM ] Chunk connected -2743823224349155589
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  -2743823224349155589
+[ ISDM ] Retrying download for chunk -2743823224349155589 from copy data
+[ Thread-42 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut332, offset=0, downloaded=178395, length=613569, firstRequest=false)
+[ Thread-42 ] start: 178395, end: 613569
+[ ISDM ] Chunk: -2954324848046933579 - Connecting to url http://127.0.0.1:53745/one-slot-cut332
+[ Thread-42 ] Range(start=178395, end=613568)
+[ ISDM ] Chunk connected -2954324848046933579
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  -2954324848046933579
+[ ISDM ] Retrying download for chunk -2954324848046933579 from copy data
+[ Thread-43 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut332, offset=1048742, downloaded=328968, length=524371, firstRequest=false)
+[ Thread-43 ] start: 1377710, end: 1573113
+[ ISDM ] Chunk: 1455428457029596909 - Connecting to url http://127.0.0.1:53745/one-slot-cut332
+[ Thread-43 ] Range(start=1377710, end=1573112)
+[ ISDM ] Chunk connected 1455428457029596909
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  1455428457029596909
+[ ISDM ] Retrying download for chunk 1455428457029596909 from copy data
+[ Thread-45 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut332, offset=613569, downloaded=349229, length=435173, firstRequest=false)
+[ Thread-45 ] start: 962798, end: 1048742
+[ ISDM ] Chunk: -6394488383042301499 - Connecting to url http://127.0.0.1:53745/one-slot-cut332
+[ Thread-45 ] Range(start=962798, end=1048741)
+[ ISDM ] Chunk connected -6394488383042301499
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -6394488383042301499
+[ ISDM ] Chunk -6394488383042301499 copy_data done
+[ ISDM ] Max chunk found: -2954324848046933579 with length 343117
+[ ISDM ] Splitting chunk -2954324848046933579 into 442011 and 171558
+[ Thread-46 ] -5368029082732425724 Allocating buffer
+[ Thread-46 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut332, offset=442011, downloaded=0, length=171558, firstRequest=false)
+[ Thread-46 ] start: 442011, end: 613569
+[ ISDM ] Chunk: -5368029082732425724 - Connecting to url http://127.0.0.1:53745/one-slot-cut332
+[ Thread-46 ] Range(start=442011, end=613568)
+[ ISDM ] Chunk connected -5368029082732425724
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -5368029082732425724
+[ ISDM ] Chunk -5368029082732425724 copy_data done
+[ ISDM ] Starting a tail racer for chunk -2743823224349155589
+[ Thread-44 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut332, offset=1573113, downloaded=283633, length=524371, firstRequest=false)
+[ Thread-44 ] start: 1856746, end: 2097484
+[ ISDM ] Chunk: -2743823224349155589 - Connecting to url http://127.0.0.1:53745/one-slot-cut332
+[ Thread-44 ] Range(start=1856746, end=2097483)
+[ ISDM ] Chunk connected -2743823224349155589
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  -2743823224349155589
+[ ISDM ] Retrying download for chunk -2743823224349155589 from copy data
+[ ISDM ] Tail racer for chunk -2743823224349155589: fetching 2036033-2097483
+[ ISDM ] Starting a tail racer for chunk -2954324848046933579
+[ ISDM ] Tail racer finished chunk -2743823224349155589
+[ ISDM ] Tail racer for chunk -2954324848046933579: fetching 270452-442010
+[ ISDM ] Starting a tail racer for chunk 1455428457029596909
+[ ISDM ] Tail racer finished chunk -2954324848046933579
+[ Thread-43 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut332, offset=1048742, downloaded=481244, length=524371, firstRequest=false)
+[ Thread-43 ] start: 1529986, end: 1573113
+[ ISDM ] Chunk: 1455428457029596909 - Connecting to url http://127.0.0.1:53745/one-slot-cut332
+[ Thread-43 ] Range(start=1529986, end=1573112)
+[ ISDM ] Chunk connected 1455428457029596909
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 1455428457029596909
+[ ISDM ] Chunk 1455428457029596909 copy_data done
+[ ISDM ] All chunks downloaded
+[ ISDM ] Move file success: - Success(fileName=out-332.bin, outputDir=C:\Users\donpely\AppData\Local\Temp\xdm-http-test15644631207740730154\out)
+[ Thread-43 ] Time taken 10.364 sec
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ main ] Unable to load saved download state, starting new download: 333
+[ Thread-49 ] 3108228700957296225 Allocating buffer
+[ Thread-49 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut333, offset=0, downloaded=0, length=0, firstRequest=true)
+[ ISDM ] No length for chunk, using offset only
+[ Thread-49 ] start: 0, end: null
+[ ISDM ] Chunk: 3108228700957296225 - Connecting to url http://127.0.0.1:53745/one-slot-cut333
+[ Thread-49 ] Range(start=0, end=null)
+[ ISDM ] Chunk connected 3108228700957296225
+[ ISDM ] Max chunk found: 3108228700957296225 with length 2097485
+[ ISDM ] Splitting chunk 3108228700957296225 into 1048743 and 1048742
+[ Thread-50 ] -866806845674398990 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-50 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut333, offset=1048743, downloaded=0, length=1048742, firstRequest=false)
+[ Thread-50 ] start: 1048743, end: 2097485
+[ ISDM ] Chunk: -866806845674398990 - Connecting to url http://127.0.0.1:53745/one-slot-cut333
+[ Thread-50 ] Range(start=1048743, end=2097484)
+[ ISDM ] Temp file created with size 2097485
+[ ISDM ] Max chunk found: -866806845674398990 with length 1048742
+[ ISDM ] Splitting chunk -866806845674398990 into 1573114 and 524371
+[ Thread-50 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:53:36 GMT
+Content-length: 0
+[ ISDM ] Chunk -866806845674398990: server busy, again in 214 ms
+[ Thread-51 ] 546636488690961077 Allocating buffer
+[ Thread-51 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut333, offset=1573114, downloaded=0, length=524371, firstRequest=false)
+[ Thread-51 ] start: 1573114, end: 2097485
+[ ISDM ] Chunk: 546636488690961077 - Connecting to url http://127.0.0.1:53745/one-slot-cut333
+[ Thread-51 ] Range(start=1573114, end=2097484)
+[ Thread-51 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:53:36 GMT
+Content-length: 0
+[ ISDM ] Chunk 546636488690961077: server busy, again in 213 ms
+[ ISDM ] Error reading data for chunk  3108228700957296225
+[ ISDM ] Retrying download for chunk 3108228700957296225 from copy data
+[ Thread-50 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut333, offset=1048743, downloaded=0, length=524371, firstRequest=false)
+[ Thread-50 ] start: 1048743, end: 1573114
+[ Thread-51 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut333, offset=1573114, downloaded=0, length=524371, firstRequest=false)
+[ ISDM ] Chunk: -866806845674398990 - Connecting to url http://127.0.0.1:53745/one-slot-cut333
+[ Thread-50 ] Range(start=1048743, end=1573113)
+[ Thread-51 ] start: 1573114, end: 2097485
+[ ISDM ] Chunk: 546636488690961077 - Connecting to url http://127.0.0.1:53745/one-slot-cut333
+[ Thread-51 ] Range(start=1573114, end=2097484)
+[ ISDM ] Chunk connected 546636488690961077
+[ ISDM ] Max chunk found: 3108228700957296225 with length 814972
+[ ISDM ] Splitting chunk 3108228700957296225 into 641257 and 407486
+[ Thread-50 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:53:36 GMT
+Content-length: 0
+[ ISDM ] Chunk -866806845674398990: server busy, again in 445 ms
+[ ISDM ] copyDataWithLength
+[ Thread-52 ] -1335849467817025284 Allocating buffer
+[ Thread-52 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut333, offset=641257, downloaded=0, length=407486, firstRequest=false)
+[ Thread-52 ] start: 641257, end: 1048743
+[ ISDM ] Chunk: -1335849467817025284 - Connecting to url http://127.0.0.1:53745/one-slot-cut333
+[ Thread-52 ] Range(start=641257, end=1048742)
+[ Thread-52 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:53:36 GMT
+Content-length: 0
+[ ISDM ] Chunk -1335849467817025284: server busy, again in 228 ms
+[ ISDM ] Error reading data for chunk  546636488690961077
+[ ISDM ] Retrying download for chunk 546636488690961077 from copy data
+[ Thread-52 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut333, offset=641257, downloaded=0, length=407486, firstRequest=false)
+[ Thread-52 ] start: 641257, end: 1048743
+[ ISDM ] Chunk: -1335849467817025284 - Connecting to url http://127.0.0.1:53745/one-slot-cut333
+[ Thread-52 ] Range(start=641257, end=1048742)
+[ ISDM ] Chunk connected -1335849467817025284
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  -1335849467817025284
+[ ISDM ] Retrying download for chunk -1335849467817025284 from copy data
+[ Thread-50 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut333, offset=1048743, downloaded=0, length=524371, firstRequest=false)
+[ Thread-50 ] start: 1048743, end: 1573114
+[ ISDM ] Chunk: -866806845674398990 - Connecting to url http://127.0.0.1:53745/one-slot-cut333
+[ Thread-50 ] Range(start=1048743, end=1573113)
+[ ISDM ] Chunk connected -866806845674398990
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  -866806845674398990
+[ ISDM ] Retrying download for chunk -866806845674398990 from copy data
+[ Thread-49 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut333, offset=0, downloaded=233771, length=641257, firstRequest=false)
+[ Thread-49 ] start: 233771, end: 641257
+[ ISDM ] Chunk: 3108228700957296225 - Connecting to url http://127.0.0.1:53745/one-slot-cut333
+[ Thread-49 ] Range(start=233771, end=641256)
+[ ISDM ] Chunk connected 3108228700957296225
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  3108228700957296225
+[ ISDM ] Retrying download for chunk 3108228700957296225 from copy data
+[ Thread-51 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut333, offset=1573114, downloaded=321633, length=524371, firstRequest=false)
+[ Thread-51 ] start: 1894747, end: 2097485
+[ ISDM ] Chunk: 546636488690961077 - Connecting to url http://127.0.0.1:53745/one-slot-cut333
+[ Thread-51 ] Range(start=1894747, end=2097484)
+[ ISDM ] Chunk connected 546636488690961077
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 546636488690961077
+[ ISDM ] Chunk 546636488690961077 copy_data done
+[ ISDM ] Max chunk found: -866806845674398990 with length 447100
+[ ISDM ] Splitting chunk -866806845674398990 into 1349564 and 223550
+[ Thread-53 ] 3753601253247450923 Allocating buffer
+[ Thread-53 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut333, offset=1349564, downloaded=0, length=223550, firstRequest=false)
+[ Thread-53 ] start: 1349564, end: 1573114
+[ ISDM ] Chunk: 3753601253247450923 - Connecting to url http://127.0.0.1:53745/one-slot-cut333
+[ Thread-53 ] Range(start=1349564, end=1573113)
+[ ISDM ] Chunk connected 3753601253247450923
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  3753601253247450923
+[ ISDM ] Retrying download for chunk 3753601253247450923 from copy data
+[ Thread-52 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut333, offset=641257, downloaded=142425, length=407486, firstRequest=false)
+[ Thread-52 ] start: 783682, end: 1048743
+[ ISDM ] Chunk: -1335849467817025284 - Connecting to url http://127.0.0.1:53745/one-slot-cut333
+[ Thread-52 ] Range(start=783682, end=1048742)
+[ ISDM ] Chunk connected -1335849467817025284
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  -1335849467817025284
+[ ISDM ] Retrying download for chunk -1335849467817025284 from copy data
+[ Thread-50 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut333, offset=1048743, downloaded=77271, length=300821, firstRequest=false)
+[ Thread-50 ] start: 1126014, end: 1349564
+[ ISDM ] Chunk: -866806845674398990 - Connecting to url http://127.0.0.1:53745/one-slot-cut333
+[ Thread-50 ] Range(start=1126014, end=1349563)
+[ ISDM ] Chunk connected -866806845674398990
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -866806845674398990
+[ ISDM ] Chunk -866806845674398990 copy_data done
+[ ISDM ] Max chunk found: 3108228700957296225 with length 325743
+[ ISDM ] Splitting chunk 3108228700957296225 into 478386 and 162871
+[ Thread-54 ] -8258642162996918131 Allocating buffer
+[ Thread-54 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut333, offset=478386, downloaded=0, length=162871, firstRequest=false)
+[ Thread-54 ] start: 478386, end: 641257
+[ ISDM ] Chunk: -8258642162996918131 - Connecting to url http://127.0.0.1:53745/one-slot-cut333
+[ Thread-54 ] Range(start=478386, end=641256)
+[ ISDM ] Chunk connected -8258642162996918131
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -8258642162996918131
+[ ISDM ] Chunk -8258642162996918131 copy_data done
+[ ISDM ] Starting a tail racer for chunk 3108228700957296225
+[ ISDM ] Tail racer for chunk 3108228700957296225: fetching 315514-478385
+[ ISDM ] Starting a tail racer for chunk 3753601253247450923
+[ ISDM ] Tail racer finished chunk 3108228700957296225
+[ ISDM ] Tail racer for chunk 3753601253247450923: fetching 1415576-1573113
+[ ISDM ] Starting a tail racer for chunk -1335849467817025284
+[ ISDM ] Tail racer finished chunk 3753601253247450923
+[ Thread-52 ] RequestData(url=http://127.0.0.1:53745/one-slot-cut333, offset=641257, downloaded=317384, length=407486, firstRequest=false)
+[ Thread-52 ] start: 958641, end: 1048743
+[ ISDM ] Chunk: -1335849467817025284 - Connecting to url http://127.0.0.1:53745/one-slot-cut333
+[ Thread-52 ] Range(start=958641, end=1048742)
+[ ISDM ] Chunk connected -1335849467817025284
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  -1335849467817025284
+[ ISDM ] Retrying download for chunk -1335849467817025284 from copy data
+[ ISDM ] Tail racer for chunk -1335849467817025284: fetching 1039095-1048742
+[ ISDM ] All chunks downloaded
+[ ISDM ] Move file success: - Success(fileName=out-333.bin, outputDir=C:\Users\donpely\AppData\Local\Temp\xdm-http-test15644631207740730154\out)
+[ xdm-tail-race--1335849467817025284 ] Time taken 11.85 sec
+[ ISDM ] Tail racer finished chunk -1335849467817025284
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+]]></system-out>
+  </testcase>
+  <testcase name="pauseWhileTakingOver_thenResume_completesWithExactBytes" classname="isdm.core.TestHttpSegmentStealing" time="3.781">
+    <system-out><![CDATA[[ main ] Unable to load saved download state, starting new download: 304
+[ Thread-62 ] -8167519708688808385 Allocating buffer
+[ Thread-62 ] RequestData(url=http://127.0.0.1:10085/pause-steal, offset=0, downloaded=0, length=0, firstRequest=true)
+[ ISDM ] No length for chunk, using offset only
+[ Thread-62 ] start: 0, end: null
+[ ISDM ] Chunk: -8167519708688808385 - Connecting to url http://127.0.0.1:10085/pause-steal
+[ Thread-62 ] Range(start=0, end=null)
+[ ISDM ] Chunk connected -8167519708688808385
+[ ISDM ] Max chunk found: -8167519708688808385 with length 8388608
+[ ISDM ] Splitting chunk -8167519708688808385 into 4194304 and 4194304
+[ Thread-63 ] -6533551746236784645 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-63 ] RequestData(url=http://127.0.0.1:10085/pause-steal, offset=4194304, downloaded=0, length=4194304, firstRequest=false)
+[ Thread-63 ] start: 4194304, end: 8388608
+[ ISDM ] Chunk: -6533551746236784645 - Connecting to url http://127.0.0.1:10085/pause-steal
+[ Thread-63 ] Range(start=4194304, end=8388607)
+[ ISDM ] Temp file created with size 8388608
+[ ISDM ] Chunk connected -6533551746236784645
+[ ISDM ] Max chunk found: -8167519708688808385 with length 4194304
+[ ISDM ] Splitting chunk -8167519708688808385 into 2097152 and 2097152
+[ ISDM ] copyDataWithLength
+[ Thread-64 ] -7810570661223011181 Allocating buffer
+[ Thread-64 ] RequestData(url=http://127.0.0.1:10085/pause-steal, offset=2097152, downloaded=0, length=2097152, firstRequest=false)
+[ Thread-64 ] start: 2097152, end: 4194304
+[ ISDM ] Chunk: -7810570661223011181 - Connecting to url http://127.0.0.1:10085/pause-steal
+[ Thread-64 ] Range(start=2097152, end=4194303)
+[ ISDM ] Chunk connected -7810570661223011181
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -7810570661223011181
+[ ISDM ] Chunk -7810570661223011181 copy_data done
+[ ISDM ] Max chunk found: -6533551746236784645 with length 2097152
+[ ISDM ] Splitting chunk -6533551746236784645 into 7340032 and 1048576
+[ Thread-65 ] -9092370424017077714 Allocating buffer
+[ Thread-65 ] RequestData(url=http://127.0.0.1:10085/pause-steal, offset=7340032, downloaded=0, length=1048576, firstRequest=false)
+[ Thread-65 ] start: 7340032, end: 8388608
+[ ISDM ] Chunk: -9092370424017077714 - Connecting to url http://127.0.0.1:10085/pause-steal
+[ Thread-65 ] Range(start=7340032, end=8388607)
+[ Thread-63 ] Chunk cancelled: -6533551746236784645
+[ ISDM ] Chunk -6533551746236784645 cancelled during copy_data
+[ Thread-62 ] Chunk cancelled: -8167519708688808385
+[ ISDM ] Chunk -8167519708688808385 cancelled during copy_data
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Restored state for download 304
+[ Thread-69 ] -8167519708688808385 Allocating buffer
+[ Thread-70 ] -6533551746236784645 Allocating buffer
+[ Thread-71 ] -9092370424017077714 Allocating buffer
+[ Thread-69 ] RequestData(url=http://127.0.0.1:10085/pause-steal, offset=0, downloaded=524288, length=2097152, firstRequest=false)
+[ Thread-69 ] start: 524288, end: 2097152
+[ ISDM ] Chunk: -8167519708688808385 - Connecting to url http://127.0.0.1:10085/pause-steal
+[ Thread-69 ] Range(start=524288, end=2097151)
+[ Thread-70 ] RequestData(url=http://127.0.0.1:10085/pause-steal, offset=4194304, downloaded=2097152, length=3145728, firstRequest=false)
+[ Thread-70 ] start: 6291456, end: 7340032
+[ ISDM ] Chunk: -6533551746236784645 - Connecting to url http://127.0.0.1:10085/pause-steal
+[ Thread-71 ] RequestData(url=http://127.0.0.1:10085/pause-steal, offset=7340032, downloaded=0, length=1048576, firstRequest=false)
+[ Thread-70 ] Range(start=6291456, end=7340031)
+[ Thread-71 ] start: 7340032, end: 8388608
+[ ISDM ] Chunk: -9092370424017077714 - Connecting to url http://127.0.0.1:10085/pause-steal
+[ Thread-71 ] Range(start=7340032, end=8388607)
+[ ISDM ] Chunk connected -6533551746236784645
+[ ISDM ] Chunk connected -9092370424017077714
+[ ISDM ] copyDataWithLength
+[ ISDM ] copyDataWithLength
+[ ISDM ] Temp file created already
+[ ISDM ] Chunk connected -8167519708688808385
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -9092370424017077714
+[ ISDM ] Chunk -9092370424017077714 copy_data done
+[ ISDM ] Max chunk found: -8167519708688808385 with length 524288
+[ ISDM ] Splitting chunk -8167519708688808385 into 1835008 and 262144
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -6533551746236784645
+[ ISDM ] Chunk -6533551746236784645 copy_data done
+[ ISDM ] Starting a tail racer for chunk -8167519708688808385
+[ Thread-72 ] -5498983503200186350 Allocating buffer
+[ Thread-72 ] RequestData(url=http://127.0.0.1:10085/pause-steal, offset=1835008, downloaded=0, length=262144, firstRequest=false)
+[ Thread-72 ] start: 1835008, end: 2097152
+[ ISDM ] Chunk: -5498983503200186350 - Connecting to url http://127.0.0.1:10085/pause-steal
+[ Thread-72 ] Range(start=1835008, end=2097151)
+[ ISDM ] Chunk connected -5498983503200186350
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -5498983503200186350
+[ ISDM ] Chunk -5498983503200186350 copy_data done
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -8167519708688808385
+[ ISDM ] Chunk -8167519708688808385 copy_data done
+[ ISDM ] All chunks downloaded
+[ ISDM ] Move file success: - Success(fileName=out-304.bin, outputDir=C:\Users\donpely\AppData\Local\Temp\xdm-http-test7208034861228721160\out)
+[ Thread-69 ] Time taken 1.227 sec
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Connection pool clean up.. triggering GC
+]]></system-out>
+  </testcase>
+  <testcase name="serverAllowsOneConnection_firstSegmentDownloadsWholeFile" classname="isdm.core.TestHttpSegmentStealing" time="1.278">
+    <system-out><![CDATA[[ main ] Unable to load saved download state, starting new download: 330
+[ Thread-80 ] -4173253097572440250 Allocating buffer
+[ Thread-80 ] RequestData(url=http://127.0.0.1:38979/one-slot, offset=0, downloaded=0, length=0, firstRequest=true)
+[ ISDM ] No length for chunk, using offset only
+[ Thread-80 ] start: 0, end: null
+[ ISDM ] Chunk: -4173253097572440250 - Connecting to url http://127.0.0.1:38979/one-slot
+[ Thread-80 ] Range(start=0, end=null)
+[ ISDM ] Chunk connected -4173253097572440250
+[ ISDM ] Max chunk found: -4173253097572440250 with length 3145728
+[ ISDM ] Splitting chunk -4173253097572440250 into 1572864 and 1572864
+[ Thread-81 ] 8938745176927405499 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-81 ] RequestData(url=http://127.0.0.1:38979/one-slot, offset=1572864, downloaded=0, length=1572864, firstRequest=false)
+[ Thread-81 ] start: 1572864, end: 3145728
+[ ISDM ] Chunk: 8938745176927405499 - Connecting to url http://127.0.0.1:38979/one-slot
+[ Thread-81 ] Range(start=1572864, end=3145727)
+[ ISDM ] Temp file created with size 3145728
+[ ISDM ] Max chunk found: 8938745176927405499 with length 1572864
+[ ISDM ] Splitting chunk 8938745176927405499 into 2359296 and 786432
+[ Thread-81 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:53:52 GMT
+Content-length: 0
+[ ISDM ] Chunk 8938745176927405499: server busy, again in 208 ms
+[ Thread-82 ] 7294981832972165592 Allocating buffer
+[ Thread-82 ] RequestData(url=http://127.0.0.1:38979/one-slot, offset=2359296, downloaded=0, length=786432, firstRequest=false)
+[ Thread-82 ] start: 2359296, end: 3145728
+[ ISDM ] Chunk: 7294981832972165592 - Connecting to url http://127.0.0.1:38979/one-slot
+[ Thread-82 ] Range(start=2359296, end=3145727)
+[ Thread-82 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:53:52 GMT
+Content-length: 0
+[ ISDM ] Chunk 7294981832972165592: server busy, again in 237 ms
+[ Thread-81 ] RequestData(url=http://127.0.0.1:38979/one-slot, offset=1572864, downloaded=0, length=786432, firstRequest=false)
+[ Thread-81 ] start: 1572864, end: 2359296
+[ ISDM ] Chunk: 8938745176927405499 - Connecting to url http://127.0.0.1:38979/one-slot
+[ Thread-81 ] Range(start=1572864, end=2359295)
+[ Thread-81 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:53:52 GMT
+Content-length: 0
+[ ISDM ] Chunk 8938745176927405499: server busy, again in 495 ms
+[ Thread-82 ] RequestData(url=http://127.0.0.1:38979/one-slot, offset=2359296, downloaded=0, length=786432, firstRequest=false)
+[ Thread-82 ] start: 2359296, end: 3145728
+[ ISDM ] Chunk: 7294981832972165592 - Connecting to url http://127.0.0.1:38979/one-slot
+[ Thread-82 ] Range(start=2359296, end=3145727)
+[ Thread-82 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:53:52 GMT
+Content-length: 0
+[ ISDM ] Chunk 7294981832972165592: server busy, again in 478 ms
+[ ISDM ] Chunk found for takeover: 8938745176927405499
+[ ISDM ] Takeover chunk 8938745176927405499 with Chunk(id=-4173253097572440250, offset=0, length=1572864, downloaded=1572864, status=Downloading, fileHandle=isdm.core.storage.PositionalView@923e1a3, lastTakeOver=0, synced=0, response=isdm.core.network.http.HttpResponseImpl@d1c645f)
+[ ISDM ] Chunk 8938745176927405499 removed with len 786432
+[ ISDM ] Max chunk found: 7294981832972165592 with length 786432
+[ ISDM ] Splitting chunk 7294981832972165592 into 2752512 and 393216
+[ Thread-83 ] -6455772133922640099 Allocating buffer
+[ ISDM ] Takeover done, length increased for chunk -4173253097572440250
+[ Thread-83 ] RequestData(url=http://127.0.0.1:38979/one-slot, offset=2752512, downloaded=0, length=393216, firstRequest=false)
+[ Thread-83 ] start: 2752512, end: 3145728
+[ ISDM ] Chunk: -6455772133922640099 - Connecting to url http://127.0.0.1:38979/one-slot
+[ Thread-83 ] Range(start=2752512, end=3145727)
+[ Thread-83 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:53:53 GMT
+Content-length: 0
+[ ISDM ] Chunk -6455772133922640099: server busy, again in 250 ms
+[ Thread-82 ] RequestData(url=http://127.0.0.1:38979/one-slot, offset=2359296, downloaded=0, length=393216, firstRequest=false)
+[ Thread-82 ] start: 2359296, end: 2752512
+[ ISDM ] Chunk: 7294981832972165592 - Connecting to url http://127.0.0.1:38979/one-slot
+[ Thread-82 ] Range(start=2359296, end=2752511)
+[ Thread-82 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:53:53 GMT
+Content-length: 0
+[ ISDM ] Chunk 7294981832972165592: server busy, again in 937 ms
+[ ISDM ] Chunk found for takeover: 7294981832972165592
+[ ISDM ] Takeover chunk 7294981832972165592 with Chunk(id=-4173253097572440250, offset=0, length=2359296, downloaded=2359296, status=Downloading, fileHandle=isdm.core.storage.PositionalView@923e1a3, lastTakeOver=1795834432981, synced=0, response=isdm.core.network.http.HttpResponseImpl@d1c645f)
+[ ISDM ] Chunk 7294981832972165592 removed with len 393216
+[ ISDM ] Max chunk found: -6455772133922640099 with length 393216
+[ ISDM ] Splitting chunk -6455772133922640099 into 2949120 and 196608
+[ Thread-84 ] 4929189743036392150 Allocating buffer
+[ ISDM ] Takeover done, length increased for chunk -4173253097572440250
+[ Thread-84 ] RequestData(url=http://127.0.0.1:38979/one-slot, offset=2949120, downloaded=0, length=196608, firstRequest=false)
+[ Thread-84 ] start: 2949120, end: 3145728
+[ ISDM ] Chunk: 4929189743036392150 - Connecting to url http://127.0.0.1:38979/one-slot
+[ Thread-84 ] Range(start=2949120, end=3145727)
+[ Thread-84 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:53:53 GMT
+Content-length: 0
+[ ISDM ] Chunk 4929189743036392150: server busy, again in 235 ms
+[ Thread-83 ] RequestData(url=http://127.0.0.1:38979/one-slot, offset=2752512, downloaded=0, length=196608, firstRequest=false)
+[ Thread-83 ] start: 2752512, end: 2949120
+[ ISDM ] Chunk: -6455772133922640099 - Connecting to url http://127.0.0.1:38979/one-slot
+[ Thread-83 ] Range(start=2752512, end=2949119)
+[ Thread-83 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:53:53 GMT
+Content-length: 0
+[ ISDM ] Chunk -6455772133922640099: server busy, again in 403 ms
+[ ISDM ] Chunk found for takeover: -6455772133922640099
+[ ISDM ] Takeover chunk -6455772133922640099 with Chunk(id=-4173253097572440250, offset=0, length=2752512, downloaded=2752512, status=Downloading, fileHandle=isdm.core.storage.PositionalView@923e1a3, lastTakeOver=1795834433244, synced=0, response=isdm.core.network.http.HttpResponseImpl@d1c645f)
+[ ISDM ] Chunk -6455772133922640099 removed with len 196608
+[ ISDM ] Starting a tail racer for chunk 4929189743036392150
+[ ISDM ] Starting a tail racer for chunk -4173253097572440250
+[ ISDM ] Takeover done, length increased for chunk -4173253097572440250
+[ ISDM ] Chunk found for takeover: 4929189743036392150
+[ ISDM ] Takeover chunk 4929189743036392150 with Chunk(id=-4173253097572440250, offset=0, length=2949120, downloaded=2949120, status=Downloading, fileHandle=isdm.core.storage.PositionalView@923e1a3, lastTakeOver=1795834433373, synced=0, response=isdm.core.network.http.HttpResponseImpl@d1c645f)
+[ ISDM ] Chunk 4929189743036392150 removed with len 196608
+[ ISDM ] Takeover done, length increased for chunk -4173253097572440250
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -4173253097572440250
+[ ISDM ] Chunk -4173253097572440250 copy_data done
+[ ISDM ] All chunks downloaded
+[ ISDM ] Move file success: - Success(fileName=out-330.bin, outputDir=C:\Users\donpely\AppData\Local\Temp\xdm-http-test860752864470307098\out)
+[ Thread-80 ] Time taken 1.053 sec
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+]]></system-out>
+  </testcase>
+  <testcase name="serverAllowsThreeConnections_completesIntact" classname="isdm.core.TestHttpSegmentStealing" time="1.356">
+    <system-out><![CDATA[[ main ] Unable to load saved download state, starting new download: 331
+[ Thread-90 ] 9205468546636559487 Allocating buffer
+[ Thread-90 ] RequestData(url=http://127.0.0.1:16326/three-slots, offset=0, downloaded=0, length=0, firstRequest=true)
+[ ISDM ] No length for chunk, using offset only
+[ Thread-90 ] start: 0, end: null
+[ ISDM ] Chunk: 9205468546636559487 - Connecting to url http://127.0.0.1:16326/three-slots
+[ Thread-90 ] Range(start=0, end=null)
+[ ISDM ] Chunk connected 9205468546636559487
+[ ISDM ] Max chunk found: 9205468546636559487 with length 8392929
+[ ISDM ] Splitting chunk 9205468546636559487 into 4196465 and 4196464
+[ Thread-91 ] -385946546205364311 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-91 ] RequestData(url=http://127.0.0.1:16326/three-slots, offset=4196465, downloaded=0, length=4196464, firstRequest=false)
+[ Thread-91 ] start: 4196465, end: 8392929
+[ ISDM ] Chunk: -385946546205364311 - Connecting to url http://127.0.0.1:16326/three-slots
+[ Thread-91 ] Range(start=4196465, end=8392928)
+[ ISDM ] Temp file created with size 8392929
+[ ISDM ] Max chunk found: -385946546205364311 with length 4196464
+[ ISDM ] Splitting chunk -385946546205364311 into 6294697 and 2098232
+[ ISDM ] Chunk connected -385946546205364311
+[ ISDM ] Max chunk found: 9205468546636559487 with length 4130929
+[ ISDM ] Splitting chunk 9205468546636559487 into 2131001 and 2065464
+[ Thread-92 ] -4446711936510299086 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-92 ] RequestData(url=http://127.0.0.1:16326/three-slots, offset=6294697, downloaded=0, length=2098232, firstRequest=false)
+[ Thread-92 ] start: 6294697, end: 8392929
+[ ISDM ] Chunk: -4446711936510299086 - Connecting to url http://127.0.0.1:16326/three-slots
+[ Thread-92 ] Range(start=6294697, end=8392928)
+[ Thread-93 ] 1061964360640979136 Allocating buffer
+[ Thread-93 ] RequestData(url=http://127.0.0.1:16326/three-slots, offset=2131001, downloaded=0, length=2065464, firstRequest=false)
+[ Thread-93 ] start: 2131001, end: 4196465
+[ ISDM ] Chunk: 1061964360640979136 - Connecting to url http://127.0.0.1:16326/three-slots
+[ Thread-93 ] Range(start=2131001, end=4196464)
+[ ISDM ] Chunk connected -4446711936510299086
+[ ISDM ] Max chunk found: -4446711936510299086 with length 2098232
+[ ISDM ] Splitting chunk -4446711936510299086 into 7343813 and 1049116
+[ Thread-93 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:53:53 GMT
+Content-length: 0
+[ ISDM ] Chunk 1061964360640979136: server busy, again in 210 ms
+[ ISDM ] copyDataWithLength
+[ Thread-94 ] 4780138099071101769 Allocating buffer
+[ Thread-94 ] RequestData(url=http://127.0.0.1:16326/three-slots, offset=7343813, downloaded=0, length=1049116, firstRequest=false)
+[ Thread-94 ] start: 7343813, end: 8392929
+[ ISDM ] Chunk: 4780138099071101769 - Connecting to url http://127.0.0.1:16326/three-slots
+[ Thread-94 ] Range(start=7343813, end=8392928)
+[ Thread-94 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:53:53 GMT
+Content-length: 0
+[ ISDM ] Chunk 4780138099071101769: server busy, again in 241 ms
+[ Thread-93 ] RequestData(url=http://127.0.0.1:16326/three-slots, offset=2131001, downloaded=0, length=2065464, firstRequest=false)
+[ Thread-93 ] start: 2131001, end: 4196465
+[ ISDM ] Chunk: 1061964360640979136 - Connecting to url http://127.0.0.1:16326/three-slots
+[ Thread-93 ] Range(start=2131001, end=4196464)
+[ Thread-93 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:53:53 GMT
+Content-length: 0
+[ ISDM ] Chunk 1061964360640979136: server busy, again in 409 ms
+[ Thread-94 ] RequestData(url=http://127.0.0.1:16326/three-slots, offset=7343813, downloaded=0, length=1049116, firstRequest=false)
+[ Thread-94 ] start: 7343813, end: 8392929
+[ ISDM ] Chunk: 4780138099071101769 - Connecting to url http://127.0.0.1:16326/three-slots
+[ Thread-94 ] Range(start=7343813, end=8392928)
+[ Thread-94 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:53:54 GMT
+Content-length: 0
+[ ISDM ] Chunk 4780138099071101769: server busy, again in 467 ms
+[ ISDM ] Chunk found for takeover: 4780138099071101769
+[ ISDM ] Takeover chunk 4780138099071101769 with Chunk(id=-4446711936510299086, offset=6294697, length=1049116, downloaded=1049116, status=Downloading, fileHandle=isdm.core.storage.PositionalView@7e547376, lastTakeOver=0, synced=0, response=isdm.core.network.http.HttpResponseImpl@7a6bf864)
+[ ISDM ] Chunk 4780138099071101769 removed with len 1049116
+[ ISDM ] Max chunk found: 1061964360640979136 with length 2065464
+[ ISDM ] Splitting chunk 1061964360640979136 into 3163733 and 1032732
+[ Thread-95 ] -3536521432840802990 Allocating buffer
+[ ISDM ] Takeover done, length increased for chunk -4446711936510299086
+[ Thread-95 ] RequestData(url=http://127.0.0.1:16326/three-slots, offset=3163733, downloaded=0, length=1032732, firstRequest=false)
+[ Thread-95 ] start: 3163733, end: 4196465
+[ ISDM ] Chunk: -3536521432840802990 - Connecting to url http://127.0.0.1:16326/three-slots
+[ Thread-95 ] Range(start=3163733, end=4196464)
+[ Thread-95 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:53:54 GMT
+Content-length: 0
+[ ISDM ] Chunk -3536521432840802990: server busy, again in 201 ms
+[ Thread-95 ] RequestData(url=http://127.0.0.1:16326/three-slots, offset=3163733, downloaded=0, length=1032732, firstRequest=false)
+[ Thread-95 ] start: 3163733, end: 4196465
+[ ISDM ] Chunk: -3536521432840802990 - Connecting to url http://127.0.0.1:16326/three-slots
+[ Thread-95 ] Range(start=3163733, end=4196464)
+[ Thread-95 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:53:54 GMT
+Content-length: 0
+[ ISDM ] Chunk -3536521432840802990: server busy, again in 444 ms
+[ Thread-93 ] RequestData(url=http://127.0.0.1:16326/three-slots, offset=2131001, downloaded=0, length=1032732, firstRequest=false)
+[ Thread-93 ] start: 2131001, end: 3163733
+[ ISDM ] Chunk: 1061964360640979136 - Connecting to url http://127.0.0.1:16326/three-slots
+[ Thread-93 ] Range(start=2131001, end=3163732)
+[ Thread-93 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:53:54 GMT
+Content-length: 0
+[ ISDM ] Chunk 1061964360640979136: server busy, again in 976 ms
+[ ISDM ] Chunk found for takeover: 1061964360640979136
+[ ISDM ] Takeover chunk 1061964360640979136 with Chunk(id=9205468546636559487, offset=0, length=2131001, downloaded=2131001, status=Downloading, fileHandle=isdm.core.storage.PositionalView@5eb0a622, lastTakeOver=0, synced=0, response=isdm.core.network.http.HttpResponseImpl@5a8f292c)
+[ ISDM ] Chunk 1061964360640979136 removed with len 1032732
+[ ISDM ] Max chunk found: -3536521432840802990 with length 1032732
+[ ISDM ] Splitting chunk -3536521432840802990 into 3680099 and 516366
+[ Thread-96 ] -6525284919873629981 Allocating buffer
+[ ISDM ] Takeover done, length increased for chunk 9205468546636559487
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -385946546205364311
+[ ISDM ] Chunk -385946546205364311 copy_data done
+[ ISDM ] Max chunk found: -3536521432840802990 with length 516366
+[ ISDM ] Splitting chunk -3536521432840802990 into 3421916 and 258183
+[ Thread-96 ] RequestData(url=http://127.0.0.1:16326/three-slots, offset=3680099, downloaded=0, length=516366, firstRequest=false)
+[ Thread-96 ] start: 3680099, end: 4196465
+[ ISDM ] Chunk: -6525284919873629981 - Connecting to url http://127.0.0.1:16326/three-slots
+[ Thread-96 ] Range(start=3680099, end=4196464)
+[ Thread-97 ] 8642268827621317950 Allocating buffer
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -4446711936510299086
+[ ISDM ] Chunk -4446711936510299086 copy_data done
+[ ISDM ] Max chunk found: -6525284919873629981 with length 516366
+[ ISDM ] Splitting chunk -6525284919873629981 into 3938282 and 258183
+[ ISDM ] Chunk connected -6525284919873629981
+[ ISDM ] Starting a tail racer for chunk -3536521432840802990
+[ Thread-98 ] 2750302754425969757 Allocating buffer
+[ ISDM ] Starting a tail racer for chunk 8642268827621317950
+[ ISDM ] Starting a tail racer for chunk 2750302754425969757
+[ ISDM ] copyDataWithLength
+[ Thread-97 ] RequestData(url=http://127.0.0.1:16326/three-slots, offset=3421916, downloaded=0, length=258183, firstRequest=false)
+[ Thread-97 ] start: 3421916, end: 3680099
+[ ISDM ] Chunk: 8642268827621317950 - Connecting to url http://127.0.0.1:16326/three-slots
+[ Thread-97 ] Range(start=3421916, end=3680098)
+[ Thread-98 ] RequestData(url=http://127.0.0.1:16326/three-slots, offset=3938282, downloaded=0, length=258183, firstRequest=false)
+[ Thread-98 ] start: 3938282, end: 4196465
+[ ISDM ] Chunk: 2750302754425969757 - Connecting to url http://127.0.0.1:16326/three-slots
+[ Thread-98 ] Range(start=3938282, end=4196464)
+[ Thread-97 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:53:54 GMT
+Content-length: 0
+[ ISDM ] Chunk 8642268827621317950: server busy, again in 245 ms
+[ Thread-98 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:53:54 GMT
+Content-length: 0
+[ ISDM ] Chunk 2750302754425969757: server busy, again in 214 ms
+[ ISDM ] Chunk found for takeover: 2750302754425969757
+[ ISDM ] Takeover chunk 2750302754425969757 with Chunk(id=-6525284919873629981, offset=3680099, length=258183, downloaded=258183, status=Downloading, fileHandle=isdm.core.storage.PositionalView@2428e0cf, lastTakeOver=0, synced=0, response=isdm.core.network.http.HttpResponseImpl@20177092)
+[ ISDM ] Chunk 2750302754425969757 removed with len 258183
+[ ISDM ] Starting a tail racer for chunk -6525284919873629981
+[ ISDM ] Takeover done, length increased for chunk -6525284919873629981
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -6525284919873629981
+[ ISDM ] Chunk -6525284919873629981 copy_data done
+[ Thread-97 ] RequestData(url=http://127.0.0.1:16326/three-slots, offset=3421916, downloaded=0, length=258183, firstRequest=false)
+[ Thread-97 ] start: 3421916, end: 3680099
+[ ISDM ] Chunk: 8642268827621317950 - Connecting to url http://127.0.0.1:16326/three-slots
+[ Thread-97 ] Range(start=3421916, end=3680098)
+[ ISDM ] Chunk connected 8642268827621317950
+[ ISDM ] Starting a tail racer for chunk 9205468546636559487
+[ ISDM ] copyDataWithLength
+[ Thread-95 ] RequestData(url=http://127.0.0.1:16326/three-slots, offset=3163733, downloaded=0, length=258183, firstRequest=false)
+[ Thread-95 ] start: 3163733, end: 3421916
+[ ISDM ] Chunk: -3536521432840802990 - Connecting to url http://127.0.0.1:16326/three-slots
+[ Thread-95 ] Range(start=3163733, end=3421915)
+[ ISDM ] Chunk connected -3536521432840802990
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 9205468546636559487
+[ ISDM ] Chunk 9205468546636559487 copy_data done
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 8642268827621317950
+[ ISDM ] Chunk 8642268827621317950 copy_data done
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -3536521432840802990
+[ ISDM ] Chunk -3536521432840802990 copy_data done
+[ ISDM ] All chunks downloaded
+[ ISDM ] Move file success: - Success(fileName=out-331.bin, outputDir=C:\Users\donpely\AppData\Local\Temp\xdm-http-test1658306320944012583\out)
+[ Thread-95 ] Time taken 1.132 sec
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+]]></system-out>
+  </testcase>
+  <testcase name="randomSpeedsStallsAndCuts_manyRuns_alwaysCompleteIntact" classname="isdm.core.TestHttpSegmentStealing" time="32.865">
+    <system-out><![CDATA[[ main ] Unable to load saved download state, starting new download: 310
+[ Thread-104 ] 100397849576888302 Allocating buffer
+[ Thread-104 ] RequestData(url=http://127.0.0.1:35229/stress0, offset=0, downloaded=0, length=0, firstRequest=true)
+[ ISDM ] No length for chunk, using offset only
+[ Thread-104 ] start: 0, end: null
+[ ISDM ] Chunk: 100397849576888302 - Connecting to url http://127.0.0.1:35229/stress0
+[ Thread-104 ] Range(start=0, end=null)
+[ ISDM ] Chunk connected 100397849576888302
+[ ISDM ] Max chunk found: 100397849576888302 with length 6291456
+[ ISDM ] Splitting chunk 100397849576888302 into 3145728 and 3145728
+[ Thread-105 ] 4867798287852884552 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-105 ] RequestData(url=http://127.0.0.1:35229/stress0, offset=3145728, downloaded=0, length=3145728, firstRequest=false)
+[ Thread-105 ] start: 3145728, end: 6291456
+[ ISDM ] Chunk: 4867798287852884552 - Connecting to url http://127.0.0.1:35229/stress0
+[ Thread-105 ] Range(start=3145728, end=6291455)
+[ ISDM ] Temp file created with size 6291456
+[ ISDM ] Chunk connected 4867798287852884552
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  4867798287852884552
+[ ISDM ] Retrying download for chunk 4867798287852884552 from copy data
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 100397849576888302
+[ ISDM ] Chunk 100397849576888302 copy_data done
+[ ISDM ] Max chunk found: 4867798287852884552 with length 3123137
+[ ISDM ] Splitting chunk 4867798287852884552 into 4729888 and 1561568
+[ Thread-106 ] 887843809834488372 Allocating buffer
+[ Thread-106 ] RequestData(url=http://127.0.0.1:35229/stress0, offset=4729888, downloaded=0, length=1561568, firstRequest=false)
+[ Thread-106 ] start: 4729888, end: 6291456
+[ ISDM ] Chunk: 887843809834488372 - Connecting to url http://127.0.0.1:35229/stress0
+[ Thread-106 ] Range(start=4729888, end=6291455)
+[ ISDM ] Chunk connected 887843809834488372
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 887843809834488372
+[ ISDM ] Chunk 887843809834488372 copy_data done
+[ ISDM ] Max chunk found: 4867798287852884552 with length 1561569
+[ ISDM ] Splitting chunk 4867798287852884552 into 3949104 and 780784
+[ Thread-107 ] -7475305384635068331 Allocating buffer
+[ Thread-107 ] RequestData(url=http://127.0.0.1:35229/stress0, offset=3949104, downloaded=0, length=780784, firstRequest=false)
+[ Thread-107 ] start: 3949104, end: 4729888
+[ ISDM ] Chunk: -7475305384635068331 - Connecting to url http://127.0.0.1:35229/stress0
+[ Thread-107 ] Range(start=3949104, end=4729887)
+[ ISDM ] Chunk connected -7475305384635068331
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -7475305384635068331
+[ ISDM ] Chunk -7475305384635068331 copy_data done
+[ ISDM ] Max chunk found: 4867798287852884552 with length 780785
+[ ISDM ] Splitting chunk 4867798287852884552 into 3558712 and 390392
+[ Thread-108 ] 4305419187845153198 Allocating buffer
+[ Thread-108 ] RequestData(url=http://127.0.0.1:35229/stress0, offset=3558712, downloaded=0, length=390392, firstRequest=false)
+[ Thread-108 ] start: 3558712, end: 3949104
+[ ISDM ] Chunk: 4305419187845153198 - Connecting to url http://127.0.0.1:35229/stress0
+[ Thread-108 ] Range(start=3558712, end=3949103)
+[ ISDM ] Chunk connected 4305419187845153198
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  4305419187845153198
+[ ISDM ] Retrying download for chunk 4305419187845153198 from copy data
+[ Thread-105 ] RequestData(url=http://127.0.0.1:35229/stress0, offset=3145728, downloaded=22591, length=412984, firstRequest=false)
+[ Thread-105 ] start: 3168319, end: 3558712
+[ ISDM ] Chunk: 4867798287852884552 - Connecting to url http://127.0.0.1:35229/stress0
+[ Thread-105 ] Range(start=3168319, end=3558711)
+[ ISDM ] Chunk connected 4867798287852884552
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 4867798287852884552
+[ ISDM ] Chunk 4867798287852884552 copy_data done
+[ ISDM ] Starting a tail racer for chunk 4305419187845153198
+[ Thread-108 ] RequestData(url=http://127.0.0.1:35229/stress0, offset=3558712, downloaded=171594, length=390392, firstRequest=false)
+[ Thread-108 ] start: 3730306, end: 3949104
+[ ISDM ] Chunk: 4305419187845153198 - Connecting to url http://127.0.0.1:35229/stress0
+[ Thread-108 ] Range(start=3730306, end=3949103)
+[ ISDM ] Chunk connected 4305419187845153198
+[ ISDM ] copyDataWithLength
+[ ISDM ] Tail racer for chunk 4305419187845153198: fetching 3861378-3949103
+[ ISDM ] All chunks downloaded
+[ ISDM ] Move file success: - Success(fileName=out-310.bin, outputDir=C:\Users\donpely\AppData\Local\Temp\xdm-http-test13522968164363368474\out)
+[ xdm-tail-race-4305419187845153198 ] Time taken 7.072 sec
+[ ISDM ] Tail racer finished chunk 4305419187845153198
+[ Thread-108 ] Chunk cancelled: 4305419187845153198
+[ ISDM ] Chunk 4305419187845153198 cancelled during copy_data
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ main ] Unable to load saved download state, starting new download: 311
+[ Thread-111 ] -1949466212707869423 Allocating buffer
+[ Thread-111 ] RequestData(url=http://127.0.0.1:35229/stress1, offset=0, downloaded=0, length=0, firstRequest=true)
+[ ISDM ] No length for chunk, using offset only
+[ Thread-111 ] start: 0, end: null
+[ ISDM ] Chunk: -1949466212707869423 - Connecting to url http://127.0.0.1:35229/stress1
+[ Thread-111 ] Range(start=0, end=null)
+[ ISDM ] Chunk connected -1949466212707869423
+[ ISDM ] Max chunk found: -1949466212707869423 with length 6303801
+[ ISDM ] Splitting chunk -1949466212707869423 into 3151901 and 3151900
+[ Thread-112 ] -4659885714895946801 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ ISDM ] Temp file created with size 6303801
+[ Thread-112 ] RequestData(url=http://127.0.0.1:35229/stress1, offset=3151901, downloaded=0, length=3151900, firstRequest=false)
+[ Thread-112 ] start: 3151901, end: 6303801
+[ ISDM ] Chunk: -4659885714895946801 - Connecting to url http://127.0.0.1:35229/stress1
+[ Thread-112 ] Range(start=3151901, end=6303800)
+[ ISDM ] Max chunk found: -4659885714895946801 with length 3151900
+[ ISDM ] Splitting chunk -4659885714895946801 into 4727851 and 1575950
+[ ISDM ] Chunk connected -4659885714895946801
+[ ISDM ] copyDataWithLength
+[ Thread-113 ] 2315525525177361500 Allocating buffer
+[ Thread-113 ] RequestData(url=http://127.0.0.1:35229/stress1, offset=4727851, downloaded=0, length=1575950, firstRequest=false)
+[ Thread-113 ] start: 4727851, end: 6303801
+[ ISDM ] Chunk: 2315525525177361500 - Connecting to url http://127.0.0.1:35229/stress1
+[ Thread-113 ] Range(start=4727851, end=6303800)
+[ ISDM ] Chunk connected 2315525525177361500
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  -4659885714895946801
+[ ISDM ] Retrying download for chunk -4659885714895946801 from copy data
+[ ISDM ] Error reading data for chunk  2315525525177361500
+[ ISDM ] Retrying download for chunk 2315525525177361500 from copy data
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -1949466212707869423
+[ ISDM ] Chunk -1949466212707869423 copy_data done
+[ ISDM ] Max chunk found: -4659885714895946801 with length 1457896
+[ ISDM ] Splitting chunk -4659885714895946801 into 3998903 and 728948
+[ Thread-114 ] -1609436283526904606 Allocating buffer
+[ Thread-114 ] RequestData(url=http://127.0.0.1:35229/stress1, offset=3998903, downloaded=0, length=728948, firstRequest=false)
+[ Thread-114 ] start: 3998903, end: 4727851
+[ ISDM ] Chunk: -1609436283526904606 - Connecting to url http://127.0.0.1:35229/stress1
+[ Thread-114 ] Range(start=3998903, end=4727850)
+[ ISDM ] Chunk connected -1609436283526904606
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -1609436283526904606
+[ ISDM ] Chunk -1609436283526904606 copy_data done
+[ ISDM ] Max chunk found: 2315525525177361500 with length 1403460
+[ ISDM ] Splitting chunk 2315525525177361500 into 5602071 and 701730
+[ Thread-115 ] 4940668337386142286 Allocating buffer
+[ Thread-115 ] RequestData(url=http://127.0.0.1:35229/stress1, offset=5602071, downloaded=0, length=701730, firstRequest=false)
+[ Thread-115 ] start: 5602071, end: 6303801
+[ ISDM ] Chunk: 4940668337386142286 - Connecting to url http://127.0.0.1:35229/stress1
+[ Thread-115 ] Range(start=5602071, end=6303800)
+[ ISDM ] Chunk connected 4940668337386142286
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 4940668337386142286
+[ ISDM ] Chunk 4940668337386142286 copy_data done
+[ ISDM ] Max chunk found: -4659885714895946801 with length 728948
+[ ISDM ] Splitting chunk -4659885714895946801 into 3634429 and 364474
+[ Thread-116 ] -1431968029702688458 Allocating buffer
+[ Thread-116 ] RequestData(url=http://127.0.0.1:35229/stress1, offset=3634429, downloaded=0, length=364474, firstRequest=false)
+[ Thread-116 ] start: 3634429, end: 3998903
+[ ISDM ] Chunk: -1431968029702688458 - Connecting to url http://127.0.0.1:35229/stress1
+[ Thread-116 ] Range(start=3634429, end=3998902)
+[ ISDM ] Chunk connected -1431968029702688458
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -1431968029702688458
+[ ISDM ] Chunk -1431968029702688458 copy_data done
+[ ISDM ] Max chunk found: 2315525525177361500 with length 701730
+[ ISDM ] Splitting chunk 2315525525177361500 into 5251206 and 350865
+[ Thread-117 ] 6458716791686739957 Allocating buffer
+[ Thread-117 ] RequestData(url=http://127.0.0.1:35229/stress1, offset=5251206, downloaded=0, length=350865, firstRequest=false)
+[ Thread-117 ] start: 5251206, end: 5602071
+[ ISDM ] Chunk: 6458716791686739957 - Connecting to url http://127.0.0.1:35229/stress1
+[ Thread-117 ] Range(start=5251206, end=5602070)
+[ ISDM ] Chunk connected 6458716791686739957
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 6458716791686739957
+[ ISDM ] Chunk 6458716791686739957 copy_data done
+[ ISDM ] Max chunk found: -4659885714895946801 with length 364474
+[ ISDM ] Splitting chunk -4659885714895946801 into 3452192 and 182237
+[ Thread-118 ] -3903247579970146611 Allocating buffer
+[ Thread-118 ] RequestData(url=http://127.0.0.1:35229/stress1, offset=3452192, downloaded=0, length=182237, firstRequest=false)
+[ Thread-118 ] start: 3452192, end: 3634429
+[ ISDM ] Chunk: -3903247579970146611 - Connecting to url http://127.0.0.1:35229/stress1
+[ Thread-118 ] Range(start=3452192, end=3634428)
+[ ISDM ] Chunk connected -3903247579970146611
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -3903247579970146611
+[ ISDM ] Chunk -3903247579970146611 copy_data done
+[ ISDM ] Max chunk found: 2315525525177361500 with length 350865
+[ ISDM ] Splitting chunk 2315525525177361500 into 5075774 and 175432
+[ Thread-119 ] -3125089667188744592 Allocating buffer
+[ Thread-119 ] RequestData(url=http://127.0.0.1:35229/stress1, offset=5075774, downloaded=0, length=175432, firstRequest=false)
+[ Thread-119 ] start: 5075774, end: 5251206
+[ ISDM ] Chunk: -3125089667188744592 - Connecting to url http://127.0.0.1:35229/stress1
+[ Thread-119 ] Range(start=5075774, end=5251205)
+[ ISDM ] Chunk connected -3125089667188744592
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -3125089667188744592
+[ ISDM ] Chunk -3125089667188744592 copy_data done
+[ ISDM ] Starting a tail racer for chunk -4659885714895946801
+[ ISDM ] Tail racer for chunk -4659885714895946801: fetching 3269955-3452191
+[ ISDM ] Tail racer for chunk -4659885714895946801: read failed: java.net.SocketTimeoutException: timeout
+[ Thread-112 ] RequestData(url=http://127.0.0.1:35229/stress1, offset=3151901, downloaded=118054, length=300291, firstRequest=false)
+[ Thread-112 ] start: 3269955, end: 3452192
+[ ISDM ] Chunk: -4659885714895946801 - Connecting to url http://127.0.0.1:35229/stress1
+[ Thread-112 ] Range(start=3269955, end=3452191)
+[ ISDM ] Chunk connected -4659885714895946801
+[ ISDM ] Starting a tail racer for chunk 2315525525177361500
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -4659885714895946801
+[ ISDM ] Chunk -4659885714895946801 copy_data done
+[ Thread-113 ] RequestData(url=http://127.0.0.1:35229/stress1, offset=4727851, downloaded=172490, length=347923, firstRequest=false)
+[ Thread-113 ] start: 4900341, end: 5075774
+[ ISDM ] Chunk: 2315525525177361500 - Connecting to url http://127.0.0.1:35229/stress1
+[ Thread-113 ] Range(start=4900341, end=5075773)
+[ ISDM ] Chunk connected 2315525525177361500
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 2315525525177361500
+[ ISDM ] Chunk 2315525525177361500 copy_data done
+[ ISDM ] All chunks downloaded
+[ ISDM ] Move file success: - Success(fileName=out-311.bin, outputDir=C:\Users\donpely\AppData\Local\Temp\xdm-http-test13522968164363368474\out)
+[ Thread-113 ] Time taken 5.106 sec
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ main ] Unable to load saved download state, starting new download: 312
+[ Thread-122 ] 5994485098109904903 Allocating buffer
+[ Thread-122 ] RequestData(url=http://127.0.0.1:35229/stress2, offset=0, downloaded=0, length=0, firstRequest=true)
+[ ISDM ] No length for chunk, using offset only
+[ Thread-122 ] start: 0, end: null
+[ ISDM ] Chunk: 5994485098109904903 - Connecting to url http://127.0.0.1:35229/stress2
+[ Thread-122 ] Range(start=0, end=null)
+[ ISDM ] Chunk connected 5994485098109904903
+[ ISDM ] Max chunk found: 5994485098109904903 with length 6316146
+[ ISDM ] Splitting chunk 5994485098109904903 into 3158073 and 3158073
+[ Thread-123 ] -3711590337932090709 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-123 ] RequestData(url=http://127.0.0.1:35229/stress2, offset=3158073, downloaded=0, length=3158073, firstRequest=false)
+[ Thread-123 ] start: 3158073, end: 6316146
+[ ISDM ] Chunk: -3711590337932090709 - Connecting to url http://127.0.0.1:35229/stress2
+[ Thread-123 ] Range(start=3158073, end=6316145)
+[ ISDM ] Temp file created with size 6316146
+[ ISDM ] Max chunk found: -3711590337932090709 with length 3158073
+[ ISDM ] Splitting chunk -3711590337932090709 into 4737110 and 1579036
+[ ISDM ] Chunk connected -3711590337932090709
+[ ISDM ] Max chunk found: 5994485098109904903 with length 3092537
+[ ISDM ] Splitting chunk 5994485098109904903 into 1611805 and 1546268
+[ Thread-124 ] 2052342301092727861 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-124 ] RequestData(url=http://127.0.0.1:35229/stress2, offset=4737110, downloaded=0, length=1579036, firstRequest=false)
+[ Thread-124 ] start: 4737110, end: 6316146
+[ ISDM ] Chunk: 2052342301092727861 - Connecting to url http://127.0.0.1:35229/stress2
+[ Thread-124 ] Range(start=4737110, end=6316145)
+[ Thread-125 ] 8603095827553407739 Allocating buffer
+[ Thread-125 ] RequestData(url=http://127.0.0.1:35229/stress2, offset=1611805, downloaded=0, length=1546268, firstRequest=false)
+[ Thread-125 ] start: 1611805, end: 3158073
+[ ISDM ] Chunk: 8603095827553407739 - Connecting to url http://127.0.0.1:35229/stress2
+[ Thread-125 ] Range(start=1611805, end=3158072)
+[ ISDM ] Chunk connected 2052342301092727861
+[ ISDM ] Chunk connected 8603095827553407739
+[ ISDM ] copyDataWithLength
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  8603095827553407739
+[ ISDM ] Retrying download for chunk 8603095827553407739 from copy data
+[ ISDM ] Error reading data for chunk  2052342301092727861
+[ ISDM ] Retrying download for chunk 2052342301092727861 from copy data
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 5994485098109904903
+[ ISDM ] Chunk 5994485098109904903 copy_data done
+[ ISDM ] Max chunk found: 8603095827553407739 with length 1477253
+[ ISDM ] Splitting chunk 8603095827553407739 into 2419447 and 738626
+[ Thread-126 ] -2485450631530179062 Allocating buffer
+[ Thread-126 ] RequestData(url=http://127.0.0.1:35229/stress2, offset=2419447, downloaded=0, length=738626, firstRequest=false)
+[ Thread-126 ] start: 2419447, end: 3158073
+[ ISDM ] Chunk: -2485450631530179062 - Connecting to url http://127.0.0.1:35229/stress2
+[ Thread-126 ] Range(start=2419447, end=3158072)
+[ ISDM ] Chunk connected -2485450631530179062
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -3711590337932090709
+[ ISDM ] Chunk -3711590337932090709 copy_data done
+[ ISDM ] Max chunk found: 2052342301092727861 with length 1391199
+[ ISDM ] Splitting chunk 2052342301092727861 into 5620547 and 695599
+[ Thread-127 ] 2143385816733297706 Allocating buffer
+[ Thread-127 ] RequestData(url=http://127.0.0.1:35229/stress2, offset=5620547, downloaded=0, length=695599, firstRequest=false)
+[ Thread-127 ] start: 5620547, end: 6316146
+[ ISDM ] Chunk: 2143385816733297706 - Connecting to url http://127.0.0.1:35229/stress2
+[ Thread-127 ] Range(start=5620547, end=6316145)
+[ ISDM ] Chunk connected 2143385816733297706
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -2485450631530179062
+[ ISDM ] Chunk -2485450631530179062 copy_data done
+[ ISDM ] Max chunk found: 8603095827553407739 with length 738627
+[ ISDM ] Splitting chunk 8603095827553407739 into 2050134 and 369313
+[ Thread-128 ] -268113894923242722 Allocating buffer
+[ Thread-128 ] RequestData(url=http://127.0.0.1:35229/stress2, offset=2050134, downloaded=0, length=369313, firstRequest=false)
+[ Thread-128 ] start: 2050134, end: 2419447
+[ ISDM ] Chunk: -268113894923242722 - Connecting to url http://127.0.0.1:35229/stress2
+[ Thread-128 ] Range(start=2050134, end=2419446)
+[ ISDM ] Chunk connected -268113894923242722
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 2143385816733297706
+[ ISDM ] Chunk 2143385816733297706 copy_data done
+[ ISDM ] Max chunk found: 2052342301092727861 with length 695600
+[ ISDM ] Splitting chunk 2052342301092727861 into 5272747 and 347800
+[ Thread-129 ] -2310965035723073143 Allocating buffer
+[ Thread-129 ] RequestData(url=http://127.0.0.1:35229/stress2, offset=5272747, downloaded=0, length=347800, firstRequest=false)
+[ Thread-129 ] start: 5272747, end: 5620547
+[ ISDM ] Chunk: -2310965035723073143 - Connecting to url http://127.0.0.1:35229/stress2
+[ Thread-129 ] Range(start=5272747, end=5620546)
+[ ISDM ] Chunk connected -2310965035723073143
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -268113894923242722
+[ ISDM ] Chunk -268113894923242722 copy_data done
+[ ISDM ] Max chunk found: 8603095827553407739 with length 369314
+[ ISDM ] Splitting chunk 8603095827553407739 into 1865477 and 184657
+[ Thread-130 ] 2353269415134891790 Allocating buffer
+[ Thread-130 ] RequestData(url=http://127.0.0.1:35229/stress2, offset=1865477, downloaded=0, length=184657, firstRequest=false)
+[ Thread-130 ] start: 1865477, end: 2050134
+[ ISDM ] Chunk: 2353269415134891790 - Connecting to url http://127.0.0.1:35229/stress2
+[ Thread-130 ] Range(start=1865477, end=2050133)
+[ ISDM ] Chunk connected 2353269415134891790
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -2310965035723073143
+[ ISDM ] Chunk -2310965035723073143 copy_data done
+[ ISDM ] Max chunk found: 2052342301092727861 with length 347800
+[ ISDM ] Splitting chunk 2052342301092727861 into 5098847 and 173900
+[ Thread-131 ] -2973309042488069110 Allocating buffer
+[ Thread-131 ] RequestData(url=http://127.0.0.1:35229/stress2, offset=5098847, downloaded=0, length=173900, firstRequest=false)
+[ Thread-131 ] start: 5098847, end: 5272747
+[ ISDM ] Chunk: -2973309042488069110 - Connecting to url http://127.0.0.1:35229/stress2
+[ Thread-131 ] Range(start=5098847, end=5272746)
+[ ISDM ] Chunk connected -2973309042488069110
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 2353269415134891790
+[ ISDM ] Chunk 2353269415134891790 copy_data done
+[ ISDM ] Starting a tail racer for chunk 8603095827553407739
+[ ISDM ] Error reading data for chunk  -2973309042488069110
+[ ISDM ] Retrying download for chunk -2973309042488069110 from copy data
+[ ISDM ] Tail racer for chunk 8603095827553407739: fetching 1680820-1865476
+[ ISDM ] Starting a tail racer for chunk 2052342301092727861
+[ ISDM ] Tail racer finished chunk 8603095827553407739
+[ ISDM ] Tail racer for chunk 2052342301092727861: fetching 4924947-5098846
+[ ISDM ] Starting a tail racer for chunk -2973309042488069110
+[ ISDM ] Tail racer finished chunk 2052342301092727861
+[ Thread-131 ] RequestData(url=http://127.0.0.1:35229/stress2, offset=5098847, downloaded=126514, length=173900, firstRequest=false)
+[ Thread-131 ] start: 5225361, end: 5272747
+[ ISDM ] Chunk: -2973309042488069110 - Connecting to url http://127.0.0.1:35229/stress2
+[ Thread-131 ] Range(start=5225361, end=5272746)
+[ ISDM ] Chunk connected -2973309042488069110
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -2973309042488069110
+[ ISDM ] Chunk -2973309042488069110 copy_data done
+[ ISDM ] All chunks downloaded
+[ ISDM ] Move file success: - Success(fileName=out-312.bin, outputDir=C:\Users\donpely\AppData\Local\Temp\xdm-http-test13522968164363368474\out)
+[ Thread-131 ] Time taken 5.676 sec
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ main ] Unable to load saved download state, starting new download: 313
+[ Thread-134 ] -5221188971289113296 Allocating buffer
+[ Thread-134 ] RequestData(url=http://127.0.0.1:35229/stress3, offset=0, downloaded=0, length=0, firstRequest=true)
+[ ISDM ] No length for chunk, using offset only
+[ Thread-134 ] start: 0, end: null
+[ ISDM ] Chunk: -5221188971289113296 - Connecting to url http://127.0.0.1:35229/stress3
+[ Thread-134 ] Range(start=0, end=null)
+[ ISDM ] Chunk connected -5221188971289113296
+[ ISDM ] Max chunk found: -5221188971289113296 with length 6328491
+[ ISDM ] Splitting chunk -5221188971289113296 into 3164246 and 3164245
+[ Thread-135 ] -3671662041015499411 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-135 ] RequestData(url=http://127.0.0.1:35229/stress3, offset=3164246, downloaded=0, length=3164245, firstRequest=false)
+[ Thread-135 ] start: 3164246, end: 6328491
+[ ISDM ] Chunk: -3671662041015499411 - Connecting to url http://127.0.0.1:35229/stress3
+[ Thread-135 ] Range(start=3164246, end=6328490)
+[ ISDM ] Temp file created with size 6328491
+[ ISDM ] Max chunk found: -3671662041015499411 with length 3164245
+[ ISDM ] Splitting chunk -3671662041015499411 into 4746369 and 1582122
+[ ISDM ] Chunk connected -3671662041015499411
+[ ISDM ] Max chunk found: -5221188971289113296 with length 3098710
+[ ISDM ] Splitting chunk -5221188971289113296 into 1614891 and 1549355
+[ Thread-136 ] 1909573909984823453 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-136 ] RequestData(url=http://127.0.0.1:35229/stress3, offset=4746369, downloaded=0, length=1582122, firstRequest=false)
+[ Thread-136 ] start: 4746369, end: 6328491
+[ ISDM ] Chunk: 1909573909984823453 - Connecting to url http://127.0.0.1:35229/stress3
+[ Thread-136 ] Range(start=4746369, end=6328490)
+[ Thread-137 ] -5821104646405304675 Allocating buffer
+[ Thread-137 ] RequestData(url=http://127.0.0.1:35229/stress3, offset=1614891, downloaded=0, length=1549355, firstRequest=false)
+[ Thread-137 ] start: 1614891, end: 3164246
+[ ISDM ] Chunk: -5821104646405304675 - Connecting to url http://127.0.0.1:35229/stress3
+[ Thread-137 ] Range(start=1614891, end=3164245)
+[ ISDM ] Chunk connected 1909573909984823453
+[ ISDM ] Chunk connected -5821104646405304675
+[ ISDM ] Max chunk found: 1909573909984823453 with length 1582122
+[ ISDM ] Splitting chunk 1909573909984823453 into 5537430 and 791061
+[ ISDM ] copyDataWithLength
+[ ISDM ] copyDataWithLength
+[ Thread-138 ] 7539484545572719027 Allocating buffer
+[ Thread-138 ] RequestData(url=http://127.0.0.1:35229/stress3, offset=5537430, downloaded=0, length=791061, firstRequest=false)
+[ Thread-138 ] start: 5537430, end: 6328491
+[ ISDM ] Chunk: 7539484545572719027 - Connecting to url http://127.0.0.1:35229/stress3
+[ Thread-138 ] Range(start=5537430, end=6328490)
+[ ISDM ] Chunk connected 7539484545572719027
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -5221188971289113296
+[ ISDM ] Chunk -5221188971289113296 copy_data done
+[ ISDM ] Max chunk found: -5821104646405304675 with length 1483819
+[ ISDM ] Splitting chunk -5821104646405304675 into 2422337 and 741909
+[ Thread-139 ] 170014627827741866 Allocating buffer
+[ Thread-139 ] RequestData(url=http://127.0.0.1:35229/stress3, offset=2422337, downloaded=0, length=741909, firstRequest=false)
+[ Thread-139 ] start: 2422337, end: 3164246
+[ ISDM ] Chunk: 170014627827741866 - Connecting to url http://127.0.0.1:35229/stress3
+[ Thread-139 ] Range(start=2422337, end=3164245)
+[ ISDM ] Chunk connected 170014627827741866
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  7539484545572719027
+[ ISDM ] Retrying download for chunk 7539484545572719027 from copy data
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 170014627827741866
+[ ISDM ] Chunk 170014627827741866 copy_data done
+[ ISDM ] Max chunk found: -3671662041015499411 with length 730155
+[ ISDM ] Splitting chunk -3671662041015499411 into 4381292 and 365077
+[ Thread-140 ] -7184954807904664330 Allocating buffer
+[ Thread-140 ] RequestData(url=http://127.0.0.1:35229/stress3, offset=4381292, downloaded=0, length=365077, firstRequest=false)
+[ Thread-140 ] start: 4381292, end: 4746369
+[ ISDM ] Chunk: -7184954807904664330 - Connecting to url http://127.0.0.1:35229/stress3
+[ Thread-140 ] Range(start=4381292, end=4746368)
+[ ISDM ] Chunk connected -7184954807904664330
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -3671662041015499411
+[ ISDM ] Chunk -3671662041015499411 copy_data done
+[ ISDM ] Max chunk found: 7539484545572719027 with length 645581
+[ ISDM ] Splitting chunk 7539484545572719027 into 6005701 and 322790
+[ Thread-141 ] 7985915545221632025 Allocating buffer
+[ Thread-141 ] RequestData(url=http://127.0.0.1:35229/stress3, offset=6005701, downloaded=0, length=322790, firstRequest=false)
+[ Thread-141 ] start: 6005701, end: 6328491
+[ ISDM ] Chunk: 7985915545221632025 - Connecting to url http://127.0.0.1:35229/stress3
+[ Thread-141 ] Range(start=6005701, end=6328490)
+[ ISDM ] Chunk connected 7985915545221632025
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -7184954807904664330
+[ ISDM ] Chunk -7184954807904664330 copy_data done
+[ ISDM ] Max chunk found: -5821104646405304675 with length 610838
+[ ISDM ] Splitting chunk -5821104646405304675 into 2116918 and 305419
+[ Thread-142 ] -3934054160919367451 Allocating buffer
+[ Thread-142 ] RequestData(url=http://127.0.0.1:35229/stress3, offset=2116918, downloaded=0, length=305419, firstRequest=false)
+[ Thread-142 ] start: 2116918, end: 2422337
+[ ISDM ] Chunk: -3934054160919367451 - Connecting to url http://127.0.0.1:35229/stress3
+[ Thread-142 ] Range(start=2116918, end=2422336)
+[ ISDM ] Chunk connected -3934054160919367451
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 7985915545221632025
+[ ISDM ] Chunk 7985915545221632025 copy_data done
+[ ISDM ] Max chunk found: 7539484545572719027 with length 322791
+[ ISDM ] Splitting chunk 7539484545572719027 into 5844306 and 161395
+[ Thread-143 ] -4367707889617776941 Allocating buffer
+[ Thread-143 ] RequestData(url=http://127.0.0.1:35229/stress3, offset=5844306, downloaded=0, length=161395, firstRequest=false)
+[ Thread-143 ] start: 5844306, end: 6005701
+[ ISDM ] Chunk: -4367707889617776941 - Connecting to url http://127.0.0.1:35229/stress3
+[ Thread-143 ] Range(start=5844306, end=6005700)
+[ ISDM ] Chunk connected -4367707889617776941
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 1909573909984823453
+[ ISDM ] Chunk 1909573909984823453 copy_data done
+[ ISDM ] Max chunk found: -5821104646405304675 with length 305419
+[ ISDM ] Splitting chunk -5821104646405304675 into 1964209 and 152709
+[ Thread-144 ] 1238781051636752542 Allocating buffer
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -4367707889617776941
+[ ISDM ] Chunk -4367707889617776941 copy_data done
+[ ISDM ] Starting a tail racer for chunk -3934054160919367451
+[ Thread-144 ] RequestData(url=http://127.0.0.1:35229/stress3, offset=1964209, downloaded=0, length=152709, firstRequest=false)
+[ Thread-144 ] start: 1964209, end: 2116918
+[ ISDM ] Chunk: 1238781051636752542 - Connecting to url http://127.0.0.1:35229/stress3
+[ Thread-144 ] Range(start=1964209, end=2116917)
+[ ISDM ] Chunk connected 1238781051636752542
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 1238781051636752542
+[ ISDM ] Chunk 1238781051636752542 copy_data done
+[ ISDM ] Starting a tail racer for chunk 7539484545572719027
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -3934054160919367451
+[ ISDM ] Chunk -3934054160919367451 copy_data done
+[ ISDM ] Starting a tail racer for chunk -5821104646405304675
+[ ISDM ] Error reading data for chunk  -5821104646405304675
+[ ISDM ] Retrying download for chunk -5821104646405304675 from copy data
+[ ISDM ] Tail racer for chunk 7539484545572719027: fetching 5682910-5844305
+[ ISDM ] Tail racer finished chunk 7539484545572719027
+[ ISDM ] Tail racer for chunk -5821104646405304675: fetching 1826433-1964208
+[ ISDM ] All chunks downloaded
+[ ISDM ] Move file success: - Success(fileName=out-313.bin, outputDir=C:\Users\donpely\AppData\Local\Temp\xdm-http-test13522968164363368474\out)
+[ xdm-tail-race--5821104646405304675 ] Time taken 2.309 sec
+[ ISDM ] Tail racer finished chunk -5821104646405304675
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ main ] Unable to load saved download state, starting new download: 314
+[ Thread-147 ] -4636083334250151531 Allocating buffer
+[ Thread-147 ] RequestData(url=http://127.0.0.1:35229/stress4, offset=0, downloaded=0, length=0, firstRequest=true)
+[ ISDM ] No length for chunk, using offset only
+[ Thread-147 ] start: 0, end: null
+[ ISDM ] Chunk: -4636083334250151531 - Connecting to url http://127.0.0.1:35229/stress4
+[ Thread-147 ] Range(start=0, end=null)
+[ ISDM ] Chunk connected -4636083334250151531
+[ ISDM ] Max chunk found: -4636083334250151531 with length 6340836
+[ ISDM ] Splitting chunk -4636083334250151531 into 3170418 and 3170418
+[ Thread-148 ] -7393912039877981637 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-148 ] RequestData(url=http://127.0.0.1:35229/stress4, offset=3170418, downloaded=0, length=3170418, firstRequest=false)
+[ Thread-148 ] start: 3170418, end: 6340836
+[ ISDM ] Chunk: -7393912039877981637 - Connecting to url http://127.0.0.1:35229/stress4
+[ Thread-148 ] Range(start=3170418, end=6340835)
+[ ISDM ] Temp file created with size 6340836
+[ ISDM ] Max chunk found: -7393912039877981637 with length 3170418
+[ ISDM ] Splitting chunk -7393912039877981637 into 4755627 and 1585209
+[ ISDM ] Chunk connected -7393912039877981637
+[ ISDM ] Max chunk found: -4636083334250151531 with length 3104882
+[ ISDM ] Splitting chunk -4636083334250151531 into 1617977 and 1552441
+[ Thread-149 ] -5248201719509887291 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-149 ] RequestData(url=http://127.0.0.1:35229/stress4, offset=4755627, downloaded=0, length=1585209, firstRequest=false)
+[ Thread-149 ] start: 4755627, end: 6340836
+[ ISDM ] Chunk: -5248201719509887291 - Connecting to url http://127.0.0.1:35229/stress4
+[ Thread-149 ] Range(start=4755627, end=6340835)
+[ Thread-150 ] -8501520959680027381 Allocating buffer
+[ Thread-150 ] RequestData(url=http://127.0.0.1:35229/stress4, offset=1617977, downloaded=0, length=1552441, firstRequest=false)
+[ Thread-150 ] start: 1617977, end: 3170418
+[ ISDM ] Chunk: -8501520959680027381 - Connecting to url http://127.0.0.1:35229/stress4
+[ Thread-150 ] Range(start=1617977, end=3170417)
+[ ISDM ] Chunk connected -8501520959680027381
+[ ISDM ] Chunk connected -5248201719509887291
+[ ISDM ] Max chunk found: -5248201719509887291 with length 1585209
+[ ISDM ] Splitting chunk -5248201719509887291 into 5548232 and 792604
+[ ISDM ] Max chunk found: -8501520959680027381 with length 1552441
+[ ISDM ] Splitting chunk -8501520959680027381 into 2394198 and 776220
+[ Thread-151 ] 1923683530225251388 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ ISDM ] copyDataWithLength
+[ Thread-151 ] RequestData(url=http://127.0.0.1:35229/stress4, offset=5548232, downloaded=0, length=792604, firstRequest=false)
+[ Thread-151 ] start: 5548232, end: 6340836
+[ ISDM ] Chunk: 1923683530225251388 - Connecting to url http://127.0.0.1:35229/stress4
+[ Thread-151 ] Range(start=5548232, end=6340835)
+[ ISDM ] Error reading data for chunk  -7393912039877981637
+[ ISDM ] Retrying download for chunk -7393912039877981637 from copy data
+[ ISDM ] Chunk connected 1923683530225251388
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  1923683530225251388
+[ ISDM ] Retrying download for chunk 1923683530225251388 from copy data
+[ Thread-152 ] -8370081222302591313 Allocating buffer
+[ Thread-152 ] RequestData(url=http://127.0.0.1:35229/stress4, offset=2394198, downloaded=0, length=776220, firstRequest=false)
+[ Thread-152 ] start: 2394198, end: 3170418
+[ ISDM ] Chunk: -8370081222302591313 - Connecting to url http://127.0.0.1:35229/stress4
+[ Thread-152 ] Range(start=2394198, end=3170417)
+[ ISDM ] Chunk connected -8370081222302591313
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -8501520959680027381
+[ ISDM ] Chunk -8501520959680027381 copy_data done
+[ ISDM ] Max chunk found: -7393912039877981637 with length 1480634
+[ ISDM ] Splitting chunk -7393912039877981637 into 4015310 and 740317
+[ Thread-153 ] 1610136804936917860 Allocating buffer
+[ Thread-153 ] RequestData(url=http://127.0.0.1:35229/stress4, offset=4015310, downloaded=0, length=740317, firstRequest=false)
+[ Thread-153 ] start: 4015310, end: 4755627
+[ ISDM ] Chunk: 1610136804936917860 - Connecting to url http://127.0.0.1:35229/stress4
+[ Thread-153 ] Range(start=4015310, end=4755626)
+[ ISDM ] Chunk connected 1610136804936917860
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -8370081222302591313
+[ ISDM ] Chunk -8370081222302591313 copy_data done
+[ ISDM ] Max chunk found: -4636083334250151531 with length 1224761
+[ ISDM ] Splitting chunk -4636083334250151531 into 1005597 and 612380
+[ Thread-154 ] -7283145757759458563 Allocating buffer
+[ Thread-154 ] RequestData(url=http://127.0.0.1:35229/stress4, offset=1005597, downloaded=0, length=612380, firstRequest=false)
+[ Thread-154 ] start: 1005597, end: 1617977
+[ ISDM ] Chunk: -7283145757759458563 - Connecting to url http://127.0.0.1:35229/stress4
+[ Thread-154 ] Range(start=1005597, end=1617976)
+[ ISDM ] Chunk connected -7283145757759458563
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -5248201719509887291
+[ ISDM ] Chunk -5248201719509887291 copy_data done
+[ ISDM ] Max chunk found: -7393912039877981637 with length 740317
+[ ISDM ] Splitting chunk -7393912039877981637 into 3645152 and 370158
+[ ISDM ] Error reading data for chunk  -7283145757759458563
+[ ISDM ] Retrying download for chunk -7283145757759458563 from copy data
+[ Thread-155 ] 4998720007394857099 Allocating buffer
+[ Thread-155 ] RequestData(url=http://127.0.0.1:35229/stress4, offset=3645152, downloaded=0, length=370158, firstRequest=false)
+[ Thread-155 ] start: 3645152, end: 4015310
+[ ISDM ] Chunk: 4998720007394857099 - Connecting to url http://127.0.0.1:35229/stress4
+[ Thread-155 ] Range(start=3645152, end=4015309)
+[ ISDM ] Chunk connected 4998720007394857099
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 4998720007394857099
+[ ISDM ] Chunk 4998720007394857099 copy_data done
+[ ISDM ] Max chunk found: 1610136804936917860 with length 609245
+[ ISDM ] Splitting chunk 1610136804936917860 into 4451005 and 304622
+[ Thread-156 ] 1780471241855095848 Allocating buffer
+[ Thread-156 ] RequestData(url=http://127.0.0.1:35229/stress4, offset=4451005, downloaded=0, length=304622, firstRequest=false)
+[ Thread-156 ] start: 4451005, end: 4755627
+[ ISDM ] Chunk: 1780471241855095848 - Connecting to url http://127.0.0.1:35229/stress4
+[ Thread-156 ] Range(start=4451005, end=4755626)
+[ ISDM ] Chunk connected 1780471241855095848
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -4636083334250151531
+[ ISDM ] Chunk -4636083334250151531 copy_data done
+[ ISDM ] Max chunk found: 1923683530225251388 with length 508008
+[ ISDM ] Splitting chunk 1923683530225251388 into 6086832 and 254004
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 1780471241855095848
+[ ISDM ] Chunk 1780471241855095848 copy_data done
+[ ISDM ] Max chunk found: -7393912039877981637 with length 370159
+[ ISDM ] Splitting chunk -7393912039877981637 into 3460073 and 185079
+[ Thread-157 ] -5537683400938107715 Allocating buffer
+[ Thread-157 ] RequestData(url=http://127.0.0.1:35229/stress4, offset=6086832, downloaded=0, length=254004, firstRequest=false)
+[ Thread-157 ] start: 6086832, end: 6340836
+[ ISDM ] Chunk: -5537683400938107715 - Connecting to url http://127.0.0.1:35229/stress4
+[ Thread-157 ] Range(start=6086832, end=6340835)
+[ Thread-158 ] -8927540488048144803 Allocating buffer
+[ Thread-158 ] RequestData(url=http://127.0.0.1:35229/stress4, offset=3460073, downloaded=0, length=185079, firstRequest=false)
+[ Thread-158 ] start: 3460073, end: 3645152
+[ ISDM ] Chunk: -8927540488048144803 - Connecting to url http://127.0.0.1:35229/stress4
+[ Thread-158 ] Range(start=3460073, end=3645151)
+[ ISDM ] Chunk connected -5537683400938107715
+[ ISDM ] Chunk connected -8927540488048144803
+[ ISDM ] copyDataWithLength
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  -8927540488048144803
+[ ISDM ] Retrying download for chunk -8927540488048144803 from copy data
+[ ISDM ] Error reading data for chunk  -5537683400938107715
+[ ISDM ] Retrying download for chunk -5537683400938107715 from copy data
+[ ISDM ] Error reading data for chunk  1610136804936917860
+[ ISDM ] Retrying download for chunk 1610136804936917860 from copy data
+[ Thread-148 ] RequestData(url=http://127.0.0.1:35229/stress4, offset=3170418, downloaded=104575, length=289655, firstRequest=false)
+[ Thread-148 ] start: 3274993, end: 3460073
+[ ISDM ] Chunk: -7393912039877981637 - Connecting to url http://127.0.0.1:35229/stress4
+[ Thread-148 ] Range(start=3274993, end=3460072)
+[ ISDM ] Chunk connected -7393912039877981637
+[ Thread-151 ] RequestData(url=http://127.0.0.1:35229/stress4, offset=5548232, downloaded=284596, length=538600, firstRequest=false)
+[ Thread-151 ] start: 5832828, end: 6086832
+[ ISDM ] Chunk: 1923683530225251388 - Connecting to url http://127.0.0.1:35229/stress4
+[ ISDM ] copyDataWithLength
+[ Thread-151 ] Range(start=5832828, end=6086831)
+[ ISDM ] Chunk connected 1923683530225251388
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 1923683530225251388
+[ ISDM ] Chunk 1923683530225251388 copy_data done
+[ ISDM ] Max chunk found: -7283145757759458563 with length 329732
+[ ISDM ] Splitting chunk -7283145757759458563 into 1453111 and 164866
+[ Thread-159 ] 390394690928878141 Allocating buffer
+[ Thread-159 ] RequestData(url=http://127.0.0.1:35229/stress4, offset=1453111, downloaded=0, length=164866, firstRequest=false)
+[ Thread-159 ] start: 1453111, end: 1617977
+[ ISDM ] Chunk: 390394690928878141 - Connecting to url http://127.0.0.1:35229/stress4
+[ Thread-159 ] Range(start=1453111, end=1617976)
+[ ISDM ] Chunk connected 390394690928878141
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 390394690928878141
+[ ISDM ] Chunk 390394690928878141 copy_data done
+[ ISDM ] Max chunk found: 1610136804936917860 with length 274048
+[ ISDM ] Splitting chunk 1610136804936917860 into 4313981 and 137024
+[ Thread-160 ] -2606521804448267648 Allocating buffer
+[ Thread-160 ] RequestData(url=http://127.0.0.1:35229/stress4, offset=4313981, downloaded=0, length=137024, firstRequest=false)
+[ Thread-160 ] start: 4313981, end: 4451005
+[ ISDM ] Chunk: -2606521804448267648 - Connecting to url http://127.0.0.1:35229/stress4
+[ Thread-160 ] Range(start=4313981, end=4451004)
+[ ISDM ] Chunk connected -2606521804448267648
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -2606521804448267648
+[ ISDM ] Chunk -2606521804448267648 copy_data done
+[ ISDM ] Starting a tail racer for chunk -5537683400938107715
+[ Thread-154 ] RequestData(url=http://127.0.0.1:35229/stress4, offset=1005597, downloaded=282648, length=447514, firstRequest=false)
+[ Thread-154 ] start: 1288245, end: 1453111
+[ ISDM ] Chunk: -7283145757759458563 - Connecting to url http://127.0.0.1:35229/stress4
+[ Thread-154 ] Range(start=1288245, end=1453110)
+[ ISDM ] Chunk connected -7283145757759458563
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -7283145757759458563
+[ ISDM ] Chunk -7283145757759458563 copy_data done
+[ ISDM ] Starting a tail racer for chunk 1610136804936917860
+[ Thread-158 ] RequestData(url=http://127.0.0.1:35229/stress4, offset=3460073, downloaded=73563, length=185079, firstRequest=false)
+[ Thread-158 ] start: 3533636, end: 3645152
+[ ISDM ] Chunk: -8927540488048144803 - Connecting to url http://127.0.0.1:35229/stress4
+[ Thread-158 ] Range(start=3533636, end=3645151)
+[ ISDM ] Chunk connected -8927540488048144803
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -8927540488048144803
+[ ISDM ] Chunk -8927540488048144803 copy_data done
+[ ISDM ] Starting a tail racer for chunk -7393912039877981637
+[ Thread-157 ] RequestData(url=http://127.0.0.1:35229/stress4, offset=6086832, downloaded=87975, length=254004, firstRequest=false)
+[ Thread-157 ] start: 6174807, end: 6340836
+[ ISDM ] Chunk: -5537683400938107715 - Connecting to url http://127.0.0.1:35229/stress4
+[ Thread-157 ] Range(start=6174807, end=6340835)
+[ ISDM ] Chunk connected -5537683400938107715
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  -7393912039877981637
+[ ISDM ] Retrying download for chunk -7393912039877981637 from copy data
+[ Thread-153 ] RequestData(url=http://127.0.0.1:35229/stress4, offset=4015310, downloaded=161647, length=298671, firstRequest=false)
+[ Thread-153 ] start: 4176957, end: 4313981
+[ ISDM ] Chunk: 1610136804936917860 - Connecting to url http://127.0.0.1:35229/stress4
+[ Thread-153 ] Range(start=4176957, end=4313980)
+[ ISDM ] Chunk connected 1610136804936917860
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 1610136804936917860
+[ ISDM ] Chunk 1610136804936917860 copy_data done
+[ ISDM ] Error reading data for chunk  -5537683400938107715
+[ ISDM ] Retrying download for chunk -5537683400938107715 from copy data
+[ ISDM ] Tail racer for chunk -5537683400938107715: fetching 6204477-6340835
+[ ISDM ] Tail racer finished chunk -5537683400938107715
+[ ISDM ] Tail racer for chunk -7393912039877981637: fetching 3389645-3460072
+[ ISDM ] All chunks downloaded
+[ ISDM ] Move file success: - Success(fileName=out-314.bin, outputDir=C:\Users\donpely\AppData\Local\Temp\xdm-http-test13522968164363368474\out)
+[ xdm-tail-race--7393912039877981637 ] Time taken 7.293 sec
+[ ISDM ] Tail racer finished chunk -7393912039877981637
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ main ] Unable to load saved download state, starting new download: 315
+[ Thread-163 ] -7927925226010465266 Allocating buffer
+[ Thread-163 ] RequestData(url=http://127.0.0.1:35229/stress5, offset=0, downloaded=0, length=0, firstRequest=true)
+[ ISDM ] No length for chunk, using offset only
+[ Thread-163 ] start: 0, end: null
+[ ISDM ] Chunk: -7927925226010465266 - Connecting to url http://127.0.0.1:35229/stress5
+[ Thread-163 ] Range(start=0, end=null)
+[ ISDM ] Chunk connected -7927925226010465266
+[ ISDM ] Max chunk found: -7927925226010465266 with length 6353181
+[ ISDM ] Splitting chunk -7927925226010465266 into 3176591 and 3176590
+[ Thread-164 ] 9149461652477425499 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-164 ] RequestData(url=http://127.0.0.1:35229/stress5, offset=3176591, downloaded=0, length=3176590, firstRequest=false)
+[ Thread-164 ] start: 3176591, end: 6353181
+[ ISDM ] Chunk: 9149461652477425499 - Connecting to url http://127.0.0.1:35229/stress5
+[ Thread-164 ] Range(start=3176591, end=6353180)
+[ ISDM ] Temp file created with size 6353181
+[ ISDM ] Max chunk found: 9149461652477425499 with length 3176590
+[ ISDM ] Splitting chunk 9149461652477425499 into 4764886 and 1588295
+[ ISDM ] Chunk connected 9149461652477425499
+[ ISDM ] Max chunk found: -7927925226010465266 with length 3111055
+[ ISDM ] Splitting chunk -7927925226010465266 into 1621064 and 1555527
+[ Thread-165 ] -3333594494600059757 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-165 ] RequestData(url=http://127.0.0.1:35229/stress5, offset=4764886, downloaded=0, length=1588295, firstRequest=false)
+[ Thread-165 ] start: 4764886, end: 6353181
+[ ISDM ] Chunk: -3333594494600059757 - Connecting to url http://127.0.0.1:35229/stress5
+[ Thread-165 ] Range(start=4764886, end=6353180)
+[ Thread-166 ] 4285859032064820360 Allocating buffer
+[ Thread-166 ] RequestData(url=http://127.0.0.1:35229/stress5, offset=1621064, downloaded=0, length=1555527, firstRequest=false)
+[ Thread-166 ] start: 1621064, end: 3176591
+[ ISDM ] Chunk: 4285859032064820360 - Connecting to url http://127.0.0.1:35229/stress5
+[ Thread-166 ] Range(start=1621064, end=3176590)
+[ ISDM ] Chunk connected 4285859032064820360
+[ ISDM ] Chunk connected -3333594494600059757
+[ ISDM ] Max chunk found: -3333594494600059757 with length 1588295
+[ ISDM ] Splitting chunk -3333594494600059757 into 5559034 and 794147
+[ ISDM ] Max chunk found: 4285859032064820360 with length 1555527
+[ ISDM ] Splitting chunk 4285859032064820360 into 2398828 and 777763
+[ Thread-167 ] -7208914098850505138 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ ISDM ] copyDataWithLength
+[ Thread-167 ] RequestData(url=http://127.0.0.1:35229/stress5, offset=5559034, downloaded=0, length=794147, firstRequest=false)
+[ ISDM ] Error reading data for chunk  9149461652477425499
+[ ISDM ] Retrying download for chunk 9149461652477425499 from copy data
+[ Thread-167 ] start: 5559034, end: 6353181
+[ ISDM ] Chunk: -7208914098850505138 - Connecting to url http://127.0.0.1:35229/stress5
+[ Thread-167 ] Range(start=5559034, end=6353180)
+[ Thread-168 ] -4064615016081373735 Allocating buffer
+[ Thread-168 ] RequestData(url=http://127.0.0.1:35229/stress5, offset=2398828, downloaded=0, length=777763, firstRequest=false)
+[ Thread-168 ] start: 2398828, end: 3176591
+[ ISDM ] Chunk: -4064615016081373735 - Connecting to url http://127.0.0.1:35229/stress5
+[ Thread-168 ] Range(start=2398828, end=3176590)
+[ ISDM ] Chunk connected -7208914098850505138
+[ ISDM ] Max chunk found: 9149461652477425499 with length 1425249
+[ ISDM ] Splitting chunk 9149461652477425499 into 4052262 and 712624
+[ ISDM ] copyDataWithLength
+[ ISDM ] Chunk connected -4064615016081373735
+[ ISDM ] copyDataWithLength
+[ Thread-169 ] -1676942722910990151 Allocating buffer
+[ Thread-169 ] RequestData(url=http://127.0.0.1:35229/stress5, offset=4052262, downloaded=0, length=712624, firstRequest=false)
+[ Thread-169 ] start: 4052262, end: 4764886
+[ ISDM ] Chunk: -1676942722910990151 - Connecting to url http://127.0.0.1:35229/stress5
+[ Thread-169 ] Range(start=4052262, end=4764885)
+[ ISDM ] Chunk found for takeover: -4064615016081373735
+[ ISDM ] Takeover chunk -4064615016081373735 with Chunk(id=4285859032064820360, offset=1621064, length=777764, downloaded=777764, status=Downloading, fileHandle=isdm.core.storage.PositionalView@48b2e261, lastTakeOver=0, synced=0, response=isdm.core.network.http.HttpResponseImpl@4c8d6faf)
+[ ISDM ] Chunk -4064615016081373735 removed with len 777763
+[ ISDM ] Max chunk found: -7927925226010465266 with length 1293384
+[ ISDM ] Splitting chunk -7927925226010465266 into 974372 and 646692
+[ Thread-170 ] 3194538984918174461 Allocating buffer
+[ ISDM ] Takeover done, length increased for chunk 4285859032064820360
+[ ISDM ] Chunk connected -1676942722910990151
+[ ISDM ] copyDataWithLength
+[ Thread-168 ] Chunk cancelled: -4064615016081373735
+[ Thread-170 ] RequestData(url=http://127.0.0.1:35229/stress5, offset=974372, downloaded=0, length=646692, firstRequest=false)
+[ ISDM ] Chunk -4064615016081373735 cancelled during copy_data
+[ Thread-170 ] start: 974372, end: 1621064
+[ ISDM ] Chunk: 3194538984918174461 - Connecting to url http://127.0.0.1:35229/stress5
+[ Thread-170 ] Range(start=974372, end=1621063)
+[ ISDM ] Chunk connected 3194538984918174461
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 4285859032064820360
+[ ISDM ] Chunk 4285859032064820360 copy_data done
+[ ISDM ] Max chunk found: 9149461652477425499 with length 712625
+[ ISDM ] Splitting chunk 9149461652477425499 into 3695950 and 356312
+[ Thread-171 ] -3702227325196816087 Allocating buffer
+[ ISDM ] Error reading data for chunk  -1676942722910990151
+[ ISDM ] Retrying download for chunk -1676942722910990151 from copy data
+[ Thread-171 ] RequestData(url=http://127.0.0.1:35229/stress5, offset=3695950, downloaded=0, length=356312, firstRequest=false)
+[ Thread-171 ] start: 3695950, end: 4052262
+[ ISDM ] Chunk: -3702227325196816087 - Connecting to url http://127.0.0.1:35229/stress5
+[ Thread-171 ] Range(start=3695950, end=4052261)
+[ ISDM ] Chunk connected -3702227325196816087
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 3194538984918174461
+[ ISDM ] Chunk 3194538984918174461 copy_data done
+[ ISDM ] Max chunk found: -1676942722910990151 with length 509620
+[ ISDM ] Splitting chunk -1676942722910990151 into 4510076 and 254810
+[ Thread-172 ] -3299426999806489831 Allocating buffer
+[ Thread-172 ] RequestData(url=http://127.0.0.1:35229/stress5, offset=4510076, downloaded=0, length=254810, firstRequest=false)
+[ Thread-172 ] start: 4510076, end: 4764886
+[ ISDM ] Chunk: -3299426999806489831 - Connecting to url http://127.0.0.1:35229/stress5
+[ Thread-172 ] Range(start=4510076, end=4764885)
+[ ISDM ] Chunk connected -3299426999806489831
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -7927925226010465266
+[ ISDM ] Chunk -7927925226010465266 copy_data done
+[ ISDM ] Max chunk found: 9149461652477425499 with length 356313
+[ ISDM ] Splitting chunk 9149461652477425499 into 3517794 and 178156
+[ Thread-173 ] -1457442525241930271 Allocating buffer
+[ Thread-173 ] RequestData(url=http://127.0.0.1:35229/stress5, offset=3517794, downloaded=0, length=178156, firstRequest=false)
+[ Thread-173 ] start: 3517794, end: 3695950
+[ ISDM ] Chunk: -1457442525241930271 - Connecting to url http://127.0.0.1:35229/stress5
+[ Thread-173 ] Range(start=3517794, end=3695949)
+[ ISDM ] Chunk connected -1457442525241930271
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -3299426999806489831
+[ ISDM ] Chunk -3299426999806489831 copy_data done
+[ ISDM ] Starting a tail racer for chunk -1676942722910990151
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -7208914098850505138
+[ ISDM ] Chunk -7208914098850505138 copy_data done
+[ ISDM ] Starting a tail racer for chunk 9149461652477425499
+[ ISDM ] Error reading data for chunk  -1457442525241930271
+[ ISDM ] Retrying download for chunk -1457442525241930271 from copy data
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -3333594494600059757
+[ ISDM ] Chunk -3333594494600059757 copy_data done
+[ ISDM ] Starting a tail racer for chunk -3702227325196816087
+[ ISDM ] Error reading data for chunk  -3702227325196816087
+[ ISDM ] Retrying download for chunk -3702227325196816087 from copy data
+[ ISDM ] Tail racer for chunk -1676942722910990151: fetching 4255266-4510075
+[ ISDM ] Tail racer for chunk 9149461652477425499: fetching 3339637-3517793
+[ ISDM ] Tail racer for chunk 9149461652477425499: read failed: java.net.ProtocolException: unexpected end of stream
+[ ISDM ] Tail racer for chunk -3702227325196816087: fetching 3952544-4052261
+[ ISDM ] Starting a tail racer for chunk -1457442525241930271
+[ ISDM ] Tail racer finished chunk -1676942722910990151
+[ ISDM ] Tail racer finished chunk -3702227325196816087
+[ ISDM ] Tail racer for chunk -1457442525241930271: fetching 3675284-3695949
+[ ISDM ] Tail racer finished chunk -1457442525241930271
+[ Thread-164 ] RequestData(url=http://127.0.0.1:35229/stress5, offset=3176591, downloaded=163046, length=341203, firstRequest=false)
+[ Thread-164 ] start: 3339637, end: 3517794
+[ ISDM ] Chunk: 9149461652477425499 - Connecting to url http://127.0.0.1:35229/stress5
+[ Thread-164 ] Range(start=3339637, end=3517793)
+[ ISDM ] Chunk connected 9149461652477425499
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 9149461652477425499
+[ ISDM ] Chunk 9149461652477425499 copy_data done
+[ ISDM ] All chunks downloaded
+[ ISDM ] Move file success: - Success(fileName=out-315.bin, outputDir=C:\Users\donpely\AppData\Local\Temp\xdm-http-test13522968164363368474\out)
+[ Thread-164 ] Time taken 5.082 sec
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+]]></system-out>
+  </testcase>
+  <testcase name="onlyOneHealthySegment_othersAlwaysRefused_healthyOneAbsorbsAll" classname="isdm.core.TestHttpSegmentStealing" time="0.762">
+    <system-out><![CDATA[[ main ] Unable to load saved download state, starting new download: 323
+[ Thread-189 ] -1152727156009705697 Allocating buffer
+[ Thread-189 ] RequestData(url=http://127.0.0.1:48923/absorb, offset=0, downloaded=0, length=0, firstRequest=true)
+[ ISDM ] No length for chunk, using offset only
+[ Thread-189 ] start: 0, end: null
+[ ISDM ] Chunk: -1152727156009705697 - Connecting to url http://127.0.0.1:48923/absorb
+[ Thread-189 ] Range(start=0, end=null)
+[ ISDM ] Chunk connected -1152727156009705697
+[ ISDM ] Max chunk found: -1152727156009705697 with length 3145728
+[ ISDM ] Splitting chunk -1152727156009705697 into 1572864 and 1572864
+[ Thread-190 ] -1241877862952788907 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-190 ] RequestData(url=http://127.0.0.1:48923/absorb, offset=1572864, downloaded=0, length=1572864, firstRequest=false)
+[ Thread-190 ] start: 1572864, end: 3145728
+[ ISDM ] Chunk: -1241877862952788907 - Connecting to url http://127.0.0.1:48923/absorb
+[ Thread-190 ] Range(start=1572864, end=3145727)
+[ ISDM ] Temp file created with size 3145728
+[ ISDM ] Max chunk found: -1241877862952788907 with length 1572864
+[ ISDM ] Splitting chunk -1241877862952788907 into 2359296 and 786432
+[ Thread-190 ] HTTP 404 127.0.0.1
+Date: Sat, 28 Nov 2026 02:54:27 GMT
+Content-length: 0
+[ ISDM ] Chunk -1241877862952788907 failed during connect
+[ Thread-191 ] 1841173932703758721 Allocating buffer
+[ Thread-191 ] RequestData(url=http://127.0.0.1:48923/absorb, offset=2359296, downloaded=0, length=786432, firstRequest=false)
+[ Thread-191 ] start: 2359296, end: 3145728
+[ ISDM ] Chunk: 1841173932703758721 - Connecting to url http://127.0.0.1:48923/absorb
+[ Thread-191 ] Range(start=2359296, end=3145727)
+[ Thread-191 ] HTTP 404 127.0.0.1
+Date: Sat, 28 Nov 2026 02:54:27 GMT
+Content-length: 0
+[ ISDM ] Chunk 1841173932703758721 failed during connect
+[ ISDM ] Chunk found for takeover: -1241877862952788907
+[ ISDM ] Takeover chunk -1241877862952788907 with Chunk(id=-1152727156009705697, offset=0, length=1572864, downloaded=1572864, status=Downloading, fileHandle=isdm.core.storage.PositionalView@7628343a, lastTakeOver=0, synced=0, response=isdm.core.network.http.HttpResponseImpl@7217be27)
+[ ISDM ] Chunk -1241877862952788907 removed with len 786432
+[ ISDM ] Max chunk found: 1841173932703758721 with length 786432
+[ ISDM ] Splitting chunk 1841173932703758721 into 2752512 and 393216
+[ Thread-192 ] 1841173932703758721 Allocating buffer
+[ Thread-193 ] 8505185193890462295 Allocating buffer
+[ Thread-192 ] RequestData(url=http://127.0.0.1:48923/absorb, offset=2359296, downloaded=0, length=393216, firstRequest=false)
+[ ISDM ] Takeover done, length increased for chunk -1152727156009705697
+[ Thread-192 ] start: 2359296, end: 2752512
+[ ISDM ] Chunk: 1841173932703758721 - Connecting to url http://127.0.0.1:48923/absorb
+[ Thread-192 ] Range(start=2359296, end=2752511)
+[ Thread-193 ] RequestData(url=http://127.0.0.1:48923/absorb, offset=2752512, downloaded=0, length=393216, firstRequest=false)
+[ Thread-193 ] start: 2752512, end: 3145728
+[ ISDM ] Chunk: 8505185193890462295 - Connecting to url http://127.0.0.1:48923/absorb
+[ Thread-193 ] Range(start=2752512, end=3145727)
+[ Thread-192 ] HTTP 404 127.0.0.1
+Date: Sat, 28 Nov 2026 02:54:28 GMT
+Content-length: 0
+[ ISDM ] Chunk 1841173932703758721 failed during connect
+[ Thread-193 ] HTTP 404 127.0.0.1
+Date: Sat, 28 Nov 2026 02:54:28 GMT
+Content-length: 0
+[ ISDM ] Chunk 8505185193890462295 failed during connect
+[ ISDM ] Chunk found for takeover: 1841173932703758721
+[ ISDM ] Takeover chunk 1841173932703758721 with Chunk(id=-1152727156009705697, offset=0, length=2359296, downloaded=2359296, status=Downloading, fileHandle=isdm.core.storage.PositionalView@7628343a, lastTakeOver=1795834468227, synced=0, response=isdm.core.network.http.HttpResponseImpl@7217be27)
+[ ISDM ] Chunk 1841173932703758721 removed with len 393216
+[ ISDM ] Max chunk found: 8505185193890462295 with length 393216
+[ ISDM ] Splitting chunk 8505185193890462295 into 2949120 and 196608
+[ Thread-194 ] 8505185193890462295 Allocating buffer
+[ Thread-195 ] 5145093211690070251 Allocating buffer
+[ ISDM ] Takeover done, length increased for chunk -1152727156009705697
+[ Thread-194 ] RequestData(url=http://127.0.0.1:48923/absorb, offset=2752512, downloaded=0, length=196608, firstRequest=false)
+[ Thread-194 ] start: 2752512, end: 2949120
+[ ISDM ] Chunk: 8505185193890462295 - Connecting to url http://127.0.0.1:48923/absorb
+[ Thread-194 ] Range(start=2752512, end=2949119)
+[ Thread-195 ] RequestData(url=http://127.0.0.1:48923/absorb, offset=2949120, downloaded=0, length=196608, firstRequest=false)
+[ Thread-195 ] start: 2949120, end: 3145728
+[ ISDM ] Chunk: 5145093211690070251 - Connecting to url http://127.0.0.1:48923/absorb
+[ Thread-195 ] Range(start=2949120, end=3145727)
+[ Thread-194 ] HTTP 404 127.0.0.1
+Date: Sat, 28 Nov 2026 02:54:28 GMT
+Content-length: 0
+[ Thread-195 ] HTTP 404 127.0.0.1
+Date: Sat, 28 Nov 2026 02:54:28 GMT
+Content-length: 0
+[ ISDM ] Chunk 8505185193890462295 failed during connect
+[ ISDM ] Chunk 5145093211690070251 failed during connect
+[ ISDM ] Chunk found for takeover: 8505185193890462295
+[ ISDM ] Takeover chunk 8505185193890462295 with Chunk(id=-1152727156009705697, offset=0, length=2752512, downloaded=2752512, status=Downloading, fileHandle=isdm.core.storage.PositionalView@7628343a, lastTakeOver=1795834468361, synced=0, response=isdm.core.network.http.HttpResponseImpl@7217be27)
+[ ISDM ] Chunk 8505185193890462295 removed with len 196608
+[ ISDM ] Starting a tail racer for chunk -1152727156009705697
+[ ISDM ] Starting a tail racer for chunk 5145093211690070251
+[ Thread-196 ] 5145093211690070251 Allocating buffer
+[ ISDM ] Takeover done, length increased for chunk -1152727156009705697
+[ Thread-196 ] RequestData(url=http://127.0.0.1:48923/absorb, offset=2949120, downloaded=0, length=196608, firstRequest=false)
+[ Thread-196 ] start: 2949120, end: 3145728
+[ ISDM ] Chunk: 5145093211690070251 - Connecting to url http://127.0.0.1:48923/absorb
+[ Thread-196 ] Range(start=2949120, end=3145727)
+[ Thread-196 ] HTTP 404 127.0.0.1
+Date: Sat, 28 Nov 2026 02:54:28 GMT
+Content-length: 0
+[ ISDM ] Chunk 5145093211690070251 failed during connect
+[ ISDM ] Chunk found for takeover: 5145093211690070251
+[ ISDM ] Takeover chunk 5145093211690070251 with Chunk(id=-1152727156009705697, offset=0, length=2949120, downloaded=2949120, status=Downloading, fileHandle=isdm.core.storage.PositionalView@7628343a, lastTakeOver=1795834468426, synced=0, response=isdm.core.network.http.HttpResponseImpl@7217be27)
+[ ISDM ] Chunk 5145093211690070251 removed with len 196608
+[ ISDM ] Takeover done, length increased for chunk -1152727156009705697
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -1152727156009705697
+[ ISDM ] Chunk -1152727156009705697 copy_data done
+[ ISDM ] All chunks downloaded
+[ ISDM ] Move file success: - Success(fileName=out-323.bin, outputDir=C:\Users\donpely\AppData\Local\Temp\xdm-http-test7993034538413189338\out)
+[ Thread-189 ] Time taken 0.537 sec
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+]]></system-out>
+    <system-err><![CDATA[[ ISDM ] Invalid status code: 404
+[ ISDM ] Invalid status code: 404
+[ ISDM ] Invalid status code: 404
+[ ISDM ] Invalid status code: 404
+[ ISDM ] Invalid status code: 404
+[ ISDM ] Invalid status code: 404
+[ ISDM ] Invalid status code: 404
+]]></system-err>
+  </testcase>
+  <testcase name="finishedSegment_takesOverLargestRemainingRange" classname="isdm.core.TestHttpSegmentStealing" time="0.878">
+    <system-out><![CDATA[[ main ] Unable to load saved download state, starting new download: 300
+[ Thread-202 ] 2809832666556426347 Allocating buffer
+[ Thread-202 ] RequestData(url=http://127.0.0.1:48927/steal, offset=0, downloaded=0, length=0, firstRequest=true)
+[ ISDM ] No length for chunk, using offset only
+[ Thread-202 ] start: 0, end: null
+[ ISDM ] Chunk: 2809832666556426347 - Connecting to url http://127.0.0.1:48927/steal
+[ Thread-202 ] Range(start=0, end=null)
+[ ISDM ] Chunk connected 2809832666556426347
+[ ISDM ] Max chunk found: 2809832666556426347 with length 8388608
+[ ISDM ] Splitting chunk 2809832666556426347 into 4194304 and 4194304
+[ Thread-203 ] -873277300236709612 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ ISDM ] Temp file created with size 8388608
+[ Thread-203 ] RequestData(url=http://127.0.0.1:48927/steal, offset=4194304, downloaded=0, length=4194304, firstRequest=false)
+[ Thread-203 ] start: 4194304, end: 8388608
+[ ISDM ] Chunk: -873277300236709612 - Connecting to url http://127.0.0.1:48927/steal
+[ Thread-203 ] Range(start=4194304, end=8388607)
+[ ISDM ] Chunk connected -873277300236709612
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -873277300236709612
+[ ISDM ] Chunk -873277300236709612 copy_data done
+[ ISDM ] Max chunk found: 2809832666556426347 with length 4194304
+[ ISDM ] Splitting chunk 2809832666556426347 into 2097152 and 2097152
+[ Thread-204 ] 3344365543787832158 Allocating buffer
+[ Thread-204 ] RequestData(url=http://127.0.0.1:48927/steal, offset=2097152, downloaded=0, length=2097152, firstRequest=false)
+[ Thread-204 ] start: 2097152, end: 4194304
+[ ISDM ] Chunk: 3344365543787832158 - Connecting to url http://127.0.0.1:48927/steal
+[ Thread-204 ] Range(start=2097152, end=4194303)
+[ ISDM ] Chunk connected 3344365543787832158
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 3344365543787832158
+[ ISDM ] Chunk 3344365543787832158 copy_data done
+[ ISDM ] Max chunk found: 2809832666556426347 with length 2097152
+[ ISDM ] Splitting chunk 2809832666556426347 into 1048576 and 1048576
+[ Thread-205 ] -1424065375457640084 Allocating buffer
+[ Thread-205 ] RequestData(url=http://127.0.0.1:48927/steal, offset=1048576, downloaded=0, length=1048576, firstRequest=false)
+[ Thread-205 ] start: 1048576, end: 2097152
+[ ISDM ] Chunk: -1424065375457640084 - Connecting to url http://127.0.0.1:48927/steal
+[ Thread-205 ] Range(start=1048576, end=2097151)
+[ ISDM ] Chunk connected -1424065375457640084
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -1424065375457640084
+[ ISDM ] Chunk -1424065375457640084 copy_data done
+[ ISDM ] Max chunk found: 2809832666556426347 with length 1048576
+[ ISDM ] Splitting chunk 2809832666556426347 into 524288 and 524288
+[ Thread-206 ] 2119036074900588612 Allocating buffer
+[ Thread-206 ] RequestData(url=http://127.0.0.1:48927/steal, offset=524288, downloaded=0, length=524288, firstRequest=false)
+[ Thread-206 ] start: 524288, end: 1048576
+[ ISDM ] Chunk: 2119036074900588612 - Connecting to url http://127.0.0.1:48927/steal
+[ Thread-206 ] Range(start=524288, end=1048575)
+[ ISDM ] Chunk connected 2119036074900588612
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 2119036074900588612
+[ ISDM ] Chunk 2119036074900588612 copy_data done
+[ ISDM ] Max chunk found: 2809832666556426347 with length 524288
+[ ISDM ] Splitting chunk 2809832666556426347 into 262144 and 262144
+[ Thread-207 ] -538653086597610191 Allocating buffer
+[ Thread-207 ] RequestData(url=http://127.0.0.1:48927/steal, offset=262144, downloaded=0, length=262144, firstRequest=false)
+[ Thread-207 ] start: 262144, end: 524288
+[ ISDM ] Chunk: -538653086597610191 - Connecting to url http://127.0.0.1:48927/steal
+[ Thread-207 ] Range(start=262144, end=524287)
+[ ISDM ] Chunk connected -538653086597610191
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -538653086597610191
+[ ISDM ] Chunk -538653086597610191 copy_data done
+[ ISDM ] Starting a tail racer for chunk 2809832666556426347
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 2809832666556426347
+[ ISDM ] Chunk 2809832666556426347 copy_data done
+[ ISDM ] All chunks downloaded
+[ ISDM ] Move file success: - Success(fileName=out-300.bin, outputDir=C:\Users\donpely\AppData\Local\Temp\xdm-http-test4441075529968473334\out)
+[ Thread-202 ] Time taken 0.631 sec
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+]]></system-out>
+  </testcase>
+  <testcase name="onlyOneHealthySegment_othersFailIntermittently_completesIntact" classname="isdm.core.TestHttpSegmentStealing" time="64.093">
+    <system-out><![CDATA[[ main ] Unable to load saved download state, starting new download: 320
+[ Thread-214 ] -1809563517245173314 Allocating buffer
+[ Thread-214 ] RequestData(url=http://127.0.0.1:61791/one-healthy320, offset=0, downloaded=0, length=0, firstRequest=true)
+[ ISDM ] No length for chunk, using offset only
+[ Thread-214 ] start: 0, end: null
+[ ISDM ] Chunk: -1809563517245173314 - Connecting to url http://127.0.0.1:61791/one-healthy320
+[ Thread-214 ] Range(start=0, end=null)
+[ ISDM ] Chunk connected -1809563517245173314
+[ ISDM ] Max chunk found: -1809563517245173314 with length 3146048
+[ ISDM ] Splitting chunk -1809563517245173314 into 1573024 and 1573024
+[ Thread-215 ] 6346095392063126368 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ ISDM ] Temp file created with size 3146048
+[ Thread-215 ] RequestData(url=http://127.0.0.1:61791/one-healthy320, offset=1573024, downloaded=0, length=1573024, firstRequest=false)
+[ Thread-215 ] start: 1573024, end: 3146048
+[ ISDM ] Chunk: 6346095392063126368 - Connecting to url http://127.0.0.1:61791/one-healthy320
+[ Thread-215 ] Range(start=1573024, end=3146047)
+[ ISDM ] Max chunk found: 6346095392063126368 with length 1573024
+[ ISDM ] Splitting chunk 6346095392063126368 into 2359536 and 786512
+[ ISDM ] Chunk connected 6346095392063126368
+[ ISDM ] Max chunk found: -1809563517245173314 with length 1507488
+[ ISDM ] Splitting chunk -1809563517245173314 into 819280 and 753744
+[ Thread-216 ] 5752570199001848670 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-216 ] RequestData(url=http://127.0.0.1:61791/one-healthy320, offset=2359536, downloaded=0, length=786512, firstRequest=false)
+[ Thread-216 ] start: 2359536, end: 3146048
+[ ISDM ] Chunk: 5752570199001848670 - Connecting to url http://127.0.0.1:61791/one-healthy320
+[ Thread-216 ] Range(start=2359536, end=3146047)
+[ Thread-217 ] -960964049942042451 Allocating buffer
+[ Thread-217 ] RequestData(url=http://127.0.0.1:61791/one-healthy320, offset=819280, downloaded=0, length=753744, firstRequest=false)
+[ Thread-217 ] start: 819280, end: 1573024
+[ ISDM ] Chunk: -960964049942042451 - Connecting to url http://127.0.0.1:61791/one-healthy320
+[ Thread-217 ] Range(start=819280, end=1573023)
+[ ISDM ] Error reading data for chunk  6346095392063126368
+[ ISDM ] Retrying download for chunk 6346095392063126368 from copy data
+[ ISDM ] Chunk connected 5752570199001848670
+[ ISDM ] copyDataWithLength
+[ Thread-217 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:54:29 GMT
+Content-length: 0
+[ ISDM ] Chunk -960964049942042451: server busy, again in 243 ms
+[ Thread-217 ] RequestData(url=http://127.0.0.1:61791/one-healthy320, offset=819280, downloaded=0, length=753744, firstRequest=false)
+[ Thread-217 ] start: 819280, end: 1573024
+[ ISDM ] Chunk: -960964049942042451 - Connecting to url http://127.0.0.1:61791/one-healthy320
+[ Thread-217 ] Range(start=819280, end=1573023)
+[ ISDM ] Chunk connected -960964049942042451
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  -960964049942042451
+[ ISDM ] Retrying download for chunk -960964049942042451 from copy data
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -1809563517245173314
+[ ISDM ] Chunk -1809563517245173314 copy_data done
+[ ISDM ] Max chunk found: 6346095392063126368 with length 594240
+[ ISDM ] Splitting chunk 6346095392063126368 into 2062416 and 297120
+[ Thread-218 ] 3340286637031351912 Allocating buffer
+[ Thread-218 ] RequestData(url=http://127.0.0.1:61791/one-healthy320, offset=2062416, downloaded=0, length=297120, firstRequest=false)
+[ Thread-218 ] start: 2062416, end: 2359536
+[ ISDM ] Chunk: 3340286637031351912 - Connecting to url http://127.0.0.1:61791/one-healthy320
+[ Thread-218 ] Range(start=2062416, end=2359535)
+[ ISDM ] Chunk connected 3340286637031351912
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  3340286637031351912
+[ ISDM ] Retrying download for chunk 3340286637031351912 from copy data
+[ ISDM ] Error reading data for chunk  5752570199001848670
+[ ISDM ] Retrying download for chunk 5752570199001848670 from copy data
+[ Thread-215 ] RequestData(url=http://127.0.0.1:61791/one-healthy320, offset=1573024, downloaded=192272, length=489392, firstRequest=false)
+[ Thread-215 ] start: 1765296, end: 2062416
+[ ISDM ] Chunk: 6346095392063126368 - Connecting to url http://127.0.0.1:61791/one-healthy320
+[ Thread-215 ] Range(start=1765296, end=2062415)
+[ ISDM ] Chunk connected 6346095392063126368
+[ ISDM ] copyDataWithLength
+[ Thread-217 ] RequestData(url=http://127.0.0.1:61791/one-healthy320, offset=819280, downloaded=242465, length=753744, firstRequest=false)
+[ Thread-217 ] start: 1061745, end: 1573024
+[ ISDM ] Chunk: -960964049942042451 - Connecting to url http://127.0.0.1:61791/one-healthy320
+[ Thread-217 ] Range(start=1061745, end=1573023)
+[ ISDM ] Chunk connected -960964049942042451
+[ ISDM ] copyDataWithLength
+[ Thread-218 ] RequestData(url=http://127.0.0.1:61791/one-healthy320, offset=2062416, downloaded=100225, length=297120, firstRequest=false)
+[ Thread-218 ] start: 2162641, end: 2359536
+[ ISDM ] Chunk: 3340286637031351912 - Connecting to url http://127.0.0.1:61791/one-healthy320
+[ Thread-218 ] Range(start=2162641, end=2359535)
+[ ISDM ] Chunk connected 3340286637031351912
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  6346095392063126368
+[ ISDM ] Retrying download for chunk 6346095392063126368 from copy data
+[ Thread-216 ] RequestData(url=http://127.0.0.1:61791/one-healthy320, offset=2359536, downloaded=219071, length=786512, firstRequest=false)
+[ Thread-216 ] start: 2578607, end: 3146048
+[ ISDM ] Chunk: 5752570199001848670 - Connecting to url http://127.0.0.1:61791/one-healthy320
+[ Thread-216 ] Range(start=2578607, end=3146047)
+[ ISDM ] Chunk connected 5752570199001848670
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  5752570199001848670
+[ ISDM ] Retrying download for chunk 5752570199001848670 from copy data
+[ ISDM ] Error reading data for chunk  -960964049942042451
+[ ISDM ] Retrying download for chunk -960964049942042451 from copy data
+[ ISDM ] Error reading data for chunk  3340286637031351912
+[ ISDM ] Retrying download for chunk 3340286637031351912 from copy data
+[ Thread-215 ] RequestData(url=http://127.0.0.1:61791/one-healthy320, offset=1573024, downloaded=280334, length=489392, firstRequest=false)
+[ Thread-215 ] start: 1853358, end: 2062416
+[ ISDM ] Chunk: 6346095392063126368 - Connecting to url http://127.0.0.1:61791/one-healthy320
+[ Thread-215 ] Range(start=1853358, end=2062415)
+[ Thread-215 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:54:40 GMT
+Content-length: 0
+[ ISDM ] Chunk 6346095392063126368: server busy, again in 229 ms
+[ Thread-216 ] RequestData(url=http://127.0.0.1:61791/one-healthy320, offset=2359536, downloaded=416225, length=786512, firstRequest=false)
+[ Thread-216 ] start: 2775761, end: 3146048
+[ ISDM ] Chunk: 5752570199001848670 - Connecting to url http://127.0.0.1:61791/one-healthy320
+[ Thread-216 ] Range(start=2775761, end=3146047)
+[ ISDM ] Chunk connected 5752570199001848670
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  5752570199001848670
+[ ISDM ] Retrying download for chunk 5752570199001848670 from copy data
+[ Thread-215 ] RequestData(url=http://127.0.0.1:61791/one-healthy320, offset=1573024, downloaded=280334, length=489392, firstRequest=false)
+[ Thread-215 ] start: 1853358, end: 2062416
+[ ISDM ] Chunk: 6346095392063126368 - Connecting to url http://127.0.0.1:61791/one-healthy320
+[ Thread-215 ] Range(start=1853358, end=2062415)
+[ ISDM ] Chunk connected 6346095392063126368
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  6346095392063126368
+[ ISDM ] Retrying download for chunk 6346095392063126368 from copy data
+[ Thread-217 ] RequestData(url=http://127.0.0.1:61791/one-healthy320, offset=819280, downloaded=252461, length=753744, firstRequest=false)
+[ Thread-217 ] start: 1071741, end: 1573024
+[ ISDM ] Chunk: -960964049942042451 - Connecting to url http://127.0.0.1:61791/one-healthy320
+[ Thread-217 ] Range(start=1071741, end=1573023)
+[ Thread-217 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:54:40 GMT
+Content-length: 0
+[ ISDM ] Chunk -960964049942042451: server busy, again in 226 ms
+[ Thread-218 ] RequestData(url=http://127.0.0.1:61791/one-healthy320, offset=2062416, downloaded=269679, length=297120, firstRequest=false)
+[ Thread-218 ] start: 2332095, end: 2359536
+[ ISDM ] Chunk: 3340286637031351912 - Connecting to url http://127.0.0.1:61791/one-healthy320
+[ Thread-218 ] Range(start=2332095, end=2359535)
+[ Thread-218 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:54:40 GMT
+Content-length: 0
+[ ISDM ] Chunk 3340286637031351912: server busy, again in 228 ms
+[ Thread-217 ] RequestData(url=http://127.0.0.1:61791/one-healthy320, offset=819280, downloaded=252461, length=753744, firstRequest=false)
+[ Thread-217 ] start: 1071741, end: 1573024
+[ ISDM ] Chunk: -960964049942042451 - Connecting to url http://127.0.0.1:61791/one-healthy320
+[ Thread-217 ] Range(start=1071741, end=1573023)
+[ ISDM ] Chunk connected -960964049942042451
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  -960964049942042451
+[ ISDM ] Retrying download for chunk -960964049942042451 from copy data
+[ Thread-218 ] RequestData(url=http://127.0.0.1:61791/one-healthy320, offset=2062416, downloaded=269679, length=297120, firstRequest=false)
+[ Thread-218 ] start: 2332095, end: 2359536
+[ ISDM ] Chunk: 3340286637031351912 - Connecting to url http://127.0.0.1:61791/one-healthy320
+[ Thread-218 ] Range(start=2332095, end=2359535)
+[ ISDM ] Chunk connected 3340286637031351912
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 3340286637031351912
+[ ISDM ] Chunk 3340286637031351912 copy_data done
+[ ISDM ] Max chunk found: -960964049942042451 with length 277550
+[ ISDM ] Splitting chunk -960964049942042451 into 1434249 and 138775
+[ Thread-219 ] 8886651037706710026 Allocating buffer
+[ Thread-219 ] RequestData(url=http://127.0.0.1:61791/one-healthy320, offset=1434249, downloaded=0, length=138775, firstRequest=false)
+[ Thread-219 ] start: 1434249, end: 1573024
+[ ISDM ] Chunk: 8886651037706710026 - Connecting to url http://127.0.0.1:61791/one-healthy320
+[ Thread-219 ] Range(start=1434249, end=1573023)
+[ ISDM ] Chunk connected 8886651037706710026
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  8886651037706710026
+[ ISDM ] Retrying download for chunk 8886651037706710026 from copy data
+[ Thread-216 ] RequestData(url=http://127.0.0.1:61791/one-healthy320, offset=2359536, downloaded=602200, length=786512, firstRequest=false)
+[ Thread-216 ] start: 2961736, end: 3146048
+[ ISDM ] Chunk: 5752570199001848670 - Connecting to url http://127.0.0.1:61791/one-healthy320
+[ Thread-216 ] Range(start=2961736, end=3146047)
+[ ISDM ] Chunk connected 5752570199001848670
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  5752570199001848670
+[ ISDM ] Retrying download for chunk 5752570199001848670 from copy data
+[ Thread-215 ] RequestData(url=http://127.0.0.1:61791/one-healthy320, offset=1573024, downloaded=358895, length=489392, firstRequest=false)
+[ Thread-215 ] start: 1931919, end: 2062416
+[ ISDM ] Chunk: 6346095392063126368 - Connecting to url http://127.0.0.1:61791/one-healthy320
+[ Thread-215 ] Range(start=1931919, end=2062415)
+[ ISDM ] Chunk connected 6346095392063126368
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  6346095392063126368
+[ ISDM ] Retrying download for chunk 6346095392063126368 from copy data
+[ Thread-217 ] RequestData(url=http://127.0.0.1:61791/one-healthy320, offset=819280, downloaded=476194, length=614969, firstRequest=false)
+[ Thread-217 ] start: 1295474, end: 1434249
+[ ISDM ] Chunk: -960964049942042451 - Connecting to url http://127.0.0.1:61791/one-healthy320
+[ Thread-217 ] Range(start=1295474, end=1434248)
+[ Thread-217 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:54:46 GMT
+Content-length: 0
+[ ISDM ] Chunk -960964049942042451: server busy, again in 226 ms
+[ Thread-219 ] RequestData(url=http://127.0.0.1:61791/one-healthy320, offset=1434249, downloaded=132015, length=138775, firstRequest=false)
+[ Thread-219 ] start: 1566264, end: 1573024
+[ ISDM ] Chunk: 8886651037706710026 - Connecting to url http://127.0.0.1:61791/one-healthy320
+[ Thread-219 ] Range(start=1566264, end=1573023)
+[ ISDM ] Chunk connected 8886651037706710026
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 8886651037706710026
+[ ISDM ] Chunk 8886651037706710026 copy_data done
+[ ISDM ] Starting a tail racer for chunk -960964049942042451
+[ Thread-217 ] RequestData(url=http://127.0.0.1:61791/one-healthy320, offset=819280, downloaded=476194, length=614969, firstRequest=false)
+[ Thread-217 ] start: 1295474, end: 1434249
+[ ISDM ] Chunk: -960964049942042451 - Connecting to url http://127.0.0.1:61791/one-healthy320
+[ Thread-217 ] Range(start=1295474, end=1434248)
+[ ISDM ] Chunk connected -960964049942042451
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -960964049942042451
+[ ISDM ] Chunk -960964049942042451 copy_data done
+[ ISDM ] Starting a tail racer for chunk 6346095392063126368
+[ ISDM ] Tail racer for chunk 6346095392063126368: fetching 1948761-2062415
+[ ISDM ] Tail racer for chunk 6346095392063126368: read failed: java.net.SocketTimeoutException: timeout
+[ Thread-216 ] RequestData(url=http://127.0.0.1:61791/one-healthy320, offset=2359536, downloaded=683223, length=786512, firstRequest=false)
+[ Thread-216 ] start: 3042759, end: 3146048
+[ ISDM ] Chunk: 5752570199001848670 - Connecting to url http://127.0.0.1:61791/one-healthy320
+[ Thread-216 ] Range(start=3042759, end=3146047)
+[ ISDM ] Chunk connected 5752570199001848670
+[ ISDM ] Starting a tail racer for chunk 5752570199001848670
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 5752570199001848670
+[ ISDM ] Chunk 5752570199001848670 copy_data done
+[ Thread-215 ] RequestData(url=http://127.0.0.1:61791/one-healthy320, offset=1573024, downloaded=375737, length=489392, firstRequest=false)
+[ Thread-215 ] start: 1948761, end: 2062416
+[ ISDM ] Chunk: 6346095392063126368 - Connecting to url http://127.0.0.1:61791/one-healthy320
+[ Thread-215 ] Range(start=1948761, end=2062415)
+[ ISDM ] Chunk connected 6346095392063126368
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 6346095392063126368
+[ ISDM ] Chunk 6346095392063126368 copy_data done
+[ ISDM ] All chunks downloaded
+[ ISDM ] Move file success: - Success(fileName=out-320.bin, outputDir=C:\Users\donpely\AppData\Local\Temp\xdm-http-test7994077997014072555\out)
+[ Thread-215 ] Time taken 21.284 sec
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ main ] Unable to load saved download state, starting new download: 321
+[ Thread-222 ] -2775384659281947460 Allocating buffer
+[ Thread-222 ] RequestData(url=http://127.0.0.1:61791/one-healthy321, offset=0, downloaded=0, length=0, firstRequest=true)
+[ ISDM ] No length for chunk, using offset only
+[ Thread-222 ] start: 0, end: null
+[ ISDM ] Chunk: -2775384659281947460 - Connecting to url http://127.0.0.1:61791/one-healthy321
+[ Thread-222 ] Range(start=0, end=null)
+[ ISDM ] Chunk connected -2775384659281947460
+[ ISDM ] Max chunk found: -2775384659281947460 with length 3146049
+[ ISDM ] Splitting chunk -2775384659281947460 into 1573025 and 1573024
+[ Thread-223 ] -1169606549093874778 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-223 ] RequestData(url=http://127.0.0.1:61791/one-healthy321, offset=1573025, downloaded=0, length=1573024, firstRequest=false)
+[ Thread-223 ] start: 1573025, end: 3146049
+[ ISDM ] Chunk: -1169606549093874778 - Connecting to url http://127.0.0.1:61791/one-healthy321
+[ Thread-223 ] Range(start=1573025, end=3146048)
+[ ISDM ] Temp file created with size 3146049
+[ ISDM ] Max chunk found: -1169606549093874778 with length 1573024
+[ ISDM ] Splitting chunk -1169606549093874778 into 2359537 and 786512
+[ ISDM ] Chunk connected -1169606549093874778
+[ ISDM ] Max chunk found: -2775384659281947460 with length 1507489
+[ ISDM ] Splitting chunk -2775384659281947460 into 819281 and 753744
+[ Thread-224 ] -8166685948089756125 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-224 ] RequestData(url=http://127.0.0.1:61791/one-healthy321, offset=2359537, downloaded=0, length=786512, firstRequest=false)
+[ Thread-224 ] start: 2359537, end: 3146049
+[ ISDM ] Chunk: -8166685948089756125 - Connecting to url http://127.0.0.1:61791/one-healthy321
+[ Thread-224 ] Range(start=2359537, end=3146048)
+[ Thread-225 ] 2626433671696674127 Allocating buffer
+[ Thread-225 ] RequestData(url=http://127.0.0.1:61791/one-healthy321, offset=819281, downloaded=0, length=753744, firstRequest=false)
+[ Thread-225 ] start: 819281, end: 1573025
+[ ISDM ] Chunk: 2626433671696674127 - Connecting to url http://127.0.0.1:61791/one-healthy321
+[ Thread-225 ] Range(start=819281, end=1573024)
+[ ISDM ] Error reading data for chunk  -1169606549093874778
+[ ISDM ] Retrying download for chunk -1169606549093874778 from copy data
+[ Thread-225 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:54:50 GMT
+Content-length: 0
+[ ISDM ] Chunk connected -8166685948089756125
+[ ISDM ] Chunk 2626433671696674127: server busy, again in 244 ms
+[ ISDM ] copyDataWithLength
+[ ISDM ] Chunk found for takeover: 2626433671696674127
+[ ISDM ] Takeover chunk 2626433671696674127 with Chunk(id=-2775384659281947460, offset=0, length=819281, downloaded=819281, status=Downloading, fileHandle=isdm.core.storage.PositionalView@426ee0b5, lastTakeOver=0, synced=0, response=isdm.core.network.http.HttpResponseImpl@46517c20)
+[ ISDM ] Chunk 2626433671696674127 removed with len 753744
+[ ISDM ] Max chunk found: -8166685948089756125 with length 655440
+[ ISDM ] Splitting chunk -8166685948089756125 into 2818329 and 327720
+[ Thread-226 ] -6891766846413640028 Allocating buffer
+[ ISDM ] Takeover done, length increased for chunk -2775384659281947460
+[ Thread-226 ] RequestData(url=http://127.0.0.1:61791/one-healthy321, offset=2818329, downloaded=0, length=327720, firstRequest=false)
+[ Thread-226 ] start: 2818329, end: 3146049
+[ ISDM ] Chunk: -6891766846413640028 - Connecting to url http://127.0.0.1:61791/one-healthy321
+[ Thread-226 ] Range(start=2818329, end=3146048)
+[ ISDM ] Chunk connected -6891766846413640028
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -2775384659281947460
+[ ISDM ] Chunk -2775384659281947460 copy_data done
+[ ISDM ] Max chunk found: -1169606549093874778 with length 566736
+[ ISDM ] Splitting chunk -1169606549093874778 into 2076169 and 283368
+[ Thread-227 ] 3304886005031949502 Allocating buffer
+[ Thread-227 ] RequestData(url=http://127.0.0.1:61791/one-healthy321, offset=2076169, downloaded=0, length=283368, firstRequest=false)
+[ Thread-227 ] start: 2076169, end: 2359537
+[ ISDM ] Chunk: 3304886005031949502 - Connecting to url http://127.0.0.1:61791/one-healthy321
+[ Thread-227 ] Range(start=2076169, end=2359536)
+[ ISDM ] Chunk connected 3304886005031949502
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  3304886005031949502
+[ ISDM ] Retrying download for chunk 3304886005031949502 from copy data
+[ ISDM ] Error reading data for chunk  -8166685948089756125
+[ ISDM ] Retrying download for chunk -8166685948089756125 from copy data
+[ ISDM ] Error reading data for chunk  -6891766846413640028
+[ ISDM ] Retrying download for chunk -6891766846413640028 from copy data
+[ Thread-223 ] RequestData(url=http://127.0.0.1:61791/one-healthy321, offset=1573025, downloaded=219776, length=503144, firstRequest=false)
+[ Thread-223 ] start: 1792801, end: 2076169
+[ ISDM ] Chunk: -1169606549093874778 - Connecting to url http://127.0.0.1:61791/one-healthy321
+[ Thread-223 ] Range(start=1792801, end=2076168)
+[ ISDM ] Chunk connected -1169606549093874778
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  -1169606549093874778
+[ ISDM ] Retrying download for chunk -1169606549093874778 from copy data
+[ Thread-227 ] RequestData(url=http://127.0.0.1:61791/one-healthy321, offset=2076169, downloaded=179942, length=283368, firstRequest=false)
+[ Thread-227 ] start: 2256111, end: 2359537
+[ ISDM ] Chunk: 3304886005031949502 - Connecting to url http://127.0.0.1:61791/one-healthy321
+[ Thread-227 ] Range(start=2256111, end=2359536)
+[ ISDM ] Chunk connected 3304886005031949502
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 3304886005031949502
+[ ISDM ] Chunk 3304886005031949502 copy_data done
+[ ISDM ] Max chunk found: -8166685948089756125 with length 292560
+[ ISDM ] Splitting chunk -8166685948089756125 into 2672049 and 146280
+[ Thread-228 ] -8637675352314685237 Allocating buffer
+[ Thread-228 ] RequestData(url=http://127.0.0.1:61791/one-healthy321, offset=2672049, downloaded=0, length=146280, firstRequest=false)
+[ Thread-228 ] start: 2672049, end: 2818329
+[ ISDM ] Chunk: -8637675352314685237 - Connecting to url http://127.0.0.1:61791/one-healthy321
+[ Thread-228 ] Range(start=2672049, end=2818328)
+[ ISDM ] Chunk connected -8637675352314685237
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  -8637675352314685237
+[ ISDM ] Retrying download for chunk -8637675352314685237 from copy data
+[ Thread-224 ] RequestData(url=http://127.0.0.1:61791/one-healthy321, offset=2359537, downloaded=166232, length=312512, firstRequest=false)
+[ Thread-224 ] start: 2525769, end: 2672049
+[ ISDM ] Chunk: -8166685948089756125 - Connecting to url http://127.0.0.1:61791/one-healthy321
+[ Thread-224 ] Range(start=2525769, end=2672048)
+[ ISDM ] Chunk connected -8166685948089756125
+[ ISDM ] copyDataWithLength
+[ Thread-226 ] RequestData(url=http://127.0.0.1:61791/one-healthy321, offset=2818329, downloaded=110700, length=327720, firstRequest=false)
+[ Thread-226 ] start: 2929029, end: 3146049
+[ ISDM ] Chunk: -6891766846413640028 - Connecting to url http://127.0.0.1:61791/one-healthy321
+[ Thread-226 ] Range(start=2929029, end=3146048)
+[ Thread-226 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:54:57 GMT
+Content-length: 0
+[ ISDM ] Chunk -6891766846413640028: server busy, again in 216 ms
+[ Thread-226 ] RequestData(url=http://127.0.0.1:61791/one-healthy321, offset=2818329, downloaded=110700, length=327720, firstRequest=false)
+[ Thread-226 ] start: 2929029, end: 3146049
+[ ISDM ] Chunk: -6891766846413640028 - Connecting to url http://127.0.0.1:61791/one-healthy321
+[ Thread-226 ] Range(start=2929029, end=3146048)
+[ ISDM ] Chunk connected -6891766846413640028
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  -8166685948089756125
+[ ISDM ] Retrying download for chunk -8166685948089756125 from copy data
+[ ISDM ] Error reading data for chunk  -6891766846413640028
+[ ISDM ] Retrying download for chunk -6891766846413640028 from copy data
+[ Thread-223 ] RequestData(url=http://127.0.0.1:61791/one-healthy321, offset=1573025, downloaded=295240, length=503144, firstRequest=false)
+[ Thread-223 ] start: 1868265, end: 2076169
+[ ISDM ] Chunk: -1169606549093874778 - Connecting to url http://127.0.0.1:61791/one-healthy321
+[ Thread-223 ] Range(start=1868265, end=2076168)
+[ ISDM ] Chunk connected -1169606549093874778
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  -1169606549093874778
+[ ISDM ] Retrying download for chunk -1169606549093874778 from copy data
+[ Thread-228 ] RequestData(url=http://127.0.0.1:61791/one-healthy321, offset=2672049, downloaded=96548, length=146280, firstRequest=false)
+[ Thread-228 ] start: 2768597, end: 2818329
+[ ISDM ] Chunk: -8637675352314685237 - Connecting to url http://127.0.0.1:61791/one-healthy321
+[ Thread-228 ] Range(start=2768597, end=2818328)
+[ ISDM ] Chunk connected -8637675352314685237
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  -8637675352314685237
+[ ISDM ] Retrying download for chunk -8637675352314685237 from copy data
+[ Thread-224 ] RequestData(url=http://127.0.0.1:61791/one-healthy321, offset=2359537, downloaded=181127, length=312512, firstRequest=false)
+[ Thread-224 ] start: 2540664, end: 2672049
+[ ISDM ] Chunk: -8166685948089756125 - Connecting to url http://127.0.0.1:61791/one-healthy321
+[ Thread-224 ] Range(start=2540664, end=2672048)
+[ ISDM ] Chunk connected -8166685948089756125
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  -8166685948089756125
+[ ISDM ] Retrying download for chunk -8166685948089756125 from copy data
+[ Thread-226 ] RequestData(url=http://127.0.0.1:61791/one-healthy321, offset=2818329, downloaded=256068, length=327720, firstRequest=false)
+[ Thread-226 ] start: 3074397, end: 3146049
+[ ISDM ] Chunk: -6891766846413640028 - Connecting to url http://127.0.0.1:61791/one-healthy321
+[ Thread-226 ] Range(start=3074397, end=3146048)
+[ ISDM ] Chunk connected -6891766846413640028
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -6891766846413640028
+[ ISDM ] Chunk -6891766846413640028 copy_data done
+[ ISDM ] Starting a tail racer for chunk -1169606549093874778
+[ ISDM ] Tail racer for chunk -1169606549093874778: fetching 1982879-2076168
+[ ISDM ] Starting a tail racer for chunk -8166685948089756125
+[ ISDM ] Tail racer finished chunk -1169606549093874778
+[ Thread-228 ] RequestData(url=http://127.0.0.1:61791/one-healthy321, offset=2672049, downloaded=131358, length=146280, firstRequest=false)
+[ Thread-228 ] start: 2803407, end: 2818329
+[ ISDM ] Chunk: -8637675352314685237 - Connecting to url http://127.0.0.1:61791/one-healthy321
+[ Thread-228 ] Range(start=2803407, end=2818328)
+[ Thread-228 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:55:06 GMT
+Content-length: 0
+[ ISDM ] Chunk -8637675352314685237: server busy, again in 243 ms
+[ Thread-228 ] RequestData(url=http://127.0.0.1:61791/one-healthy321, offset=2672049, downloaded=131358, length=146280, firstRequest=false)
+[ Thread-228 ] start: 2803407, end: 2818329
+[ ISDM ] Chunk: -8637675352314685237 - Connecting to url http://127.0.0.1:61791/one-healthy321
+[ Thread-228 ] Range(start=2803407, end=2818328)
+[ ISDM ] Chunk connected -8637675352314685237
+[ ISDM ] Starting a tail racer for chunk -8637675352314685237
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -8637675352314685237
+[ ISDM ] Chunk -8637675352314685237 copy_data done
+[ ISDM ] Tail racer for chunk -8166685948089756125: fetching 2632975-2672048
+[ ISDM ] All chunks downloaded
+[ ISDM ] Move file success: - Success(fileName=out-321.bin, outputDir=C:\Users\donpely\AppData\Local\Temp\xdm-http-test7994077997014072555\out)
+[ xdm-tail-race--8166685948089756125 ] Time taken 16.55 sec
+[ ISDM ] Tail racer finished chunk -8166685948089756125
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ main ] Unable to load saved download state, starting new download: 322
+[ Thread-231 ] 4599198355113232101 Allocating buffer
+[ Thread-231 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=0, downloaded=0, length=0, firstRequest=true)
+[ ISDM ] No length for chunk, using offset only
+[ Thread-231 ] start: 0, end: null
+[ ISDM ] Chunk: 4599198355113232101 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-231 ] Range(start=0, end=null)
+[ ISDM ] Chunk connected 4599198355113232101
+[ ISDM ] Max chunk found: 4599198355113232101 with length 3146050
+[ ISDM ] Splitting chunk 4599198355113232101 into 1573025 and 1573025
+[ Thread-232 ] 6176476473896522917 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-232 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=1573025, downloaded=0, length=1573025, firstRequest=false)
+[ Thread-232 ] start: 1573025, end: 3146050
+[ ISDM ] Chunk: 6176476473896522917 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-232 ] Range(start=1573025, end=3146049)
+[ ISDM ] Temp file created with size 3146050
+[ ISDM ] Max chunk found: 6176476473896522917 with length 1573025
+[ ISDM ] Splitting chunk 6176476473896522917 into 2359538 and 786512
+[ ISDM ] Chunk connected 6176476473896522917
+[ ISDM ] Max chunk found: 4599198355113232101 with length 1507489
+[ ISDM ] Splitting chunk 4599198355113232101 into 819281 and 753744
+[ Thread-233 ] -9102951652008188558 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-233 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=2359538, downloaded=0, length=786512, firstRequest=false)
+[ Thread-233 ] start: 2359538, end: 3146050
+[ ISDM ] Chunk: -9102951652008188558 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-233 ] Range(start=2359538, end=3146049)
+[ Thread-234 ] 1981749407010580038 Allocating buffer
+[ Thread-234 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=819281, downloaded=0, length=753744, firstRequest=false)
+[ Thread-234 ] start: 819281, end: 1573025
+[ ISDM ] Chunk: 1981749407010580038 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-234 ] Range(start=819281, end=1573024)
+[ ISDM ] Error reading data for chunk  6176476473896522917
+[ ISDM ] Retrying download for chunk 6176476473896522917 from copy data
+[ ISDM ] Chunk connected 1981749407010580038
+[ ISDM ] Chunk connected -9102951652008188558
+[ ISDM ] copyDataWithLength
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  1981749407010580038
+[ ISDM ] Retrying download for chunk 1981749407010580038 from copy data
+[ ISDM ] Error reading data for chunk  -9102951652008188558
+[ ISDM ] Retrying download for chunk -9102951652008188558 from copy data
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 4599198355113232101
+[ ISDM ] Chunk 4599198355113232101 copy_data done
+[ ISDM ] Max chunk found: 1981749407010580038 with length 728672
+[ ISDM ] Splitting chunk 1981749407010580038 into 1208689 and 364336
+[ Thread-235 ] 213395116393901871 Allocating buffer
+[ Thread-235 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=1208689, downloaded=0, length=364336, firstRequest=false)
+[ Thread-235 ] start: 1208689, end: 1573025
+[ ISDM ] Chunk: 213395116393901871 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-235 ] Range(start=1208689, end=1573024)
+[ ISDM ] Chunk connected 213395116393901871
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  213395116393901871
+[ ISDM ] Retrying download for chunk 213395116393901871 from copy data
+[ Thread-232 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=1573025, downloaded=98395, length=786513, firstRequest=false)
+[ Thread-232 ] start: 1671420, end: 2359538
+[ ISDM ] Chunk: 6176476473896522917 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-232 ] Range(start=1671420, end=2359537)
+[ Thread-234 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=819281, downloaded=25072, length=389408, firstRequest=false)
+[ Thread-234 ] start: 844353, end: 1208689
+[ ISDM ] Chunk: 1981749407010580038 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-234 ] Range(start=844353, end=1208688)
+[ ISDM ] Chunk connected 6176476473896522917
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  6176476473896522917
+[ ISDM ] Retrying download for chunk 6176476473896522917 from copy data
+[ Thread-233 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=2359538, downloaded=200174, length=786512, firstRequest=false)
+[ Thread-233 ] start: 2559712, end: 3146050
+[ ISDM ] Chunk: -9102951652008188558 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-233 ] Range(start=2559712, end=3146049)
+[ ISDM ] Chunk connected 1981749407010580038
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  1981749407010580038
+[ ISDM ] Retrying download for chunk 1981749407010580038 from copy data
+[ ISDM ] Chunk connected -9102951652008188558
+[ ISDM ] copyDataWithLength
+[ Thread-235 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=1208689, downloaded=69423, length=364336, firstRequest=false)
+[ Thread-235 ] start: 1278112, end: 1573025
+[ ISDM ] Chunk: 213395116393901871 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-235 ] Range(start=1278112, end=1573024)
+[ Thread-235 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:55:12 GMT
+Content-length: 0
+[ ISDM ] Chunk 213395116393901871: server busy, again in 233 ms
+[ Thread-235 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=1208689, downloaded=69423, length=364336, firstRequest=false)
+[ Thread-235 ] start: 1278112, end: 1573025
+[ ISDM ] Chunk: 213395116393901871 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-235 ] Range(start=1278112, end=1573024)
+[ Thread-235 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:55:13 GMT
+Content-length: 0
+[ ISDM ] Chunk 213395116393901871: server busy, again in 467 ms
+[ Thread-235 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=1208689, downloaded=69423, length=364336, firstRequest=false)
+[ Thread-235 ] start: 1278112, end: 1573025
+[ ISDM ] Chunk: 213395116393901871 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-235 ] Range(start=1278112, end=1573024)
+[ ISDM ] Chunk connected 213395116393901871
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  -9102951652008188558
+[ ISDM ] Retrying download for chunk -9102951652008188558 from copy data
+[ ISDM ] Error reading data for chunk  213395116393901871
+[ ISDM ] Retrying download for chunk 213395116393901871 from copy data
+[ Thread-232 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=1573025, downloaded=123554, length=786513, firstRequest=false)
+[ Thread-234 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=819281, downloaded=109747, length=389408, firstRequest=false)
+[ Thread-232 ] start: 1696579, end: 2359538
+[ Thread-234 ] start: 929028, end: 1208689
+[ ISDM ] Chunk: 6176476473896522917 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ ISDM ] Chunk: 1981749407010580038 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-234 ] Range(start=929028, end=1208688)
+[ Thread-232 ] Range(start=1696579, end=2359537)
+[ ISDM ] Chunk connected 1981749407010580038
+[ Thread-232 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:55:17 GMT
+Content-length: 0
+[ ISDM ] copyDataWithLength
+[ ISDM ] Chunk 6176476473896522917: server busy, again in 224 ms
+[ ISDM ] Error reading data for chunk  1981749407010580038
+[ ISDM ] Retrying download for chunk 1981749407010580038 from copy data
+[ Thread-232 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=1573025, downloaded=123554, length=786513, firstRequest=false)
+[ Thread-232 ] start: 1696579, end: 2359538
+[ ISDM ] Chunk: 6176476473896522917 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-232 ] Range(start=1696579, end=2359537)
+[ Thread-232 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:55:17 GMT
+Content-length: 0
+[ ISDM ] Chunk 6176476473896522917: server busy, again in 498 ms
+[ Thread-232 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=1573025, downloaded=123554, length=786513, firstRequest=false)
+[ Thread-232 ] start: 1696579, end: 2359538
+[ ISDM ] Chunk: 6176476473896522917 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-232 ] Range(start=1696579, end=2359537)
+[ ISDM ] Chunk connected 6176476473896522917
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  6176476473896522917
+[ ISDM ] Retrying download for chunk 6176476473896522917 from copy data
+[ Thread-233 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=2359538, downloaded=349159, length=786512, firstRequest=false)
+[ Thread-233 ] start: 2708697, end: 3146050
+[ ISDM ] Chunk: -9102951652008188558 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-233 ] Range(start=2708697, end=3146049)
+[ Thread-233 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:55:18 GMT
+Content-length: 0
+[ ISDM ] Chunk -9102951652008188558: server busy, again in 205 ms
+[ Thread-233 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=2359538, downloaded=349159, length=786512, firstRequest=false)
+[ Thread-233 ] start: 2708697, end: 3146050
+[ ISDM ] Chunk: -9102951652008188558 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-233 ] Range(start=2708697, end=3146049)
+[ ISDM ] Chunk connected -9102951652008188558
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  -9102951652008188558
+[ ISDM ] Retrying download for chunk -9102951652008188558 from copy data
+[ Thread-235 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=1208689, downloaded=95692, length=364336, firstRequest=false)
+[ Thread-235 ] start: 1304381, end: 1573025
+[ ISDM ] Chunk: 213395116393901871 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-235 ] Range(start=1304381, end=1573024)
+[ Thread-235 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:55:19 GMT
+Content-length: 0
+[ ISDM ] Chunk 213395116393901871: server busy, again in 211 ms
+[ Thread-235 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=1208689, downloaded=95692, length=364336, firstRequest=false)
+[ Thread-235 ] start: 1304381, end: 1573025
+[ ISDM ] Chunk: 213395116393901871 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-235 ] Range(start=1304381, end=1573024)
+[ Thread-235 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:55:19 GMT
+Content-length: 0
+[ ISDM ] Chunk 213395116393901871: server busy, again in 470 ms
+[ Thread-235 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=1208689, downloaded=95692, length=364336, firstRequest=false)
+[ Thread-235 ] start: 1304381, end: 1573025
+[ ISDM ] Chunk: 213395116393901871 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-235 ] Range(start=1304381, end=1573024)
+[ ISDM ] Chunk connected 213395116393901871
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  213395116393901871
+[ ISDM ] Retrying download for chunk 213395116393901871 from copy data
+[ Thread-234 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=819281, downloaded=195778, length=389408, firstRequest=false)
+[ Thread-234 ] start: 1015059, end: 1208689
+[ ISDM ] Chunk: 1981749407010580038 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-234 ] Range(start=1015059, end=1208688)
+[ ISDM ] Chunk connected 1981749407010580038
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 1981749407010580038
+[ ISDM ] Chunk 1981749407010580038 copy_data done
+[ ISDM ] Max chunk found: 6176476473896522917 with length 455705
+[ ISDM ] Splitting chunk 6176476473896522917 into 2131686 and 227852
+[ Thread-236 ] -5474592234634640180 Allocating buffer
+[ Thread-236 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=2131686, downloaded=0, length=227852, firstRequest=false)
+[ Thread-236 ] start: 2131686, end: 2359538
+[ ISDM ] Chunk: -5474592234634640180 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-236 ] Range(start=2131686, end=2359537)
+[ Thread-236 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:55:22 GMT
+Content-length: 0
+[ ISDM ] Chunk -5474592234634640180: server busy, again in 209 ms
+[ Thread-236 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=2131686, downloaded=0, length=227852, firstRequest=false)
+[ Thread-236 ] start: 2131686, end: 2359538
+[ ISDM ] Chunk: -5474592234634640180 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-236 ] Range(start=2131686, end=2359537)
+[ Thread-236 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:55:22 GMT
+Content-length: 0
+[ ISDM ] Chunk -5474592234634640180: server busy, again in 495 ms
+[ Thread-232 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=1573025, downloaded=330808, length=558661, firstRequest=false)
+[ Thread-232 ] start: 1903833, end: 2131686
+[ ISDM ] Chunk: 6176476473896522917 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-232 ] Range(start=1903833, end=2131685)
+[ ISDM ] Chunk connected 6176476473896522917
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  6176476473896522917
+[ ISDM ] Retrying download for chunk 6176476473896522917 from copy data
+[ Thread-236 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=2131686, downloaded=0, length=227852, firstRequest=false)
+[ Thread-236 ] start: 2131686, end: 2359538
+[ ISDM ] Chunk: -5474592234634640180 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-236 ] Range(start=2131686, end=2359537)
+[ Thread-236 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:55:23 GMT
+Content-length: 0
+[ ISDM ] Chunk -5474592234634640180: server busy, again in 800 ms
+[ Thread-233 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=2359538, downloaded=587674, length=786512, firstRequest=false)
+[ Thread-233 ] start: 2947212, end: 3146050
+[ ISDM ] Chunk: -9102951652008188558 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-233 ] Range(start=2947212, end=3146049)
+[ ISDM ] Chunk connected -9102951652008188558
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  -9102951652008188558
+[ ISDM ] Retrying download for chunk -9102951652008188558 from copy data
+[ Thread-236 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=2131686, downloaded=0, length=227852, firstRequest=false)
+[ Thread-236 ] start: 2131686, end: 2359538
+[ ISDM ] Chunk: -5474592234634640180 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-236 ] Range(start=2131686, end=2359537)
+[ ISDM ] Chunk connected -5474592234634640180
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  -5474592234634640180
+[ ISDM ] Retrying download for chunk -5474592234634640180 from copy data
+[ Thread-235 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=1208689, downloaded=328858, length=364336, firstRequest=false)
+[ Thread-235 ] start: 1537547, end: 1573025
+[ ISDM ] Chunk: 213395116393901871 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-235 ] Range(start=1537547, end=1573024)
+[ ISDM ] Chunk connected 213395116393901871
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 213395116393901871
+[ ISDM ] Chunk 213395116393901871 copy_data done
+[ ISDM ] Starting a tail racer for chunk 6176476473896522917
+[ ISDM ] Tail racer for chunk 6176476473896522917: fetching 2062643-2131685
+[ xdm-tail-race-6176476473896522917 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:55:27 GMT
+Content-length: 0
+[ ISDM ] Tail racer for chunk 6176476473896522917: unusable response 503, null bytes
+[ Thread-232 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=1573025, downloaded=489618, length=558661, firstRequest=false)
+[ Thread-232 ] start: 2062643, end: 2131686
+[ ISDM ] Chunk: 6176476473896522917 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-232 ] Range(start=2062643, end=2131685)
+[ Thread-232 ] HTTP 503 127.0.0.1
+Date: Sat, 28 Nov 2026 02:55:28 GMT
+Content-length: 0
+[ ISDM ] Chunk 6176476473896522917: server busy, again in 209 ms
+[ Thread-232 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=1573025, downloaded=489618, length=558661, firstRequest=false)
+[ Thread-232 ] start: 2062643, end: 2131686
+[ ISDM ] Chunk: 6176476473896522917 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-232 ] Range(start=2062643, end=2131685)
+[ ISDM ] Chunk connected 6176476473896522917
+[ ISDM ] Starting a tail racer for chunk -5474592234634640180
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  6176476473896522917
+[ ISDM ] Retrying download for chunk 6176476473896522917 from copy data
+[ Thread-233 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=2359538, downloaded=752083, length=786512, firstRequest=false)
+[ Thread-233 ] start: 3111621, end: 3146050
+[ ISDM ] Chunk: -9102951652008188558 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-233 ] Range(start=3111621, end=3146049)
+[ ISDM ] Chunk connected -9102951652008188558
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -9102951652008188558
+[ ISDM ] Chunk -9102951652008188558 copy_data done
+[ Thread-236 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=2131686, downloaded=162479, length=227852, firstRequest=false)
+[ Thread-236 ] start: 2294165, end: 2359538
+[ ISDM ] Chunk: -5474592234634640180 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-236 ] Range(start=2294165, end=2359537)
+[ ISDM ] Chunk connected -5474592234634640180
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -5474592234634640180
+[ ISDM ] Chunk -5474592234634640180 copy_data done
+[ Thread-232 ] RequestData(url=http://127.0.0.1:61791/one-healthy322, offset=1573025, downloaded=553569, length=558661, firstRequest=false)
+[ Thread-232 ] start: 2126594, end: 2131686
+[ ISDM ] Chunk: 6176476473896522917 - Connecting to url http://127.0.0.1:61791/one-healthy322
+[ Thread-232 ] Range(start=2126594, end=2131685)
+[ ISDM ] Chunk connected 6176476473896522917
+[ ISDM ] copyDataWithLength
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk 6176476473896522917
+[ ISDM ] Chunk 6176476473896522917 copy_data done
+[ ISDM ] All chunks downloaded
+[ ISDM ] Move file success: - Success(fileName=out-322.bin, outputDir=C:\Users\donpely\AppData\Local\Temp\xdm-http-test7994077997014072555\out)
+[ Thread-232 ] Time taken 25.991 sec
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+]]></system-out>
+  </testcase>
+  <testcase name="permanentlyFailedSegment_isReportedInsteadOfHanging" classname="isdm.core.TestHttpSegmentStealing" time="6.256">
+    <system-out><![CDATA[[ main ] Unable to load saved download state, starting new download: 305
+[ Thread-246 ] -8523707084373119080 Allocating buffer
+[ Thread-246 ] RequestData(url=http://127.0.0.1:15128/fail, offset=0, downloaded=0, length=0, firstRequest=true)
+[ ISDM ] No length for chunk, using offset only
+[ Thread-246 ] start: 0, end: null
+[ ISDM ] Chunk: -8523707084373119080 - Connecting to url http://127.0.0.1:15128/fail
+[ Thread-246 ] Range(start=0, end=null)
+[ ISDM ] Chunk connected -8523707084373119080
+[ ISDM ] Max chunk found: -8523707084373119080 with length 4194304
+[ ISDM ] Splitting chunk -8523707084373119080 into 2097152 and 2097152
+[ Thread-247 ] -792682058556562650 Allocating buffer
+[ ISDM ] copyDataWithLength
+[ Thread-247 ] RequestData(url=http://127.0.0.1:15128/fail, offset=2097152, downloaded=0, length=2097152, firstRequest=false)
+[ Thread-247 ] start: 2097152, end: 4194304
+[ ISDM ] Chunk: -792682058556562650 - Connecting to url http://127.0.0.1:15128/fail
+[ Thread-247 ] Range(start=2097152, end=4194303)
+[ ISDM ] Temp file created with size 4194304
+[ ISDM ] Chunk connected -792682058556562650
+[ ISDM ] copyDataWithLength
+[ ISDM ] Error reading data for chunk  -792682058556562650
+[ ISDM ] Retrying download for chunk -792682058556562650 from copy data
+[ ISDM ] No Chunk found for takeover
+[ ISDM ] No takeover, downloading complete for chunk -8523707084373119080
+[ ISDM ] Chunk -8523707084373119080 copy_data done
+[ ISDM ] Max chunk found: -792682058556562650 with length 2031616
+[ ISDM ] Splitting chunk -792682058556562650 into 3178496 and 1015808
+[ Thread-248 ] 5701462379394522445 Allocating buffer
+[ Thread-248 ] RequestData(url=http://127.0.0.1:15128/fail, offset=3178496, downloaded=0, length=1015808, firstRequest=false)
+[ Thread-248 ] start: 3178496, end: 4194304
+[ ISDM ] Chunk: 5701462379394522445 - Connecting to url http://127.0.0.1:15128/fail
+[ Thread-248 ] Range(start=3178496, end=4194303)
+[ Thread-248 ] HTTP 404 127.0.0.1
+Date: Sat, 28 Nov 2026 02:55:36 GMT
+Content-length: 0
+[ ISDM ] Chunk 5701462379394522445 failed during connect
+[ Thread-247 ] RequestData(url=http://127.0.0.1:15128/fail, offset=2097152, downloaded=65536, length=1081344, firstRequest=false)
+[ Thread-247 ] start: 2162688, end: 3178496
+[ ISDM ] Chunk: -792682058556562650 - Connecting to url http://127.0.0.1:15128/fail
+[ Thread-247 ] Range(start=2162688, end=3178495)
+[ Thread-247 ] HTTP 404 127.0.0.1
+Date: Sat, 28 Nov 2026 02:55:39 GMT
+Content-length: 0
+[ ISDM ] Chunk -792682058556562650 failed during connect
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+[ ISDM ] Trying connection pool clean up..
+[ ISDM ] Connection pool clean up.. triggering GC
+]]></system-out>
+    <system-err><![CDATA[[ ISDM ] Invalid status code: 404
+[ ISDM ] Invalid status code: 404
+[ ISDM ] No chunk left downloading, stopping download - error: InvalidResponse
+]]></system-err>
+  </testcase>
+</testsuite>

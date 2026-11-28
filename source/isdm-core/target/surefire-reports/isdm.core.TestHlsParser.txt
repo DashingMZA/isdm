@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: isdm.core.TestHlsParser
+-------------------------------------------------------------------------------
+Tests run: 41, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.152 s -- in isdm.core.TestHlsParser

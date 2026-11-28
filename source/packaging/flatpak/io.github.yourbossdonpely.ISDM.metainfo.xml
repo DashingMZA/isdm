@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Shown by GNOME Software and KDE Discover when the .flatpak bundle is opened (private-docs/docs/flatpak.md). -->
+<component type="desktop-application">
+  <id>io.github.yourbossdonpely.ISDM</id>
+  <name>Internet Supreme Download Manager</name>
+  <summary>Download accelerator and video downloader</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <developer id="io.github.yourbossdonpely">
+    <name>ISDM contributors</name>
+  </developer>
+  <!-- Older AppStream readers (Flatpak 1.12 era) only know developer_name. -->
+  <developer_name>ISDM contributors</developer_name>
+  <description>
+    <p>
+      Segmented downloads, HLS and DASH video, and browser integration through the ISDM browser extension.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.yourbossdonpely.ISDM.desktop</launchable>
+  <url type="homepage">https://github.com/yourbossdonpely/ISDM</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="@VERSION@" date="@DATE@"/>
+  </releases>
+</component>

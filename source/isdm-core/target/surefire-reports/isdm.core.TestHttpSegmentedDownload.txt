@@ -1,0 +1,16 @@
+-------------------------------------------------------------------------------
+Test set: isdm.core.TestHttpSegmentedDownload
+-------------------------------------------------------------------------------
+Tests run: 23, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 23.91 s <<< FAILURE! -- in isdm.core.TestHttpSegmentedDownload
+isdm.core.TestHttpSegmentedDownload.folderGoneWhilePaused_resumeWaitsThenContinues -- Time elapsed: 0.992 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: could not put the folder back ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at isdm.core.TestHttpSegmentedDownload.folderGoneWhilePaused_resumeWaitsThenContinues(TestHttpSegmentedDownload.kt:452)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+

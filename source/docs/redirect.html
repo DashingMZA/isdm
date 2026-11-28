@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <title>Redirecting to github.com/yourbossdonpely/ISDM</title>
+    <script>
+        // ISDM 7 and 8 open this page from their menus as redirect.html?target=<name>[&version=8.0].
+        // Every target goes to a page on the website, never straight to a browser store: the extension pages there
+        // always carry the current store links. ISDM 8 help now lives in the ISDM 9 migration guide.
+        var SITE = "https://github.com/yourbossdonpely/ISDM";
+        var MIGRATE = "/guide/update-and-migrate/";
+        var PAGES = {
+            "chrome": "/extension/chrome/",
+            "firefox": "/extension/firefox/",
+            "mzfirefox": "/extension/firefox/",
+            "edge": "/extension/edge/",
+            "opera": "/extension/",
+            "ext": "/extension/",
+            "support": "/support/",
+            "issue": "/support/",
+            "mg": MIGRATE,
+            "video": MIGRATE,
+            "helpers": MIGRATE
+        };
+
+        var target = new URLSearchParams(window.location.search).get("target") || "";
+        var path = PAGES.hasOwnProperty(target) ? PAGES[target] : "/";
+        window.location.replace(SITE + path + "?utm_source=isdm8" + (target ? "&from=" + encodeURIComponent(target) : ""));
+    </script>
+</head>
+
+<body>
+    Redirecting… If nothing happens, go to <a href="https://github.com/yourbossdonpely/ISDM/">github.com/yourbossdonpely/ISDM</a>.
+</body>
+
+</html>
