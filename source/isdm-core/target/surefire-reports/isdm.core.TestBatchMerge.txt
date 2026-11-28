@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: isdm.core.TestBatchMerge
--------------------------------------------------------------------------------
-Tests run: 6, Failures: 0, Errors: 0, Skipped: 3, Time elapsed: 0.200 s -- in isdm.core.TestBatchMerge

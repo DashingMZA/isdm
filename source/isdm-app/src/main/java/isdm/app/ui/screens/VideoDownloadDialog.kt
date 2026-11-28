@@ -112,7 +112,7 @@ class VideoDownloadDialog(private val near: Window?) : JFrame() {
 
     // Page 2: URL.
     private val txtUrl = JTextField().apply { columns = 10 }
-    private val btnPaste = JButton(createIcon(RemixIcon.CLIPBOARD_LINE, 16, Color.GRAY)).apply { toolTipText = text("SD_PASTE") }
+    private val btnPaste = JButton(createIcon(RemixIcon.CLIPBOARD_LINE, 16, isdm.app.ui.components.CategoryStyle.neutralIcon())).apply { toolTipText = text("SD_PASTE") }
     private val txtExtraArgs = JTextField(AppContext.config.ytDlpExtraArgs).apply { columns = 10 }
     private val lblUrlStatus = JLabel(" ")
     private val btnGet = JButton(text("VD_GET"))
@@ -255,8 +255,8 @@ class VideoDownloadDialog(private val near: Window?) : JFrame() {
 
         /** Message only, with a small bar; no close while work is running. */
         fun busy(s: String) = show(s, null, busy = true)
-        fun updates(s: String) = show(s, createIcon(RemixIcon.DOWNLOAD_2_LINE, 16, Color.GRAY), offer = true)
-        fun ok(s: String) = show(s, createIcon(RemixIcon.CHECKBOX_CIRCLE_LINE, 16, Color.GRAY), autoHide = true)
+        fun updates(s: String) = show(s, createIcon(RemixIcon.DOWNLOAD_2_LINE, 16, isdm.app.ui.components.CategoryStyle.ACCENT), offer = true)
+        fun ok(s: String) = show(s, createIcon(RemixIcon.CHECKBOX_CIRCLE_LINE, 16, isdm.app.ui.components.CategoryStyle.SUCCESS), autoHide = true)
         fun error(s: String) = show(s, createIcon(RemixIcon.ERROR_WARNING_FILL, 16, MISSING))
 
         private fun show(s: String, i: javax.swing.Icon?, busy: Boolean = false, offer: Boolean = false, autoHide: Boolean = false) {
@@ -923,8 +923,8 @@ class VideoDownloadDialog(private val near: Window?) : JFrame() {
 
     /** A quality row: film or music icon, the label and the size (`~` when it is yt-dlp's estimate). */
     private class ChoiceRenderer : DefaultListCellRenderer() {
-        private val videoIcon = createIcon(RemixIcon.FILM_LINE, 24, Color.GRAY)
-        private val audioIcon = createIcon(RemixIcon.MUSIC_2_LINE, 24, Color.GRAY)
+        private val videoIcon = createIcon(RemixIcon.FILM_LINE, 24, isdm.app.ui.components.CategoryStyle.RED)
+        private val audioIcon = createIcon(RemixIcon.MUSIC_2_LINE, 24, isdm.app.ui.components.CategoryStyle.SKY)
 
         override fun getListCellRendererComponent(
             list: JList<*>?, value: Any?, index: Int, isSelected: Boolean, cellHasFocus: Boolean,

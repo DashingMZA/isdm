@@ -205,7 +205,7 @@ class TorrentTabs(private val id: Long, private val compact: Boolean, private va
     private fun filesTable() = table(filesModel, intArrayOf(360, 90, 70, 90)) {
         columnModel.getColumn(0).cellRenderer = object : DefaultTableCellRenderer() {
             private val folderIcon = createIcon(RemixIcon.FOLDER_FILL, 16, Color(0xE8, 0xB3, 0x3C))
-            private val fileIcon = createIcon(RemixIcon.FILE_LINE, 16, Color.GRAY)
+            private val fileIcon = createIcon(RemixIcon.FILE_LINE, 16, isdm.app.ui.components.CategoryStyle.neutralIcon())
             override fun getTableCellRendererComponent(
                 t: JTable, value: Any?, sel: Boolean, focus: Boolean, row: Int, col: Int,
             ): Component {
@@ -426,7 +426,7 @@ class PieceBarView(barHeight: Int) : JComponent() {
     }
 
     override fun paintComponent(g: Graphics) {
-        val bg = UIManager.getColor("ProgressBar.background") ?: Color.DARK_GRAY
+        val bg = UIManager.getColor("ProgressBar.background") ?: AppTheme.progressTrack
         val fg = AppTheme.accent
         val g2 = g.create() as java.awt.Graphics2D
         try {
@@ -575,7 +575,7 @@ class TorrentProgressWindow(private val id: Long) : JFrame() {
     private val lblFileName = JLabel("---")
     private val lblStat = JLabel(" ").apply {
         font = font.deriveFont(font.size.toFloat() - 1)
-        foreground = Color.GRAY
+        foreground = AppTheme.listInfoForeground
     }
     private val lblSize = JLabel("---")
     private val lblSpeed = JLabel("---")

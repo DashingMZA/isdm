@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: isdm.core.TestKeepOriginalFormat
--------------------------------------------------------------------------------
-Tests run: 10, Failures: 0, Errors: 0, Skipped: 10, Time elapsed: 0.058 s -- in isdm.core.TestKeepOriginalFormat

@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: isdm.core.TestStreamingOutputFolder
--------------------------------------------------------------------------------
-Tests run: 5, Failures: 0, Errors: 0, Skipped: 4, Time elapsed: 0.900 s -- in isdm.core.TestStreamingOutputFolder

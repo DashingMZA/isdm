@@ -5,7 +5,7 @@ classpath:C:\Users\donpely\.m2\repository\org\jetbrains\kotlin\kotlin-stdlib-jdk
 classpath:C:\Users\donpely\.m2\repository\org\jetbrains\kotlinx\kotlinx-serialization-json\1.10.0\kotlinx-serialization-json-1.10.0.jar	48062:1768990845000
 classpath:C:\Users\donpely\.m2\repository\org\jetbrains\kotlinx\kotlinx-serialization-json-jvm\1.10.0\kotlinx-serialization-json-jvm-1.10.0.jar	279729:1768990845000
 classpath:C:\Users\donpely\.m2\repository\org\jetbrains\kotlinx\kotlinx-serialization-core-jvm\1.10.0\kotlinx-serialization-core-jvm-1.10.0.jar	403584:1768990842000
-classpath:C:\dev\appbuilddev\isdm\source\isdm-capture\target\classes	86:97c891200830d2b4d5eca389abf53e27e5c9f631fe7640dfdea701b95704f410
-classpath:C:\dev\appbuilddev\isdm\source\isdm-core\target\classes	453:956e428895fb509720a80e59f05eb62ea983d8c7a465c808dec7d9ec1a7f25d6
+classpath:C:\dev\appbuilddev\isdm\source\isdm-capture\target\isdm-capture-0.0.1-SNAPSHOT.jar	225046:1795895181207
+classpath:C:\dev\appbuilddev\isdm\source\isdm-core\target\isdm-core-0.0.1-SNAPSHOT.jar	1251249:1795895179518
 classpath:C:\Users\donpely\.m2\repository\com\squareup\okhttp3\okhttp-jvm\5.5.1\okhttp-jvm-5.5.1.jar	963622:1792637235000
 classpath:C:\Users\donpely\.m2\repository\com\squareup\okio\okio-jvm\3.18.1\okio-jvm-3.18.1.jar	392463:1785270189000

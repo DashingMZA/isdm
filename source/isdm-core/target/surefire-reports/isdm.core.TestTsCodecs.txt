@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: isdm.core.TestTsCodecs
--------------------------------------------------------------------------------
-Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.216 s -- in isdm.core.TestTsCodecs

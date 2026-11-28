@@ -672,7 +672,7 @@ class AddTorrentDialog(near: Window?, initial: String?) : JFrame() {
      */
     private inner class NameRenderer : DefaultTableCellRenderer() {
         private val folderIcon = createIcon(RemixIcon.FOLDER_FILL, 16, Color(0xE8, 0xB3, 0x3C))
-        private val fileIcon = createIcon(RemixIcon.FILE_LINE, 16, Color.GRAY)
+        private val fileIcon = createIcon(RemixIcon.FILE_LINE, 16, isdm.app.ui.components.CategoryStyle.neutralIcon())
         private val openIcon = ArrowIcon(UIManager.getIcon("Tree.expandedIcon"), folderIcon)
         private val closedIcon = ArrowIcon(UIManager.getIcon("Tree.collapsedIcon"), folderIcon)
         private val plainIcon = ArrowIcon(null, fileIcon)

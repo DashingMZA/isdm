@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: isdm.core.TestTsProbing
--------------------------------------------------------------------------------
-Tests run: 5, Failures: 0, Errors: 0, Skipped: 3, Time elapsed: 0.068 s -- in isdm.core.TestTsProbing

@@ -121,7 +121,7 @@ class NewVideoDownloadWindow : JDialog(null as Window?) {
             override fun getPreferredSize(): Dimension =
                 super.getPreferredSize().let { Dimension(max(it.width, minInfoWidth), it.height) }
         }.apply {
-            icon = createIcon(RemixIcon.FILE_FILL, 36, Color.GRAY)
+            icon = createIcon(RemixIcon.FILE_FILL, 36, CategoryStyle.GOLD)
             verticalTextPosition = SwingConstants.BOTTOM
             horizontalTextPosition = SwingConstants.CENTER
             horizontalAlignment = SwingConstants.CENTER
@@ -457,7 +457,7 @@ class NewVideoDownloadWindow : JDialog(null as Window?) {
     /** Picks the file-type glyph, the one the row will show. */
     private fun updateFileIcon() {
         val glyph = CategoryStyle.glyphForFile(txtFileName.text.orEmpty())
-        lblFileInfo.icon = createIcon(glyph, 36, Color.GRAY)
+        lblFileInfo.icon = createIcon(glyph, 36, CategoryStyle.GOLD)
     }
 
     /** The name picks the icon and, until the user picks a category, re-runs the category rules. */

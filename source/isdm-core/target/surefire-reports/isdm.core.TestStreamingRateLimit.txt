@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: isdm.core.TestStreamingRateLimit
--------------------------------------------------------------------------------
-Tests run: 23, Failures: 0, Errors: 0, Skipped: 23, Time elapsed: 3.746 s -- in isdm.core.TestStreamingRateLimit

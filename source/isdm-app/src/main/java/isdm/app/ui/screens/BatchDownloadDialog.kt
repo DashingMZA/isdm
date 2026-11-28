@@ -443,7 +443,7 @@ class BatchDownloadDialog(near: Window?, private val request: BatchRequest) : JF
             validateInput()
         }
 
-        val btnBrowse = JButton(createIcon(RemixIcon.FOLDER_FILL, 16, Color.GRAY))
+        val btnBrowse = JButton(createIcon(RemixIcon.FOLDER_FILL, 16, isdm.app.ui.components.CategoryStyle.neutralIcon()))
         btnBrowse.addActionListener { browse() }
         panel.add(btnBrowse, GridBagConstraints().apply { gridx = 2; gridy = 0 })
 

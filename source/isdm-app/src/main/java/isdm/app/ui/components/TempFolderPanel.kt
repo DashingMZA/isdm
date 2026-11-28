@@ -54,7 +54,7 @@ class TempFolderPanel(
         putClientProperty(FlatClientProperties.STYLE, "arc: 10")
     }
     private val btnBrowse = JButton(text("BTN_BROWSE")).apply {
-        icon = createIcon(RemixIcon.FOLDER_FILL, 16, Color.GRAY)
+        icon = createIcon(RemixIcon.FOLDER_FILL, 16, CategoryStyle.neutralIcon())
         addActionListener { browse() }
     }
     private val barSpace = JProgressBar(0, 1000).apply {

@@ -290,7 +290,7 @@ class DestinationPicker(
         /** Width of the Category and Save to combos at 100%; long paths are cut, the tooltip has them. */
         private const val COMBO_WIDTH = 320
 
-        /** The square gray icon button beside a field (Browse, +), identical for every such button. */
-        fun fieldIconButton(icon: RemixIcon): JButton = JButton(createIcon(icon, 16, Color.GRAY))
+        /** The square neutral icon button beside a field (Browse, +), identical for every such button. */
+        fun fieldIconButton(icon: RemixIcon): JButton = JButton(createIcon(icon, 16, CategoryStyle.neutralIcon()))
     }
 }

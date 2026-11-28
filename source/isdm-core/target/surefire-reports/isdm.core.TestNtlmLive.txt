@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: isdm.core.TestNtlmLive
--------------------------------------------------------------------------------
-Tests run: 6, Failures: 0, Errors: 0, Skipped: 6, Time elapsed: 1.344 s -- in isdm.core.TestNtlmLive

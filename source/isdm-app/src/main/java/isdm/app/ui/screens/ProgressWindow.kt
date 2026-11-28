@@ -259,7 +259,7 @@ class ProgressWindow(val id: Long) : JFrame() {
     val lblFileName = JLabel("---")
     val lblStat = JLabel(text("DWN_TITLE")).apply {
         font = this.font.deriveFont(font.size.toFloat() - 1)
-        foreground = Color.GRAY
+        foreground = AppTheme.listInfoForeground
     }
     val lblStat1 = JLabel("---")
     val lblStat2 = JLabel("---")

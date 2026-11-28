@@ -76,7 +76,7 @@ class StorageStatusLabel(
                 foreground = UIManager.getColor("ProgressBar.foreground")
             }
             else -> {
-                icon = createIcon(RemixIcon.HARD_DRIVE_2_LINE, 14, Color.GRAY)
+                icon = createIcon(RemixIcon.HARD_DRIVE_2_LINE, 14, CategoryStyle.neutralIcon())
                 text = destFreeText
                 foreground = UIManager.getColor("Label.foreground")
             }
@@ -103,7 +103,7 @@ class StorageStatusLabel(
         val space = VolumeHints.spaceOf(destination)
         val freeText = "${text("MSG_FREE_SPACE")} ${space?.free?.let { size(it) } ?: "---"}"
         val low = space != null && VolumeHints.isLow(space.free, needed)
-        icon = if (low) createIcon(RemixIcon.ERROR_WARNING_FILL, 14, WARNING) else createIcon(RemixIcon.HARD_DRIVE_2_LINE, 14, Color.GRAY)
+        icon = if (low) createIcon(RemixIcon.ERROR_WARNING_FILL, 14, WARNING) else createIcon(RemixIcon.HARD_DRIVE_2_LINE, 14, CategoryStyle.neutralIcon())
         text = freeText
         foreground = UIManager.getColor(if (low) "ProgressBar.foreground" else "Label.foreground")
         clickable = false

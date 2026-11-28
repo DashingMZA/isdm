@@ -86,7 +86,7 @@ class StreamDownloadDialog(private val near: Window?) : JFrame() {
     private val radioDash = JRadioButton(text("SD_DASH"))
     // Columns: a long URL or file name must not widen the dialog; the row stretches the field.
     private val txtUrl = JTextField().apply { columns = 10 }
-    private val btnPaste = JButton(createIcon(RemixIcon.CLIPBOARD_LINE, 16, Color.GRAY)).apply { toolTipText = text("SD_PASTE") }
+    private val btnPaste = JButton(createIcon(RemixIcon.CLIPBOARD_LINE, 16, isdm.app.ui.components.CategoryStyle.neutralIcon())).apply { toolTipText = text("SD_PASTE") }
     private val btnLoad = JButton(text("SD_LOAD"))
     private val lblStatus = JLabel(" ")
     private val lblFormat = JLabel(text("SD_FORMAT"))
@@ -566,8 +566,8 @@ class StreamDownloadDialog(private val near: Window?) : JFrame() {
 
     /** A Format entry: a 24 px film (or, for an audio stream, music) icon beside the label. */
     private class FormatRenderer : DefaultListCellRenderer() {
-        private val videoIcon = createIcon(RemixIcon.FILM_LINE, 24, Color.GRAY)
-        private val audioIcon = createIcon(RemixIcon.MUSIC_2_LINE, 24, Color.GRAY)
+        private val videoIcon = createIcon(RemixIcon.FILM_LINE, 24, isdm.app.ui.components.CategoryStyle.RED)
+        private val audioIcon = createIcon(RemixIcon.MUSIC_2_LINE, 24, isdm.app.ui.components.CategoryStyle.SKY)
 
         override fun getListCellRendererComponent(
             list: JList<*>?, value: Any?, index: Int, isSelected: Boolean, cellHasFocus: Boolean,

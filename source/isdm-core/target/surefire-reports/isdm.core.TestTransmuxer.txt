@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: isdm.core.TestTransmuxer
--------------------------------------------------------------------------------
-Tests run: 39, Failures: 0, Errors: 0, Skipped: 38, Time elapsed: 0.150 s -- in isdm.core.TestTransmuxer
