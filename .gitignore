@@ -1,0 +1,2 @@
+# Ignore redistributable archives (kept locally only)
+*.zip
