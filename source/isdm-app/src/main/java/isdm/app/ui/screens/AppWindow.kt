@@ -186,6 +186,12 @@ class AppWindow(image: Image, startHidden: Boolean = false) : JFrame(), ActionLi
             rightComponent = panel
             background = AppTheme.listBackground
         }
+        // Gold band under the title bar.
+        add(JPanel().apply {
+            background = AppTheme.accent
+            preferredSize = Dimension(0, 3.px)
+            maximumSize = Dimension(Int.MAX_VALUE, 3.px)
+        }, BorderLayout.NORTH)
         add(splitPane, BorderLayout.CENTER)
         add(bannerStack.apply {
             layout = BoxLayout(this, BoxLayout.Y_AXIS)

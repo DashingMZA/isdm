@@ -3,6 +3,7 @@ package isdm.app.ui.screens
 import isdm.app.AppContext
 import isdm.app.I8N.text
 import isdm.app.ui.components.AppMenuHandler
+import isdm.app.ui.components.AppTheme
 import isdm.app.ui.components.CircularProgress
 import isdm.app.ui.components.SegmentPanel
 import isdm.app.utils.ScaledEmptyBorder
@@ -284,6 +285,8 @@ class ProgressWindow(val id: Long) : JFrame() {
         title = text("DWN_TITLE")
         // A top-level frame of its own, with its own taskbar button: without this it shows Java's icon.
         iconImages = windowIconImages
+        // Gold band across the top edge.
+        rootPane.border = BorderFactory.createMatteBorder(3.px, 0, 0, 0, AppTheme.accent)
         size = scaledSize(400, BASE_HEIGHT)
 
         val b1 = Box.createHorizontalBox().apply {

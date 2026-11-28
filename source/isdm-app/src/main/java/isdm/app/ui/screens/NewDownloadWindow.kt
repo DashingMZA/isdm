@@ -5,6 +5,7 @@ import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import isdm.app.AppContext
 import isdm.app.I8N.text
 import isdm.app.ui.components.AppMenuHandler
+import isdm.app.ui.components.AppTheme
 import isdm.app.ui.components.CategoryStyle
 import isdm.app.ui.components.DestinationPicker
 import isdm.app.ui.components.MessageBox
@@ -72,6 +73,8 @@ class NewDownloadWindow : JDialog(null as Window?) {
         isAlwaysOnTop = true
         title = text("ND_TITLE")
         iconImages = windowIconImages
+        // Gold band across the top edge.
+        rootPane.border = BorderFactory.createMatteBorder(3.px, 0, 0, 0, AppTheme.accent)
         val gridBagLayout = GridBagLayout().apply {
             columnWidths = intArrayOf(0, 0, 0, 0, 0, 0, 0)
             rowHeights = intArrayOf(0, 0, 0, 0, 0, 0, 0)

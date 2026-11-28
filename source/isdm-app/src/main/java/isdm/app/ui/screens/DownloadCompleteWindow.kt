@@ -2,6 +2,7 @@ package isdm.app.ui.screens
 
 import isdm.app.AppContext
 import isdm.app.I8N.text
+import isdm.app.ui.components.AppTheme
 import isdm.app.ui.components.ChecksumWindow
 import isdm.app.utils.RemixIcon
 import isdm.app.utils.ScaledEmptyBorder
@@ -318,6 +319,8 @@ class DownloadCompleteWindow : JFrame() {
         title = text("CD_TITLE")
         // A top-level frame (so it can be minimized) with its own taskbar button: without this it shows Java's icon.
         iconImages = windowIconImages
+        // Gold band across the top edge.
+        rootPane.border = BorderFactory.createMatteBorder(3.px, 0, 0, 0, AppTheme.accent)
         defaultCloseOperation = DISPOSE_ON_CLOSE
 
         // Compact header: icon on the left, title and size stacked beside it.
