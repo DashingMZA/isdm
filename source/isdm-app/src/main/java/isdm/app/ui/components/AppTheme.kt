@@ -45,7 +45,7 @@ object AppTheme {
     val listHoverBackground: Color get() = color("ISDM.list.hoverBackground", "ISDM.sidebar.hoverBackground")
     /** Classic list: the subtitle and the row button icons, normally and on the selected row's card. */
     val listInfoForeground: Color get() = UIManager.getColor("ISDM.list.infoForeground") ?: Color.GRAY
-    val listButtonColor: Color get() = Color.GRAY
+    val listButtonColor: Color get() = listInfoForeground
     val listSelectedInfoForeground: Color get() = UIManager.getColor("ISDM.list.selectedInfoForeground") ?: listInfoForeground
     val listSelectedButtonColor: Color get() = UIManager.getColor("ISDM.list.selectedButtonColor") ?: listButtonColor
 
@@ -92,8 +92,10 @@ object AppTheme {
      */
     /** Gold header gradient edge: 3px left edge + top highlight for the selected-row gold card. */
     val selectionEdge: Color get() = accent
-    /** Subtle glow for the active download bar on the gold card. */
-    val goldGlow: Color get() = color("ISDM.list.selectionBackground", "Table.selectionInactiveBackground")
+    /** Active download bar fill: gold on dark, near-black on light, glowing on the gold card. */
+    val goldGlow: Color get() = color("ISDM.progress.foreground", "ProgressBar.foreground")
+    /** Active download bar track behind [goldGlow]. */
+    val progressTrack: Color get() = color("ISDM.progress.background", "ProgressBar.background")
 
     fun categoryColor(category: DownloadCategory): Color =
         category.color?.let { Color(it) }
