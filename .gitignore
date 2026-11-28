@@ -1,2 +1,6 @@
 # Ignore redistributable archives (kept locally only)
 *.zip
+# Maven build outputs
+target/
+# JVM crash logs
+hs_err_pid*.log
