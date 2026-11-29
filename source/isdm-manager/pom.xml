@@ -118,6 +118,18 @@
                     </execution>
                 </executions>
             </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <!-- A fresh JVM per test class, as isdm-core has (and for the same reason): these
+                         tests drive real threads, timers and DB files, and one class's leftovers broke
+                         the next - DownloadManagerTorrentTest never saw its file-priority change once
+                         it ran after DownloadManagerCertTest, StoreTest and LinkRefresherTest. -->
+                    <reuseForks>false</reuseForks>
+                    <forkCount>1</forkCount>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
 
