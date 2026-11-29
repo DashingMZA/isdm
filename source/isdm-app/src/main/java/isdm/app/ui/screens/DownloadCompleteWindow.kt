@@ -331,7 +331,7 @@ class DownloadCompleteWindow : JFrame() {
             add(Box.createVerticalBox().apply {
                 add(JLabel(text("CD_TITLE")).apply {
                     font = font.deriveFont(Font.BOLD, 14f.px)
-                    foreground = UIManager.getColor("Label.foreground")
+                    foreground = AppTheme.dialogTitle
                     alignmentX = Component.LEFT_ALIGNMENT
                 })
                 add(Box.createVerticalStrut(2.px))

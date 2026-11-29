@@ -96,6 +96,8 @@ object AppTheme {
     val goldGlow: Color get() = color("ISDM.progress.foreground", "ProgressBar.foreground")
     /** Active download bar track behind [goldGlow]. */
     val progressTrack: Color get() = color("ISDM.progress.background", "ProgressBar.background")
+    /** In-content dialog header title: near-black on light, gold on dark. */
+    val dialogTitle: Color get() = color("ISDM.dialog.titleForeground", "Label.foreground")
 
     fun categoryColor(category: DownloadCategory): Color =
         category.color?.let { Color(it) }
