@@ -740,3 +740,4 @@ SM_MEM_SWAP=Swap used / total
 SM_MEM_TOP=Top processes by CPU time
 SM_PERF_CPU=CPU
 SM_PERF_MEM=Memory
+SM_PROCESSES_COUNT=%d processes

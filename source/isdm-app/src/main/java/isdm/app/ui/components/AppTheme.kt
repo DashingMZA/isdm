@@ -98,6 +98,10 @@ object AppTheme {
     val progressTrack: Color get() = color("ISDM.progress.background", "ProgressBar.background")
     /** In-content dialog header title: near-black on light, gold on dark. */
     val dialogTitle: Color get() = color("ISDM.dialog.titleForeground", "Label.foreground")
+    /** System Monitor page accents: one bright color per page. */
+    val monitorProcesses: Color get() = color("ISDM.monitor.processes", "Component.accentColor")
+    val monitorMemory: Color get() = color("ISDM.monitor.memory", "Component.accentColor")
+    val monitorPerformance: Color get() = color("ISDM.monitor.performance", "Component.accentColor")
 
     fun categoryColor(category: DownloadCategory): Color =
         category.color?.let { Color(it) }
