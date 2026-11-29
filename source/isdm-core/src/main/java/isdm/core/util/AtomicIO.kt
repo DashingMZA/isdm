@@ -104,22 +104,33 @@ object AtomicIO {
      * The contents (without footer) of the newest completely written copy, checked in the order
      * `<name>`, `<name>.bak1` (complete only if a crash happened between the two moves), `<name>.bak2`.
      * If no copy has the footer, the files predate it: the first existing one is returned as is.
+     *
+     * Tolerant of a concurrent save: [commit] renames these files mid-read (two renames, and
+     * millisecond-scale on Windows), so a candidate that vanishes between the listing and its
+     * read is skipped rather than fatal, and a pass that finds nothing readable is retried, since
+     * a save always leaves a complete copy behind once it finishes. Only a file that is
+     * genuinely absent everywhere still fails fast.
      */
     @PublishedApi
     internal fun readComplete(folder: String, fileName: String): ByteArray {
-        val candidates = listOf(fileName, "$fileName.bak1", "$fileName.bak2")
-            .map { File(folder, it) }
-            .filter { it.isFile }
-        if (candidates.isEmpty()) throw FileNotFoundException(File(folder, fileName).path)
-
-        for (file in candidates) {
-            val bytes = file.readBytes()
-            if (hasFooter(bytes)) {
-                if (file.name != fileName) Logger.info("ISDM", "Using ${file.name}: $fileName is missing or incomplete")
-                return bytes.copyOf(bytes.size - FOOTER.size)
+        repeat(3) { attempt ->
+            val candidates = listOf(fileName, "$fileName.bak1", "$fileName.bak2")
+                .map { File(folder, it) }
+                .filter { it.isFile }
+            if (candidates.isEmpty()) throw FileNotFoundException(File(folder, fileName).path)
+            val readable = candidates.mapNotNull { file ->
+                runCatching { file.readBytes() }.getOrNull()?.let { file to it }
             }
+            for ((file, bytes) in readable) {
+                if (hasFooter(bytes)) {
+                    if (file.name != fileName) Logger.info("ISDM", "Using ${file.name}: $fileName is missing or incomplete")
+                    return bytes.copyOf(bytes.size - FOOTER.size)
+                }
+            }
+            if (readable.isNotEmpty()) return readable.first().second
+            if (attempt < 2) Thread.sleep(5)
         }
-        return candidates.first().readBytes()
+        throw FileNotFoundException(File(folder, fileName).path)
     }
 
     private fun hasFooter(bytes: ByteArray): Boolean {
