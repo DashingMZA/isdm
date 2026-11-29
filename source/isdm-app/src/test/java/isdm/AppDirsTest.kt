@@ -2,6 +2,7 @@ package isdm
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.condition.EnabledOnOs
 import isdm.app.OS
 import isdm.app.utils.AppDirs
 import java.io.File
@@ -33,6 +34,9 @@ class AppDirsTest {
         assertEquals(File(home, "Library/Application Support/isdm-app"), resolve(OS.MacOS))
     }
 
+    // The XDG folders are absolute POSIX paths ("/data/u"); Windows has no path like that (a rooted
+    // path there is drive-relative, not absolute), so these runs only mean something on a POSIX host.
+    @EnabledOnOs(org.junit.jupiter.api.condition.OS.LINUX, org.junit.jupiter.api.condition.OS.MAC)
     @Test
     fun linuxUsesXdgDataHome() {
         assertEquals(File(home, ".local/share/isdm-app"), resolve(OS.Linux))

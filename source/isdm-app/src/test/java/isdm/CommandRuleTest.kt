@@ -17,7 +17,9 @@ import java.nio.file.Files
 class CommandRuleTest {
     private lateinit var dir: File
     private val sep = File.separator
-    private val folder = "${sep}dl${sep}My Books"
+    // Absolute, because %folder% expands to an absolute path: a rooted path without a drive is not
+    // absolute on Windows, and File("/dl").absolutePath there is the current drive's \dl.
+    private val folder = File("${sep}dl", "My Books").absolutePath
     private val pdf = "$folder${sep}kira goddess.pdf"
 
     @BeforeEach

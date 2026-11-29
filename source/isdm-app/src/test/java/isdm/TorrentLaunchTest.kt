@@ -12,14 +12,17 @@ import isdm.manager.RecordStatus
 
 /** Magnet links and .torrent files the OS opens ISDM with. */
 class TorrentLaunchTest {
-    private val exists: (String) -> Boolean = { it == "/t/a.torrent" }
+    // The app renders a file: URI as a path on this host, so the fixture does too: on Windows that is
+    // \t\a.torrent, not /t/a.torrent.
+    private val torrent = java.io.File("/t/a.torrent").path
+    private val exists: (String) -> Boolean = { it == torrent }
 
     @Test
     fun `the first magnet link or existing torrent file is taken`() {
         assertEquals("magnet:?xt=urn:btih:abc", TorrentLaunch.sourceIn(listOf("--minimized", "magnet:?xt=urn:btih:abc"), exists), "magnet")
-        assertEquals("/t/a.torrent", TorrentLaunch.sourceIn(listOf("/t/a.torrent"), exists), "path")
-        assertEquals("/t/a.torrent", TorrentLaunch.sourceIn(listOf("file:///t/a.torrent"), exists), "file URI")
-        assertNull(TorrentLaunch.sourceIn(listOf("/t/missing.torrent", "isdm-app://show", "--minimized"), exists), "nothing")
+        assertEquals(torrent, TorrentLaunch.sourceIn(listOf(torrent), exists), "path")
+        assertEquals(torrent, TorrentLaunch.sourceIn(listOf("file:///t/a.torrent"), exists), "file URI")
+        assertNull(TorrentLaunch.sourceIn(listOf(java.io.File("/t/missing.torrent").path, "isdm-app://show", "--minimized"), exists), "nothing")
     }
 
     @Test

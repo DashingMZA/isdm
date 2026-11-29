@@ -234,7 +234,12 @@ class DownloadManagerPlacementTest : DownloadManagerTestBase() {
         val old = File(dir, "old")
         val id = pausedHttpWithPart(old, "the only copy")
         val alias = File(dir, "alias")
-        java.nio.file.Files.createSymbolicLink(alias.toPath(), old.toPath())
+        try {
+            java.nio.file.Files.createSymbolicLink(alias.toPath(), old.toPath())
+        } catch (e: java.nio.file.FileSystemException) {
+            // Windows only lets an elevated process or Developer Mode make one.
+            org.junit.jupiter.api.Assumptions.assumeTrue(false, "no symlink support: ${e.reason}")
+        }
 
         assertEquals(ChangeFolderPlan.SAME, dm.changeFolderPlan(id, alias.absolutePath))
         assertEquals(ChangeFolderResult.DONE, changeFolder(id, alias))

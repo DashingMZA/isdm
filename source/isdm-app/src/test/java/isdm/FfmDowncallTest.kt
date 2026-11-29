@@ -30,8 +30,9 @@ class FfmDowncallTest {
             FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.ADDRESS)
         )
         Arena.ofConfined().use { arena ->
-            val text: MemorySegment = arena.allocateFrom("Internet Supreme Download Manager")
-            assertEquals(23L, strlen.invoke(text) as Long)
+            val text = "Internet Supreme Download Manager"
+            val segment: MemorySegment = arena.allocateFrom(text)
+            assertEquals(text.length.toLong(), strlen.invoke(segment) as Long, "strlen of \"$text\"")
         }
     }
 
@@ -43,7 +44,7 @@ class FfmDowncallTest {
     fun wideStringsAreNullTerminatedUtf16() {
         Arena.ofConfined().use { arena ->
             val wide = arena.allocateFrom("ISDM", StandardCharsets.UTF_16LE)
-            assertEquals(8L, wide.byteSize(), "3 chars * 2 bytes + a 2-byte terminator")
+            assertEquals(10L, wide.byteSize(), "4 chars * 2 bytes + a 2-byte terminator")
 
             val raw = wide.toArray(ValueLayout.JAVA_BYTE)
             assertEquals("ISDM", String(raw, 0, raw.size - 2, StandardCharsets.UTF_16LE))

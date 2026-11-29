@@ -56,7 +56,9 @@ class HeadlessTorrentTest {
         val auto = StreamType.Auto
         assertTrue(TorrentArgs.sourceOf(magnet, auto, false) is TorrentSource.Magnet, "magnet")
         assertTrue(TorrentArgs.sourceOf("/x/a.torrent", auto, false) is TorrentSource.LocalFile, ".torrent path")
-        assertEquals("/x/a b.torrent", TorrentArgs.sourceOf("file:///x/a%20b.torrent", auto, false)?.text, "file: URI")
+        // A file: URI is rendered as a path on this host (\x\a b.torrent on Windows).
+        assertEquals(java.io.File("/x/a b.torrent").path, TorrentArgs.sourceOf("file:///x/a%20b.torrent", auto, false)?.text,
+            "file: URI")
         assertTrue(TorrentArgs.sourceOf("https://h/f.torrent?k=1", auto, false) is TorrentSource.Link, ".torrent link")
         assertNull(TorrentArgs.sourceOf("https://h/f.zip", auto, false), "plain file stays HTTP")
         assertTrue(TorrentArgs.sourceOf("https://h/get?id=4", StreamType.Torrent, false) is TorrentSource.Link, "--type torrent")

@@ -3,6 +3,7 @@ package isdm
 import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.condition.EnabledOnOs
 import isdm.app.OS
 import isdm.app.utils.DownloadsFolder
 import isdm.app.utils.linux.XdgUserDirs
@@ -46,6 +47,9 @@ class DownloadsFolderTest {
         )
     }
 
+    // XDG folders are absolute POSIX paths: Windows treats "/cfg" as drive-relative, so the
+    // user-dirs.dirs reading only has a meaning on a POSIX host.
+    @EnabledOnOs(org.junit.jupiter.api.condition.OS.LINUX, org.junit.jupiter.api.condition.OS.MAC)
     @Test
     fun linux_readsFromXdgConfigHome() {
         val env = { name: String -> if (name == "XDG_CONFIG_HOME") "/cfg" else null }
@@ -79,6 +83,7 @@ class DownloadsFolderTest {
         assertEquals(File(home, "Downloads"), DownloadsFolder.resolve(OS.MacOS, home, noEnv, unused) { null }, "fixed")
     }
 
+    @EnabledOnOs(org.junit.jupiter.api.condition.OS.LINUX, org.junit.jupiter.api.condition.OS.MAC)
     @Test
     fun xdgConfigHome_ignoresRelative() {
         assertEquals(File(home, ".config"), XdgUserDirs.configHome(home) { "cfg" }, "relative ignored")
