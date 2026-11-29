@@ -47,7 +47,7 @@ At release time: set `currentVersion` to `1.0.0`, tag `v1.0.0`.
 
 ### 3. Release mechanics
 
-- [ ] `release.yml`: attach the DMG to the GitHub release instead of (or besides)
+- [x] `release.yml`: attach the DMG to the GitHub release instead of (or besides)
       expiring artifacts; add Windows/Linux jobs or document the manual builds.
 - [ ] Intel Mac DMG (`macos-15-intel` job) or explicitly Apple-Silicon-only.
 - [ ] Keep `app-version.json` `updateCheckUrl` pointing at this repo's releases.

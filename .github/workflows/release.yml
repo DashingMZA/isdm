@@ -8,6 +8,10 @@
 # everything the script sets up: the jlink runtime, the trimmed jar with only this platform's
 # natives, the FlatLaf/torrent libraries in app/, the AppCDS archive, the isdm-app:// and magnet:
 # URL schemes and .torrent type in Info.plist, and an ad-hoc re-sign over the patched bundle.
+#
+# On a tag push the DMG is also attached to that tag's GitHub release (created as a draft
+# prerelease when it does not exist yet, so CI never publishes anything by itself). A manual
+# run keeps only the workflow artifact: there is no release to attach it to.
 
 name: Release installers
 
@@ -17,7 +21,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  # The attach step uploads the DMG to the tag's GitHub release.
+  contents: write
 
 concurrency:
   group: release-${{ github.ref }}
@@ -121,3 +126,19 @@ jobs:
           path: source/build/dist/*.dmg
           if-no-files-found: error
           retention-days: 14
+
+      # Tags only (see the header comment): attaches the verified DMG to the tag's
+      # release, creating it as a draft prerelease when nobody made it yet.
+      - name: Attach the DMG to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          tag="${{ github.ref_name }}"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --draft --prerelease \
+              --title "$tag" \
+              --notes "Draft cut by CI from tag $tag. Edit these notes and publish when the other installers land."
+          fi
+          gh release upload "$tag" source/build/dist/*.dmg --clobber
