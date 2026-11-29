@@ -162,7 +162,9 @@ class DownloadManagerTorrentTest {
         assertFalse(key in engine.inSession, "removed from the session")
         assertTrue(engine.calls.indexOf("pause $key") < engine.calls.indexOf("resume-data $key"), "paused first")
         assertTrue(engine.calls.contains("remove $key false"), "removed without files")
-        assertEquals("resume-$key", File(dir, "6.resume").readBytes().dropLast(8).toByteArray().toString(Charsets.US_ASCII),
+        // AtomicIO appends its "ISDM-END!" completion footer to everything it saves.
+        assertEquals("resume-$key",
+            File(dir, "6.resume").readBytes().dropLast("ISDM-END!".length).toByteArray().toString(Charsets.US_ASCII),
             "resume data saved (plus the footer)")
         assertFalse(hooks.awake, "nothing runs any more")
     }

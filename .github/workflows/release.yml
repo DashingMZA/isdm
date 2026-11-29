@@ -86,14 +86,19 @@ jobs:
           mount="$(cd "$mount" && pwd -P)"
           hdiutil attach -nobrowse -readonly -mountpoint "$mount" "$dmg"
           trap 'hdiutil detach "$mount" >/dev/null || true' EXIT
+          ls -la "$mount"
           app="$mount/isdm-app.app"
-          test -d "$app"
-          test -x "$app/Contents/MacOS/isdm-app"
-          test -x "$app/Contents/runtime/bin/java"
-          test -f "$app/Contents/app/isdm-app.jar"
-          test -f "$app/Contents/app/isdm-app.cfg"
-          test -f "$app/Contents/app/libxdmtorrent.dylib"
-          test -L "$mount/Applications"
+          # One message per missing piece: a bare test failing tells nobody which one it was.
+          for p in "$app" "$mount/Applications" \
+                   "$app/Contents/MacOS/isdm-app" \
+                   "$app/Contents/runtime/bin/java" \
+                   "$app/Contents/app/isdm-app.jar" \
+                   "$app/Contents/app/isdm-app.cfg" \
+                   "$app/Contents/app/libxdmtorrent.dylib"; do
+            [ -e "$p" ] || { echo "missing in the DMG: ${p#$mount/}" >&2; exit 1; }
+          done
+          [ -x "$app/Contents/MacOS/isdm-app" ] || { echo "launcher is not executable" >&2; exit 1; }
+          [ -L "$mount/Applications" ] || { echo "the /Applications link is not a symlink" >&2; exit 1; }
           codesign --verify --deep --strict "$app"
           plutil -lint "$app/Contents/Info.plist"
           echo ">> bundle id: $(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Contents/Info.plist")"
