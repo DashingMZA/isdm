@@ -91,7 +91,7 @@ jobs:
           # One message per missing piece: a bare test failing tells nobody which one it was.
           for p in "$app" "$mount/Applications" \
                    "$app/Contents/MacOS/isdm-app" \
-                   "$app/Contents/runtime/bin/java" \
+                   "$app/Contents/runtime" \
                    "$app/Contents/app/isdm-app.jar" \
                    "$app/Contents/app/isdm-app.cfg" \
                    "$app/Contents/app/libxdmtorrent.dylib"; do
@@ -99,6 +99,11 @@ jobs:
           done
           [ -x "$app/Contents/MacOS/isdm-app" ] || { echo "launcher is not executable" >&2; exit 1; }
           [ -L "$mount/Applications" ] || { echo "the /Applications link is not a symlink" >&2; exit 1; }
+          # The runtime is a JRE bundle on macOS (Contents/runtime/Contents/Home/bin/java, libjli in
+          # Contents/MacOS), not the flat bin/lib layout Linux and Windows have: find java, run it.
+          java_bin="$(find "$app/Contents/runtime" -type f -name java -perm -u+x | head -1)"
+          [ -n "$java_bin" ] || { echo "no java binary in the bundle's runtime" >&2; exit 1; }
+          "$java_bin" -version
           codesign --verify --deep --strict "$app"
           plutil -lint "$app/Contents/Info.plist"
           echo ">> bundle id: $(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Contents/Info.plist")"
