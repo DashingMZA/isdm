@@ -273,15 +273,15 @@
   <Fragment>
     <!-- The whole jpackage app image: isdm-app.exe, app\ (FlatLaf DLL; Conscrypt DLL on x64;
          jit-directives.json on arm64) and
-         runtime\, whose lib\modules holds the app classes (module xdm.app). The launcher configs and
+         runtime\, whose lib\modules holds the app classes (module isdm.app). The launcher configs and
          archives are AppImageGc's. Cabinets store file times as local time, so installed mtimes are off by
          the build/install time-zone gap; AppCDS doesn't check the runtime image's mtime (§5.6). -->
     <ComponentGroup Id="AppImage" Directory="INSTALLFOLDER">
       <Files Include="!(bindpath.AppImage)\**">
         <Exclude Files="!(bindpath.AppImage)\app\isdm-app.cfg" />
         <Exclude Files="!(bindpath.AppImage)\app\isdm-app.cfg.zgc" />
-        <Exclude Files="!(bindpath.AppImage)\app\xdm.jsa" />
-        <Exclude Files="!(bindpath.AppImage)\app\xdm-zgc.jsa" />
+        <Exclude Files="!(bindpath.AppImage)\app\isdm.jsa" />
+        <Exclude Files="!(bindpath.AppImage)\app\isdm-zgc.jsa" />
       </Files>
     </ComponentGroup>
   </Fragment>
@@ -301,10 +301,10 @@
         <File Id="LauncherCfgZgc" Source="!(bindpath.AppImage)\app\isdm-app.cfg.zgc" Name="isdm-app.cfg" />
       </Component>
       <Component Id="CdsArchiveG1" Transitive="yes" Condition="IsdmGc &lt;&gt; &quot;zgc&quot;">
-        <File Id="CdsArchiveG1" Source="!(bindpath.AppImage)\app\xdm.jsa" />
+        <File Id="CdsArchiveG1" Source="!(bindpath.AppImage)\app\isdm.jsa" />
       </Component>
       <Component Id="CdsArchiveZgc" Transitive="yes" Condition="IsdmGc = &quot;zgc&quot;">
-        <File Id="CdsArchiveZgc" Source="!(bindpath.AppImage)\app\xdm-zgc.jsa" />
+        <File Id="CdsArchiveZgc" Source="!(bindpath.AppImage)\app\isdm-zgc.jsa" />
       </Component>
     </ComponentGroup>
   </Fragment>
