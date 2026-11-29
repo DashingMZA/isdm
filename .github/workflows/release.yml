@@ -92,7 +92,6 @@ jobs:
           for p in "$app" "$mount/Applications" \
                    "$app/Contents/MacOS/isdm-app" \
                    "$app/Contents/runtime" \
-                   "$app/Contents/runtime/lib/modules" \
                    "$app/Contents/app/isdm-app.cfg" \
                    "$app/Contents/app/isdm.jsa" \
                    "$app/Contents/app/libflatlaf-macos-arm64.dylib" \
@@ -101,10 +100,13 @@ jobs:
           done
           [ -x "$app/Contents/MacOS/isdm-app" ] || { echo "launcher is not executable" >&2; exit 1; }
           [ -L "$mount/Applications" ] || { echo "the /Applications link is not a symlink" >&2; exit 1; }
-          # The runtime is a JRE bundle on macOS (Contents/runtime/Contents/Home/bin/java, libjli in
-          # Contents/MacOS), not the flat bin/lib layout Linux and Windows have: find java, run it.
+          # The runtime is a JRE bundle on macOS (Contents/runtime/Contents/Home/...), not the flat
+          # bin/lib layout Linux and Windows have: find java and the module image, then run java.
+          find "$app/Contents/runtime" -maxdepth 3 | head -20
           java_bin="$(find "$app/Contents/runtime" -type f -name java -perm -u+x | head -1)"
           [ -n "$java_bin" ] || { echo "no java binary in the bundle's runtime" >&2; exit 1; }
+          modules="$(find "$app/Contents/runtime" -type f -name modules | head -1)"
+          [ -n "$modules" ] || { echo "no module image in the bundle's runtime" >&2; exit 1; }
           "$java_bin" -version
           codesign --verify --deep --strict "$app"
           plutil -lint "$app/Contents/Info.plist"

@@ -206,6 +206,8 @@ class DownloadManagerTorrentTest {
         val d = assertNotNull(dm.torrentDetails(id), "in the session")
         assertEquals("pack/a.bin", d.info?.files?.single()?.path, "files from the engine")
         dm.setTorrentFilePriorities(id, byteArrayOf(FilePriority.HIGH))
+        // Applied on the manager's own thread, so the engine sees it a moment later.
+        waitFor("priorities applied") { engine.calls.contains("priorities $key 7") }
         assertTrue(engine.calls.contains("priorities $key 7"), "applied: ${engine.calls}")
         assertEquals(FilePriority.HIGH, taskDB.getTorrentTask(id)?.filePriorities?.single(), "saved")
         finish(id)
