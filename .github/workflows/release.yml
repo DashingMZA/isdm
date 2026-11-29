@@ -92,8 +92,10 @@ jobs:
           for p in "$app" "$mount/Applications" \
                    "$app/Contents/MacOS/isdm-app" \
                    "$app/Contents/runtime" \
-                   "$app/Contents/app/isdm-app.jar" \
+                   "$app/Contents/runtime/lib/modules" \
                    "$app/Contents/app/isdm-app.cfg" \
+                   "$app/Contents/app/isdm.jsa" \
+                   "$app/Contents/app/libflatlaf-macos-arm64.dylib" \
                    "$app/Contents/app/libxdmtorrent.dylib"; do
             [ -e "$p" ] || { echo "missing in the DMG: ${p#$mount/}" >&2; exit 1; }
           done
