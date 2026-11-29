@@ -449,6 +449,9 @@ class TestHttpSegmentedDownload : HttpDownloadTestBase() {
         awaitDone(host2)
         assertEquals(DownloadError.DiskSpaceError, host2.failure, "a missing folder must not start over")
 
+        // The failed resume re-created the empty folder. POSIX rename replaces an empty directory,
+        // Windows' MoveFile does not, so clear it first to put the parked folder back on both.
+        tmpDir.delete()
         assertTrue(parked.renameTo(tmpDir), "could not put the folder back")
         val host3 = host()
         newTask(id = 24, path = "/folder-gone", host = host3, maxSegments = 4).resume()

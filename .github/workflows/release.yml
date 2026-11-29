@@ -1,0 +1,109 @@
+# Release installers.
+#
+# The macOS DMG is built here, on a GitHub-hosted macOS runner, because jpackage only makes a
+# .app/dmg on macOS (it needs jpackage's mac bundler: plutil, codesign, hdiutil). The Windows PC
+# builds the .exe/.msi and the Linux Docker image builds deb/rpm/Arch/tar.gz/flatpak.
+#
+# The job runs the repo's own packaging script rather than a bare jpackage call, so the DMG carries
+# everything the script sets up: the jlink runtime, the trimmed jar with only this platform's
+# natives, the FlatLaf/torrent libraries in app/, the AppCDS archive, the isdm-app:// and magnet:
+# URL schemes and .torrent type in Info.plist, and an ad-hoc re-sign over the patched bundle.
+
+name: Release installers
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  desktop-macos:
+    name: macOS DMG (arm64)
+    # Apple Silicon runner. Intel owners need a separate macos-15-intel job (see guide/app-build.md).
+    runs-on: macos-15
+    timeout-minutes: 45
+
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      # The bundles ship the JDK pinned in source/packaging/jdk.properties (Liberica 25.0.5.1+5),
+      # and build-bundle.sh refuses any other one. fetch-jdk.sh downloads it for this Mac's
+      # architecture, checks BellSoft's SHA-1 and prints the JDK home as its last line. It is also
+      # the JDK the AppCDS class list in source/packaging/cds was recorded on.
+      - name: Pinned Liberica JDK 25
+        run: |
+          set -euo pipefail
+          jdk_home="$(bash source/packaging/fetch-jdk.sh | tail -1)"
+          test -x "$jdk_home/bin/javac" || { echo "fetch-jdk.sh did not produce a JDK at $jdk_home" >&2; exit 1; }
+          echo "JAVA_HOME=$jdk_home" >> "$GITHUB_ENV"
+          echo "$jdk_home/bin" >> "$GITHUB_PATH"
+          "$jdk_home/bin/java" -version
+
+      # source/isdm-app compiles at Java 25, and source/pom.xml picks the compiler from
+      # ~/.m2/toolchains.xml (a Homebrew mvn otherwise silently defaults to its own openjdk).
+      # The runner image has Maven; the toolchain file has to be written here.
+      - name: Maven toolchain for the Java 25 compiler
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.m2"
+          cat > "$HOME/.m2/toolchains.xml" <<EOF
+          <toolchains>
+            <toolchain>
+              <type>jdk</type>
+              <provides>
+                <version>25</version>
+              </provides>
+              <configuration>
+                <jdkHome>$JAVA_HOME</jdkHome>
+              </configuration>
+            </toolchain>
+          </toolchains>
+          EOF
+          mvn -v
+
+      # mvn package -> jlink runtime -> AppCDS archive -> app image -> Info.plist patches ->
+      # ad-hoc codesign -> hdiutil UDZO dmg in source/build/dist/isdm-app-<version>-<arch>.dmg.
+      - name: Build the app image and the DMG
+        run: bash source/packaging/build-bundle.sh --type dmg
+
+      # The build verified the bundle before sealing it; this checks what actually landed in the
+      # DMG, the way a user's Mac sees it: mount it, look at the bundle, verify the signature.
+      - name: Verify the DMG
+        run: |
+          set -euo pipefail
+          dmg="$(ls -1 source/build/dist/*.dmg | head -1)"
+          echo ">> $dmg"
+          hdiutil verify "$dmg"
+          mount="$(mktemp -d)"
+          mount="$(cd "$mount" && pwd -P)"
+          hdiutil attach -nobrowse -readonly -mountpoint "$mount" "$dmg"
+          trap 'hdiutil detach "$mount" >/dev/null || true' EXIT
+          app="$mount/isdm-app.app"
+          test -d "$app"
+          test -x "$app/Contents/MacOS/isdm-app"
+          test -x "$app/Contents/runtime/bin/java"
+          test -f "$app/Contents/app/isdm-app.jar"
+          test -f "$app/Contents/app/isdm-app.cfg"
+          test -f "$app/Contents/app/libxdmtorrent.dylib"
+          test -L "$mount/Applications"
+          codesign --verify --deep --strict "$app"
+          plutil -lint "$app/Contents/Info.plist"
+          echo ">> bundle id: $(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Contents/Info.plist")"
+          echo ">> version:   $(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")"
+          echo ">> isdm-app:// scheme: $(/usr/libexec/PlistBuddy -c 'Print :CFBundleURLTypes:0:CFBundleURLSchemes:0' "$app/Contents/Info.plist")"
+
+      - name: Upload the DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: isdm-macos-dmg
+          path: source/build/dist/*.dmg
+          if-no-files-found: error
+          retention-days: 14

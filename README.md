@@ -33,7 +33,7 @@ GPL does not mean "no one can sell it" — it means anyone who distributes it mu
 
 Gold rounded-square, black interior, gold down-arrow with sparkles. Used for app, installers, README, and later mobile.
 
-- `branding/isdm-gold-icon.jpg` — canonical
+- `branding/isdm-gold-icon.png` — canonical (JPG alongside for README/docs)
 - `assets/icons/isdm-gold-icon.jpg` — app copy
 - `app-icon.jpg` / `isdm-icon.jpg` — original upload, kept for history
 
@@ -76,11 +76,19 @@ java -jar source/isdm-app/target/isdm-app.jar
 
 Packaging scripts (Windows / Linux / Flatpak / macOS) live in `source/packaging/`.
 
+## 🧭 Build log (for humans + AI)
+
+Every build, icon swap, packaging command, tag, and release is logged in [`guide/app-build.md`](guide/app-build.md).
+Read that file first before touching any build/packaging work, and append to it every time you build.
+
 ## 📦 Releases
 
-No binaries yet. Release plan:
+`v0.1.0-isdm` published: https://github.com/yourbossdonpely/isdm/releases/tag/v0.1.0-isdm
+(Windows `.exe` + `.msi` installers; macOS dmg + Linux deb/rpm need native hosts — see `guide/app-build.md`).
 
-- `v0.1.0-isdm` — rebrand + gold theme preview (Windows / macOS / Linux)
+Release plan:
+
+- `v0.1.0-isdm` — rebrand + gold theme preview ✅ (Windows built; macOS/Linux via portable jar for now)
 - `v1.0.0` — first stable gold release with signed installers
 - Tags + GitHub Releases with images, checksums, notes
 

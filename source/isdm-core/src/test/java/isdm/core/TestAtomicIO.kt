@@ -52,7 +52,7 @@ class TestAtomicIO {
     fun roundTrip_andFileEndsWithCompletionFooter() {
         assertTrue(save("a", "b").isSuccess)
         assertEquals(listOf("a", "b"), load().getOrThrow())
-        assertEquals("ISDM-END!", String(final.readBytes().takeLast(8).toByteArray(), Charsets.US_ASCII))
+        assertEquals("ISDM-END!", String(final.readBytes().takeLast(AtomicIO.FOOTER.size).toByteArray(), Charsets.US_ASCII))
     }
 
     @Test

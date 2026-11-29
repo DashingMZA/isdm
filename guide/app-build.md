@@ -1,0 +1,189 @@
+# ISDM App Build Log
+
+> **AI / maintainer note:** this file is the running log for **every build-related thing**:
+> code changes, icon swaps, packaging commands, tags, releases, plans, and results.
+> Read this file first before touching any build/packaging work, and append to it
+> every time you build or change anything about the build. Short version is also
+> in `README.md` ("Build log" section) which points here.
+
+Desktop scope: **Windows, macOS, Linux only** (mobile removed, `xdm-android` deleted).
+Engine version comes from the jar's `app-version.json` (`currentVersion`, currently `9.0.12`).
+Release tag for the gold rebrand: `v0.1.0-isdm` (published on GitHub).
+
+## 2026-11-28 — Full read + first successful build (Windows host)
+- Read: root `README.md`, `ATTRIBUTION.md`, `docs/GOLD-UI-PLAN.md`, `preview_gold.py`,
+  `branding/isdm-gold-light.properties`, `branding/isdm-gold-dark.properties`,
+  `branding/export_gold_icons.py`, `source/pom.xml`, `source/isdm-app/pom.xml`,
+  `source/README.md`, themes `FlatMacLightLaf.properties` / `FlatMacDarkLaf.properties`,
+  `AppTheme.kt`, `CategoryStyle.kt`, `RowWash.kt`, `NotificationPopup.kt`,
+  `AppWindow.kt`, `AppMain.kt` (FlatLaf `registerCustomDefaultsSource("isdm.app.themes")`).
+- Env: Windows 11 x64, Temurin JDK `25.0.5.1`, Maven `3.10.2`,
+  `~/.m2/toolchains.xml` already points at `C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot`.
+- Gold UI already committed: `981bc37, be48df8, 054a38f, c42764c, f2a9553`, cleanup `ede8ba1/ceb3de9`.
+- Build (correct invocation from repo root, `-f source/pom.xml` means `-pl isdm-app`):
+  `mvn -pl isdm-app -am package -f source/pom.xml -DskipTests` → **BUILD SUCCESS** (~44s).
+- Output: `source/isdm-app/target/isdm-app.jar` (36M).
+
+## 2026-11-28 — Windows installer (jpackage, WiX fight)
+- `jpackage --type app-image` worked first try → `build/ISDM/` (ISDM.exe + app + runtime).
+- `jpackage --type exe` first failed: `Can not find WiX tools`.
+- Installed WiX via `dotnet tool install -g wix` (had to add nuget.org source first).
+  WiX 7.0.1 installed but jpackage's `wix build -ext WixToolset.Util.wixext` failed with
+  `WIX0144 extension could not be found`, plus WiX 7 OSMF EULA (`wix eula accept wix7`).
+  Downgraded to WiX 5.0.2 (`dotnet tool install -g wix --version 5.0.2`,
+  `wix extension add WixToolset.Util.wixext/5.0.2 WixToolset.UI.wixext/5.0.2`) — same WIX0144.
+- Fix that worked: portable **WiX 3.14 binaries**
+  (`wix314-binaries.zip` → `build/tools/wix3/`, `light.exe`/`candle.exe` on PATH,
+  hide dotnet `wix.exe`). jpackage then detected `light.exe 3.14.1.8722` and built:
+  `build/dist/ISDM-9.0.12.exe` (61M) with `--win-dir-chooser --win-menu --win-shortcut --win-per-user-install`.
+  Lesson: on this machine, **use `build/tools/wix3` on PATH for jpackage, not dotnet wix**.
+- JVM OOM workaround used for jpackage: `JDK_JAVA_OPTIONS="-XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Xms128m -Xmx512m -XX:ReservedCodeCacheSize=64m"`.
+- Windows portable: `Compress-Archive build/ISDM` → `ISDM-9.0.12-windows-x64-portable.zip` (59M).
+- Universal (runs anywhere with Java 25): `isdm-app-9.0.12.jar` → `ISDM-9.0.12-portable.jar` (36M),
+  `ISDM-9.0.12-universal-portable.zip` (14M, jar + README.txt).
+
+## 2026-11-28 — Tags + GitHub release
+- `git tag -a v0.1.0-isdm -m "ISDM v0.1.0-isdm: gold rebrand + Windows installer (9.0.12 engine)"`
+  + `git push origin v0.1.0-isdm`.
+- `gh release create` timed out uploading ~170M at once; retried per-file
+  `gh release upload v0.1.0-isdm <file> --clobber` — all 4 succeeded.
+- Cleaned up a duplicate draft release (same tag, kept ID `461853650`), then
+  `gh release edit --title ... --notes ... --draft=false` → **published**:
+  https://github.com/yourbossdonpely/isdm/releases/tag/v0.1.0-isdm
+  Assets: `.exe`, `-windows-x64-portable.zip`, `-universal-portable.zip`, `-portable.jar`.
+
+## 2026-11-28 — New app icon (`APP Icon.png`)
+- User supplied `APP Icon.png` (1254×1254 RGBA, black bg, gold frame/arrow/starbursts) to kill the white background.
+- Canonical now: `branding/isdm-gold-icon.png` (+ JPG regenerated on black).
+- Regenerated: `assets/icons/isdm-gold-icon.{png,jpg}`,
+  `source/isdm-app/src/main/resources/images/isdm-logo-{16,24,32,48,64,128,256,512}.png`,
+  `source/packaging/icons/isdm.ico` (16,20,24,32,40,48,64,256),
+  `source/packaging/icons/isdm.icns` (16–1024, for future Mac `jpackage --type dmg`).
+- `branding/export_gold_icons.py`: `gold_master()` now prefers `branding/isdm-gold-icon.png`, JPG fallback.
+- Rebuilt: `mvn -pl isdm-app -am package -f source/pom.xml -DskipTests` → SUCCESS, jar contains 8 new logos.
+- Same master PNG is reserved for future Android/iOS.
+- Rebuilt with the new icon: `cp source/isdm-app/target/isdm-app.jar build/jpackage-input/` then
+  re-ran jpackage `--type exe` AND `--type msi` (WiX 3.14 portable, SerialGC flags) →
+  `build/dist/ISDM-9.0.12.exe` + `build/dist/ISDM-9.0.12.msi` (61M each, 22:27, new-icon jar inside).
+  (First MSI attempt failed: `--temp` dir must be empty/non-existent — removed it and retried.)
+
+## 2026-11-28 — Release is installer-only (user: no .jar in releases)
+- User: releases must be installers anyone can double-click — exe, dmg, deb (+ msi, linux/mac files).
+  The `.jar` is a Java library file, not something phones/computers install — correct, it was only
+  ever a stopgap until native installers exist.
+- `jpackage --type msi` (WiX 3.14) → `ISDM-9.0.12.msi`; uploaded with `--clobber` (one file per
+  command — combined 122M upload times out; singles fit in the window).
+- Removed from release: `ISDM-9.0.12-portable.jar`, `ISDM-9.0.12-universal-portable.zip`,
+  `ISDM-9.0.12-windows-x64-portable.zip` (`gh release delete-asset`).
+- Release `v0.1.0-isdm` now = `ISDM-9.0.12.exe` + `ISDM-9.0.12.msi` only; notes rewritten
+  (Windows now / macOS dmg + Linux deb next). Local `build/dist/` copies kept for reference.
+
+## Linux (WSL available, Docker Desktop installed but daemon stopped)
+- Native path: `source/packaging/build-linux.sh` (builds Docker image `isdm-linux-build:x64`,
+  runs `packaging/linux/package.sh` → deb, rpm, archlinux, tar.gz, flatpak into `build/linux-<arch>/`).
+- Tried on Windows host: fails — `failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine`.
+- WSL distros present but stopped: `Ubuntu`, `Ubuntu-Virgin`, `Ubuntu-bsnapshot`, `docker-desktop`.
+  `wsl -d Ubuntu` first failed: `Wsl/Service/E_UNEXPECTED`, `0x80070746`.
+  Fixed with `wsl --shutdown` (no admin needed) → `wsl -d Ubuntu -- echo WSL-OK` prints `WSL-OK`.
+- BUT this Ubuntu has **no Java/Maven** (`java: command not found`) and its `/mnt/c/` only
+  shows `Users` (no `C:\dev`), so it cannot see the repo — automount looks broken/stale here.
+  Also its docker CLI throws `paging file too small` plugin warnings (same memory pressure as
+  the earlier jpackage OOM; fixed there with SerialGC flags).
+- Decision: **don't build inside WSL**. Instead start **Docker Desktop (Windows)** and run
+  `bash source/packaging/build-linux.sh --skip-build` from Git Bash on the host — it uses
+  `docker build --platform linux/amd64` + `docker run -v "$PROJECT_ROOT:/src"`, so no WSL mount needed.
+- Docker Desktop 4.100.1 **fails to start**: `docker version` → `Error response from daemon:
+  Docker Desktop is unable to start` (tried twice, 60s apart; `Get-Process *docker*` empty).
+  Docker Desktop UI reports: `wslexec: DockerDesktop/Wsl/CommandTimedOut: wsl.exe -l -v --all exit status 1`.
+- Root cause is **WSL itself wedged**, not Docker: even plain `wsl --status` hangs (60s timeout).
+  Services `vmcompute` + `WSLService` show Running, `wslservice.exe`/`vmmemWSL`/`wslhost` alive,
+  but no `wsl.exe` call returns. `sc query LxssManager` → 1060 (Store-version WSL, different service model).
+- Tried `Restart-Service WSLService -Force` (elevated, user approved) → service **refuses to stop**
+  (hung in "stopping" until the elevation call itself timed out).
+- FIX THAT WORKED (no reboot): elevated `taskkill /F /IM wslservice.exe` (PID 21916) → service
+  process gone, WSL answers again: `wsl --list --verbose` lists distros, `wsl -d Ubuntu -- echo OK`
+  prints OK. Same stuck PIDs (`vmmemWSL` 40144) prove the box never rebooted — the kill did it.
+- Remaining WSL quirk: this Ubuntu's `/mnt/c/` still shows only `Users` (no `C:\dev`), so it still
+  can't see the repo — suspect stale drvfs automount. If Linux build needs WSL, remount with
+  `wsl -d Ubuntu -u root -- mount -t drvfs C: /mnt/c -o metadata`, or copy the repo into `\\wsl$\Ubuntu`.
+  Preferred path stays Docker Desktop on the host (no WSL mount needed).
+- WSL fix verified across turns: `wsl --list --verbose` answers, `wsl -d Ubuntu` AND
+  `wsl -d docker-desktop` both run commands fine. So WSL is healthy; the `docker-desktop` distro
+  boots. Docker Desktop via `Start-Process` exited silently twice, but launching
+  `"C:/Program Files/Docker/Docker/Docker Desktop.exe" --log-level debug` directly in
+  foreground held: `docker version` now shows `Server: Docker Desktop 4.100.1, Engine 29.9.3`.
+- Linux build STARTED: `bash source/packaging/build-linux.sh --skip-build` in background
+  (log: `build/tmp/linux-build.log`) → deb, rpm, archlinux, tar.gz, flatpak into `build/linux-x64/`.
+- First attempts failed at the Docker image step: `failed to receive status: rpc error: code =
+  Unavailable ... EOF`. Verbose rebuild showed ALL steps CACHED and export done — it dies only at
+  `unpacking to docker.io/library/isdm-linux-build:x64`. Trivial `alpine` build works, so buildkit
+  is fine; it chokes unpacking this ~1GB image (flatpak Platform inside).
+- KEY FINDING: despite the error, `docker images` shows **`isdm-linux-build:x64` (1.02GB) present**.
+  So skip the build and go straight to packaging: `docker run --rm --platform linux/amd64
+  -v "C:/dev/appbuilddev/isdm/source:/src" -w /src isdm-linux-build:x64 packaging/linux/package.sh`
+  in background (`build/tmp/linux-pkg.log`) → deb, rpm, archlinux, tar.gz, flatpak.
+- After reboot: `wsl -d Ubuntu -- echo OK`, then start Docker Desktop, then
+  `bash source/packaging/build-linux.sh --skip-build` from Git Bash.
+- Linux/macOS status unchanged: native installers still need native hosts; universal portable jar
+  (`ISDM-9.0.12-portable.jar`, Java 25) is the cross-platform fallback, already in `v0.1.0-isdm`.
+- Fallback until then: universal portable jar works on Linux with Java 25.
+
+## macOS
+- `.dmg` **must** be built on a Mac: `jpackage --type dmg` (this machine is Windows; WSL/Linux cannot build it either).
+- Future Mac command (from repo root, with new icon): jpackage with `--icon source/packaging/icons/isdm.icns --type dmg`.
+- Fallback until then: universal portable jar works on macOS with Java 25.
+
+## Commands cheat-sheet
+```bash
+# Build fat jar (repo root, Windows Git Bash)
+mvn -pl isdm-app -am package -f source/pom.xml -DskipTests
+# Windows app-image + installer (use WiX 3 portable!)
+export PATH="/c/dev/appbuilddev/isdm/build/tools/wix3:$PATH"
+export JDK_JAVA_OPTIONS="-XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Xms128m -Xmx512m -XX:ReservedCodeCacheSize=64m"
+jpackage --type app-image -i build/jpackage-input -n ISDM --main-class isdm.app.AppMain --main-jar isdm-app.jar --app-version 9.0.12 --vendor "ISDM" --icon source/packaging/icons/isdm.ico --dest build
+jpackage --type exe -i build/jpackage-input -n ISDM --main-class isdm.app.AppMain --main-jar isdm-app.jar --app-version 9.0.12 --vendor "Internet Supreme Download Manager" --icon source/packaging/icons/isdm.ico --dest build/dist --win-dir-chooser --win-menu --win-shortcut --win-per-user-install
+unset JDK_JAVA_OPTIONS
+# Regenerate icons from canonical
+python branding/export_gold_icons.py
+# Linux (inside WSL Ubuntu, Docker running)
+bash source/packaging/build-linux.sh --skip-build
+# Release
+git tag -a vX.Y.Z -m "..."; git push origin vX.Y.Z
+gh release upload vX.Y.Z <file> --clobber   # one file per command (large uploads time out together)
+gh release edit vX.Y.Z --draft=false
+```
+
+## 2026-11-29 — Full installer set rebuild (EXE + MSI + Linux, DMG prep)
+- User: build EXE, MSI, DMG, DEB plus other Linux/Mac files.
+- Fat jar: `mvn -pl isdm-app -am package -f source/pom.xml -DskipTests` → BUILD SUCCESS (~1m08s).
+- Windows (WiX 3.14 portable + SerialGC flags, emptied `build/dist/*.exe|*.msi` first — jpackage fails on read-only existing files):
+  `build/dist/ISDM-9.0.12.exe` (53M) + `build/dist/ISDM-9.0.12.msi` (52M), 00:06.
+- Linux: first attempt exit 125 — `build-linux.sh` run without `MSYS2_ARG_CONV_EXCL='*'` mangles `-v/-w` paths under this Git Bash (`working directory '.../git/src' is invalid`). Retried with `export MSYS2_ARG_CONV_EXCL='*'` → exit 0:
+  `isdm-app_9.0.12_amd64.deb` (72M), `isdm-app-9.0.12-1.x86_64.rpm` (72M),
+  `isdm-app-9.0.12-1-x86_64.pkg.tar.zst` Arch (70M), `isdm-app-9.0.12-linux-x64.tar.gz` (71M),
+  `isdm-app-9.0.12-linux-x64.flatpak` (60M). Copied to `build/dist/` with `ISDM-9.0.12.*` names.
+- macOS DMG: **cannot build on Windows** — `jpackage --type dmg` only runs on a Mac. Ready for Mac host:
+  icon `source/packaging/icons/isdm.icns` (1.1M, 16–1024), jar `source/isdm-app/target/isdm-app.jar`;
+  on a Mac run jpackage `--type dmg --icon source/packaging/icons/isdm.icns` (same app/version/vendor flags as Windows).
+
+## 2026-11-29 — macOS DMG moves to CI (GitHub macOS runner), no Mac needed
+- Correction to the entry above: the missing piece was never "a Mac on this desk". jpackage's macOS
+  requirement is real, but a GitHub-hosted macOS runner satisfies it — same as the MuseCodeIcon repo,
+  whose universal DMG is built by CI and never touches the Windows PC.
+- Added `.github/workflows/release.yml`, single job `desktop-macos` on `runs-on: macos-15` (arm64):
+  checkout → `source/packaging/fetch-jdk.sh` (pinned Liberica 25.0.5.1+5, SHA-1 checked, JDK home
+  exported as `JAVA_HOME`) → write `~/.m2/toolchains.xml` for the Java 25 compiler that
+  `source/pom.xml`'s maven-toolchains-plugin selects → `bash source/packaging/build-bundle.sh --type dmg`
+  → verify the sealed DMG (hdiutil verify, mount, codesign --verify --deep --strict, plist lint, scheme
+  check) → upload artifact `isdm-macos-dmg`.
+- It runs the repo script, not a bare jpackage call, so the DMG keeps everything the script sets up:
+  jlink runtime, jar trimmed to mac natives, FlatLaf + torrent dylibs in `app/`, AppCDS archive
+  (dumped natively on the runner), `isdm-app://` + `magnet:` + `.torrent` in Info.plist, ad-hoc re-sign.
+  Output name: `source/build/dist/isdm-app-9.0.12-arm64.dmg`.
+- Triggers: `push` of a `v*` tag, plus `workflow_dispatch` for a run on demand. The artifact is not
+  attached to the release automatically (`gh release upload <tag> <file>` — one file per command).
+- Intel Macs are a separate job, not a universal binary: `runs-on: macos-15-intel` (and
+  `fetch-jdk.sh mac-x64`), GitHub's last x86_64 image, supported to ~Aug 2027. Not added yet.
+- The ad-hoc build assembled by hand on this PC earlier (`build/dist/ISDM-9.0.12-arm64.dmg`, genisoimage
+  + libdmg-hfsplus HFS hybrid) is **not** the release path — a Linux-made HFS image has no codesign step
+  and no real Mac signing; ignore/delete it, take the CI artifact instead.

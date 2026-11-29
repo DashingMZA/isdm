@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Export ISDM gold icons from the canonical branding image.
 
-Reads branding/isdm-gold-icon.jpg (gold rounded square on white) and writes:
+Reads branding/isdm-gold-icon.png (canonical; falls back to branding/isdm-gold-icon.jpg) and writes:
   - source/isdm-app/src/main/resources/images/isdm-logo-{16,24,32,48,64,128,256,512}.png
     (transparent, macOS-style padding kept; feeds window icons, Linux hicolor,
     Flatpak icons, macOS .icns via iconutil, and jpackage --icon)
@@ -18,6 +18,7 @@ Requires Pillow (pip install pillow).
 from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = __import__("pathlib").Path(__file__).resolve().parent.parent
+GOLD_PNG = ROOT / "branding" / "isdm-gold-icon.png"
 GOLD_JPG = ROOT / "branding" / "isdm-gold-icon.jpg"
 IMAGES = ROOT / "source/isdm-app/src/main/resources/images"
 ICONS = ROOT / "source/isdm-app/src/main/resources/icons"
@@ -49,6 +50,11 @@ def shade(rgb, toward_black):
 
 def gold_master():
     """Gold artwork on transparency at 1024px, padding preserved."""
+    if GOLD_PNG.exists():
+        img = Image.open(GOLD_PNG)
+        if img.mode != "RGBA":
+            img = img.convert("RGBA")
+        return img
     img = Image.open(GOLD_JPG).convert("RGB")
     gray = img.convert("L")
     # Near-white mask, dilated by 1px so the 4-connected flood fill below can cross
