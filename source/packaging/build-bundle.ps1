@@ -426,8 +426,8 @@ if ((Test-Path $CdsList) -and (Get-Item $CdsList).Length -gt 0) {
   $listJdk = (Get-Content $CdsList -TotalCount 20 | Where-Object { $_ -like '# isdm-jdk: *' } | Select-Object -First 1)
   if (-not $listJdk) {
     Write-Warning "$CdsListName has no '# isdm-jdk:' stamp (recorded before the JDK pin): re-record it on $JdkStamp"
-  } elseif ($listJdk.Substring(11) -ne $JdkStamp) {
-    $msg = "$CdsListName was recorded on $($listJdk.Substring(11)), but this build uses $JdkStamp"
+  } elseif ($listJdk.Substring('# isdm-jdk: '.Length) -ne $JdkStamp) {
+    $msg = "$CdsListName was recorded on $($listJdk.Substring('# isdm-jdk: '.Length)), but this build uses $JdkStamp"
     if (-not $AnyJdk) { throw "$msg`: re-record it on the Mac (docs/class-list-recording.md), or revert packaging\jdk.properties" }
     Write-Warning $msg
   }
