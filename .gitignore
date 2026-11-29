@@ -2,5 +2,7 @@
 *.zip
 # Maven build outputs
 target/
+# Local bundle/packaging outputs (JDK downloads, app images, dist folders)
+build/
 # JVM crash logs
 hs_err_pid*.log
