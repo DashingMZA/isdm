@@ -195,6 +195,7 @@ class ProgressWindow(val id: Long) : JFrame() {
             lblStat4.text = "---"
         }
         this.prg.value = prg
+        this.prg.tick(size > 0, speed > 0)
         // Not decided by [assembling]: that is the record's status now, and the download's last update (all
         // slots finished) often reaches this thread after the status has already turned to assembling.
         showSegments(segData, slots)

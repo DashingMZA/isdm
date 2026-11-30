@@ -4,6 +4,7 @@ import isdm.app.utils.px
 import java.awt.*
 import java.awt.image.BufferedImage
 import javax.swing.JComponent
+import javax.swing.Timer
 import javax.swing.UIManager
 
 /**
@@ -13,6 +14,10 @@ import javax.swing.UIManager
  * blitted afterwards: redrawing it on every update was the bulk of the Marlin (Java2D) work this
  * component showed in profiles. The setter also ignores repeats, so a progress event that reports the
  * same whole percent costs no paint at all.
+ *
+ * Unknown-size downloads have no percent to show; [tick] puts the ring into a sweeping
+ * indeterminate mode instead of freezing it at 0%. The sweep stops by itself a moment after
+ * the ticks do (pause, finish, error, close), so callers never manage its lifetime.
  */
 class CircularProgress : JComponent() {
     override fun paintComponent(g: Graphics) {
@@ -21,7 +26,13 @@ class CircularProgress : JComponent() {
         val g2 = g as Graphics2D
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON)
         g2.drawImage(ring(), 0, 0, null)
-        if (_value > 0) {
+        if (indeterminate) {
+            g2.color = UIManager.getColor("ProgressBar.foreground")
+            g2.stroke = stroke
+            g2.drawArc(
+                padding, padding, width - 2 * padding, height - 2 * padding, 90 - sweepAngle, -120
+            )
+        } else if (_value > 0) {
             val sweepAngle = ((_value.toFloat() * 360) / 100).toInt()
             g2.color = UIManager.getColor("ProgressBar.foreground")
             g2.stroke = stroke
@@ -30,12 +41,33 @@ class CircularProgress : JComponent() {
             )
         }
         val fm = g2.fontMetrics
-        val str = "$_value%"
+        val str = if (indeterminate) "…" else "$_value%"
         val w = fm.getStringBounds(str, g2).width.toInt()
         val lm = fm.getLineMetrics(str, g2)
         val h = (lm.ascent + lm.descent).toInt()
         g2.color = UIManager.getColor("Label.foreground")
         g2.drawString(str, ((width - w) / 2).toFloat(), ((height + h) / 2) - lm.descent)
+    }
+
+    /**
+     * Feeds one progress tick: sweeps while [active] with an unknown size ([sized] false),
+     * rests otherwise. Call it from every progress update; staleness stops the sweep.
+     */
+    fun tick(sized: Boolean, active: Boolean) {
+        lastTick = System.currentTimeMillis()
+        setIndeterminate(active && !sized)
+    }
+
+    private fun setIndeterminate(on: Boolean) {
+        if (on == indeterminate) return
+        indeterminate = on
+        if (on) sweepTimer.start() else sweepTimer.stop()
+        repaint()
+    }
+
+    override fun removeNotify() {
+        sweepTimer.stop()
+        super.removeNotify()
     }
 
     /** The static background ring, re-rendered only when the size or the theme colour changes. */
@@ -73,4 +105,16 @@ class CircularProgress : JComponent() {
             _value = value
             repaint()
         }
+
+    private var indeterminate = false
+    private var sweepAngle = 0
+    private var lastTick = 0L
+    private val sweepTimer = Timer(50) {
+        if (System.currentTimeMillis() - lastTick > 1500) {
+            setIndeterminate(false)
+        } else {
+            sweepAngle = (sweepAngle + 12) % 360
+            repaint()
+        }
+    }
 }

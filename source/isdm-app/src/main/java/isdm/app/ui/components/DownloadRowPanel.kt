@@ -267,11 +267,15 @@ class DownloadRowPanel(val root: JPanel = JPanel()) {
                     + formatSize(ent.size.toDouble()))
             lblTitle.text = ent.fileName
             prg.isVisible = false
+            prg.isIndeterminate = false
             lblProgress.text = TorrentRowText.progressText(ent).orEmpty()
         } else {
             lblInfo.text = TorrentRowText.infoLine(ent) ?: getStatusText(ent)
             lblTitle.text = ent.fileName
             prg.value = ent.progress
+            // Unknown total while downloading: sweep instead of freezing at 0. Set on every
+            // update (not only when true) because rows are recycled between downloads.
+            prg.isIndeterminate = ent.status == RecordStatus.DOWNLOADING && ent.size <= 0
             var prgText = text("STAT_DOWNLOADING")
             if (ent.status == RecordStatus.DOWNLOADING) {
                 if (ent.allocating >= 0) {
