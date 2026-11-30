@@ -17,7 +17,7 @@
 > **Status:** Day 1 — project bootstrapped from `source/` . Gold redesign in progress.
 > Android / iOS apps come after desktop.
 
-## ✨ What is ISDM?
+## What is ISDM?
 
 ISDM is a desktop download manager for **Windows, macOS, and Linux**:
 
@@ -29,7 +29,7 @@ ISDM is a desktop download manager for **Windows, macOS, and Linux**:
 
 GPL does not mean "no one can sell it" — it means anyone who distributes it must also share source under the same license. That keeps ISDM free and open forever.
 
-## 🖼️ Icon
+## Icon
 
 Gold rounded-square, black interior, gold down-arrow with sparkles. Used for app, installers, README, and later mobile.
 
@@ -37,7 +37,7 @@ Gold rounded-square, black interior, gold down-arrow with sparkles. Used for app
 - `assets/icons/isdm-gold-icon.jpg` — app copy
 - `app-icon.jpg` / `isdm-icon.jpg` — original upload, kept for history
 
-## 📁 Layout
+## Layout
 
 ```
 isdm/
@@ -48,7 +48,7 @@ isdm/
   README.md LICENSE ATTRIBUTION.md
 ```
 
-## 🎨 Gold UI plan
+## Gold UI plan
 
 Full spec: [`docs/GOLD-UI-PLAN.md`](docs/GOLD-UI-PLAN.md)
 
@@ -59,7 +59,7 @@ Full spec: [`docs/GOLD-UI-PLAN.md`](docs/GOLD-UI-PLAN.md)
 
 Theme data lives in FlatLaf properties — see `branding/isdm-gold-light.properties` and `branding/isdm-gold-dark.properties` (drop-in for `source/isdm-app/src/main/resources/isdm/app/themes/`).
 
-## 🛠️ Build from source
+## Build from source
 
 Requirements: JDK 25 (Maven toolchain) + Maven. Same as upstream.
 
@@ -76,30 +76,30 @@ java -jar source/isdm-app/target/isdm-app.jar
 
 Packaging scripts (Windows / Linux / Flatpak / macOS) live in `source/packaging/`.
 
-## 🧭 Build log (for humans + AI)
+## Build log (for humans + AI)
 
 Every build, icon swap, packaging command, tag, and release is logged in [`guide/app-build.md`](guide/app-build.md).
 Read that file first before touching any build/packaging work, and append to it every time you build.
 
-## 📦 Releases
+## Releases
 
 `v0.1.0-isdm` published: https://github.com/yourbossdonpely/isdm/releases/tag/v0.1.0-isdm
 (Windows `.exe` + `.msi` installers; macOS dmg + Linux deb/rpm need native hosts — see `guide/app-build.md`).
 
 Release plan:
 
-- `v0.1.0-isdm` — rebrand + gold theme preview ✅ (Windows built; macOS/Linux via portable jar for now)
+- `v0.1.0-isdm` — rebrand + gold theme preview (Windows built; macOS/Linux via portable jar for now)
 - `v1.0.0` — first stable gold release with signed installers
 - Tags + GitHub Releases with images, checksums, notes
 
-## 🤝 Contributing + lawful use
+## Contributing + lawful use
 
 - Use ISDM only for content you own or are authorized to download. No DRM circumvention.
 - No analytics, no accounts. Data stays on your machine.
 - Issues / ideas welcome. Code PRs: keep the gold theme keys (`ISDM.*`) and run existing tests.
 
-## ⚖️ License
+## License
 
 GPL-3.0-or-later. See `LICENSE`. Original MIT notice preserved in `ATTRIBUTION.md`.
 
-<p align="center">Made for downloaders who like gold. 🏆</p>
+<p align="center">Made for downloaders who like gold.</p>
