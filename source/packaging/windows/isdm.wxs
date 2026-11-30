@@ -142,6 +142,13 @@
     <CustomAction Id="IsdmKillBeforeValidate" BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" DllEntry="WixQuietExec"
                   Execute="immediate" Return="ignore" />
 
+    <!-- Modern folder picker for InstallDirDlg's Change button (windows/IsdmBrowseFolder.cpp):
+         the stock BrowseDlg is the classic tree dialog and cannot be restyled. Immediate, and only
+         reachable from the Change button, so quiet installs never see it. -->
+    <Binary Id="IsdmBrowseFolderCA" SourceFile="$(var.BrowseFolderCA)" />
+    <CustomAction Id="IsdmBrowseFolder" BinaryRef="IsdmBrowseFolderCA" DllEntry="BrowseInstallFolder"
+                  Execute="immediate" Return="check" />
+
     <InstallExecuteSequence>
       <Custom Action="IsdmKillBeforeValidate" Before="InstallValidate" />
       <Custom Action="IsdmWaitAfterClose" After="Wix4CloseApplications_$(sys.BUILDARCHSHORT)" Condition="ISDMWASRUNNING" />
@@ -200,6 +207,10 @@
       <Publish Dialog="InstallDirDlg" Control="Next" Event="NewDialog" Value="IsdmOptionsDlg" Order="10" />
       <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="IsdmOptionsDlg" Order="10"
                Condition="NOT Installed" />
+      <!-- Modern folder picker instead of the stock tree dialog: DoAction runs our CA, and the
+           stock SpawnDialog row (same key, always false) stays dormant. -->
+      <Publish Dialog="InstallDirDlg" Control="ChangeFolder" Event="DoAction" Value="IsdmBrowseFolder" Order="1" />
+      <Publish Dialog="InstallDirDlg" Control="ChangeFolder" Event="SpawnDialog" Value="BrowseDlg" Order="2" Condition="0" />
 
       <!-- §5.9: a per-user install (command line only) can't add a firewall rule, so the box is greyed out and
            unticked there, and the note says why. -->

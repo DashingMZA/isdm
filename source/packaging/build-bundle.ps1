@@ -661,9 +661,32 @@ if ($Type -eq 'msi') {
       -d "Version=$AppVersion" `
       -d "IconFile=$Icon" `
       -d "LicenseRtf=$(Join-Path $PSScriptRoot 'windows\gpl-3.0.rtf')" `
+      -d "BrowseFolderCA=$(Join-Path $PSScriptRoot 'windows\IsdmBrowseFolder.dll')" `
       -o $Msi
   if ($LASTEXITCODE -ne 0) {
     throw 'wix build failed - see the errors above (on first WiX 7 use: "wix eula accept wix7")'
+  }
+  # The stock WixUI flow also opens its 1999 tree dialog (BrowseDlg) from the Change
+  # button, and WiX offers no way to remove that stock row: re-declaring it only adds
+  # a second one, and both would fire. So delete the stock row from the built MSI
+  # directly (Change now runs only our modern picker). Fails the build unless exactly
+  # that one row goes, so a future WiX change breaks loudly here instead of silently
+  # showing the old dialog again. Must run before any signing step.
+  $BrowseWhere = "Dialog_='InstallDirDlg' AND Control_='ChangeFolder' AND Event='SpawnDialog' AND Argument='BrowseDlg' AND Condition='1' AND Ordering=2"
+  $msiDb = New-Object -ComObject WindowsInstaller.Installer
+  $msiHandle = $msiDb.OpenDatabase($Msi, 2)
+  try {
+    $countView = $msiHandle.OpenView("SELECT Dialog_ FROM ControlEvent WHERE $BrowseWhere")
+    $countView.Execute()
+    $browseRows = 0
+    while ($countView.Fetch() -ne $null) { $browseRows++ }
+    if ($browseRows -ne 1) { throw "Expected 1 stock BrowseDlg row, found $browseRows" }
+    $delView = $msiHandle.OpenView("DELETE FROM ControlEvent WHERE $BrowseWhere")
+    $delView.Execute()
+    $msiHandle.Commit()
+  } finally {
+    [System.Runtime.InteropServices.Marshal]::ReleaseComObject($msiHandle) | Out-Null
+    [System.Runtime.InteropServices.Marshal]::ReleaseComObject($msiDb) | Out-Null
   }
 }
 
