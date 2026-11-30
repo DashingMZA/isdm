@@ -13,7 +13,6 @@ import isdm.app.utils.Browser
 import isdm.app.utils.BrowserLauncher
 import isdm.app.utils.RemixIcon
 import isdm.app.utils.ScaledEmptyBorder
-import isdm.app.utils.WEBSITE_URL
 import isdm.app.utils.createIcon
 import isdm.app.utils.px
 import isdm.app.utils.scaledSize
@@ -220,10 +219,15 @@ class BrowserExtensionPanel : JPanel() {
         )
 
         /**
-         * ISDM's install page for [browser] (`chrome`, `firefox`, `edge`, `brave`, `chromium`). It links
-         * the store, so it must be opened in that browser. The `utm` tag counts visits from the app.
+         * Download of the extension build matching [browser] (`firefox` gets the Firefox
+         * build, every other id the Chromium one). Stable `/releases/latest/download/` URLs,
+         * so they keep working across releases; sideload per the browser's own docs until
+         * the store listings exist. The `utm` tag counts visits from the app.
          */
-        fun extensionPageUrl(browser: String) = "$WEBSITE_URL/extension/$browser/?utm_source=isdm-app"
+        fun extensionPageUrl(browser: String): String {
+            val asset = if (browser == "firefox") "isdm-firefox.zip" else "isdm-chrome.zip"
+            return "https://github.com/yourbossdonpely/isdm/releases/latest/download/$asset?utm_source=isdm-app"
+        }
     }
 }
 
