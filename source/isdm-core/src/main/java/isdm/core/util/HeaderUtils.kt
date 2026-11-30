@@ -47,15 +47,6 @@ fun getFileSize(headers: Map<String, List<String>>?): Long? {
     return total ?: getContentLength(headers)
 }
 
-/**
- * The total file size from a lone Content-Range value (`bytes 0-99/600`); null when absent,
- * malformed, or itself unknown. For responses whose body length is missing (a chunked 206)
- * yet whose range header still names the total - without it, the download below stays
- * single-streamed with an unknown size.
- */
-fun getContentRangeTotal(headerValue: String?): Long? =
-    headerValue?.substringAfterLast('/', "")?.trim()?.takeIf { it != "*" }?.toLongOrNull()?.takeIf { it >= 0 }
-
 private val fmt by lazy {
     SimpleDateFormat("EEE, dd MMM yyyy HH:mm:ss z", Locale.US).apply {
         timeZone = TimeZone.getTimeZone("GMT")

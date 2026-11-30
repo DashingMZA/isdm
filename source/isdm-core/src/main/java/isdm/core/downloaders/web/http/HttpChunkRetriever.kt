@@ -13,7 +13,6 @@ import isdm.core.util.PartRetry
 import isdm.core.util.RetryDecision
 import isdm.core.util.RetryPolicy
 import isdm.core.util.Trouble
-import isdm.core.util.getContentRangeTotal
 import isdm.core.util.isLinkExpiredStatus
 import isdm.core.storage.PositionalOutput
 import isdm.core.storage.RandomAccessOutput
@@ -90,8 +89,7 @@ class HttpChunkRetriever(
                             id,
                             if (!context.init.get()) ChunkConfirmedData(
                                 resumeSupport = res.statusCode == 206,
-                                contentLength = res.contentLength
-                                    ?: getContentRangeTotal(res.getHeader("content-range")),
+                                contentLength = res.contentLength,
                                 finalUrl = res.finalUrl,
                                 contentDisposition = res.contentDisposition,
                                 contentType = res.contentType,
