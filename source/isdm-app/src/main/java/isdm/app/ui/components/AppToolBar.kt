@@ -150,6 +150,7 @@ class AppToolBar(
         mHelp = addMenuItem("MENU_HELP_SUP", ctx, a)
         mAbout = addMenuItem("MENU_ABOUT", ctx, a)
         addMenuItem("MENU_SYS_MONITOR", ctx, a)
+        addMenuItem("MENU_INSIGHTS", ctx, a)
         mExit = addMenuItem("MENU_EXIT", ctx, a)
         return ctx
     }
@@ -253,6 +254,12 @@ class AppToolBar(
                 "MENU_SYS_MONITOR" -> {
                     SingleWindows.show(isdm.app.ui.screens.SystemMonitorWindow::class) {
                         isdm.app.ui.screens.SystemMonitorWindow()
+                    }
+                }
+
+                "MENU_INSIGHTS" -> {
+                    SingleWindows.show(isdm.app.ui.screens.InsightsWindow::class) {
+                        isdm.app.ui.screens.InsightsWindow()
                     }
                 }
 
