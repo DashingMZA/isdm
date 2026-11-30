@@ -10,7 +10,6 @@ import isdm.app.ui.screens.settings.settingsStroke
 import isdm.app.utils.BrandFontIcon
 import isdm.app.utils.BrandIcon
 import isdm.app.utils.Browser
-import isdm.app.utils.BrowserLauncher
 import isdm.app.utils.RemixIcon
 import isdm.app.utils.ScaledEmptyBorder
 import isdm.app.utils.createIcon
@@ -28,7 +27,6 @@ import java.awt.Graphics2D
 import java.awt.GridLayout
 import java.awt.RenderingHints
 import java.awt.Toolkit
-import java.awt.Window
 import java.awt.datatransfer.StringSelection
 import java.awt.event.FocusAdapter
 import java.awt.event.FocusEvent
@@ -46,14 +44,12 @@ import javax.swing.JTextField
 import javax.swing.SwingConstants
 import javax.swing.SwingUtilities
 import javax.swing.Timer
-import kotlin.concurrent.thread
 
 /**
  * The "install the browser extension" block, shared by the settings Browsers section and the
- * first-run [isdm.app.ui.screens.BrowserSetupDialog]: a row of browser tiles, each opening ISDM's install
- * page for that browser, then a picker for other browsers with a copyable link to open in them. The app
- * never links a store directly: the website pages carry the store links, so a listing can move without
- * an app update, and they walk the user through the steps after installing.
+ * first-run [isdm.app.ui.screens.BrowserSetupDialog]: a row of browser tiles with one-click
+ * install (download, unpack, open that browser's extensions page with a guide), then a picker
+ * for other browsers with a copyable link to open in them.
  */
 class BrowserExtensionPanel : JPanel() {
 
@@ -113,8 +109,8 @@ class BrowserExtensionPanel : JPanel() {
 
     /**
      * One browser tile: large brand icon above the name, a rounded fill on hover. Clicking it (or
-     * Space/Enter when focused) opens [url], ISDM's install page for it, in that browser, or explains
-     * that it is not installed.
+     * Space/Enter when focused) runs the one-click install for that browser, or explains that it
+     * is not installed.
      */
     private class BrowserTile(
         private val browser: Browser,
@@ -191,13 +187,7 @@ class BrowserExtensionPanel : JPanel() {
         }
 
         private fun launch() {
-            val owner = SwingUtilities.getWindowAncestor(this)
-            // Launching may wait on a helper process (macOS `open`), so keep it off the EDT.
-            thread(isDaemon = true, name = "browser-launch") {
-                if (!BrowserLauncher.launch(browser, url)) {
-                    SwingUtilities.invokeLater { showNotInstalled(owner, browser, url) }
-                }
-            }
+            ExtensionInstallFlow.run(SwingUtilities.getWindowAncestor(this), this, browser, url)
         }
     }
 
@@ -282,17 +272,4 @@ internal class LinkRow(fitText: Boolean = true, private val onCopy: () -> Unit =
     }
 
     override fun getMaximumSize(): Dimension = Dimension(Int.MAX_VALUE, preferredSize.height)
-}
-
-/** Shown when a tile's browser cannot be found: says so, and offers its install page link to copy. */
-private fun showNotInstalled(owner: Window?, browser: Browser, url: String) {
-    MessageBox.show(
-        owner,
-        String.format(I8N.text("BROWSER_NOT_INSTALLED_TITLE"), browser.displayName),
-        arrayOf(
-            JLabel(String.format(I8N.text("BROWSER_NOT_INSTALLED"), browser.displayName)),
-            Box.createRigidArea(scaledSize(0, 4)),
-            LinkRow().apply { this.url = url },
-        ),
-    )
 }
