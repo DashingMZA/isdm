@@ -30,7 +30,7 @@ import java.io.File
  */
 object AutoStart {
     private const val LABEL = "app.isdm.autostart"
-    private const val APP_NAME = "Internet Supreme Download Manager"
+    private const val APP_NAME = "Internet Supreme Download Manager by Don PELY"
 
     /** Relative to HKCU - [Win32Registry] works there and nowhere else. */
     private const val WIN_RUN_KEY = "Software\\Microsoft\\Windows\\CurrentVersion\\Run"

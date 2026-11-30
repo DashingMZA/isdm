@@ -2,7 +2,7 @@ package isdm.app
 
 const val CONFIG_DIR = ".isdm"
 const val CONFIG_FILE = "config.json"
-const val ISDM_WINDOW_TITLE = "Internet Supreme Download Manager"
+const val ISDM_WINDOW_TITLE = "Internet Supreme Download Manager by Don PELY"
 
 
 /**

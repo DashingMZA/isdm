@@ -53,7 +53,7 @@ class AboutDialog private constructor(owner: Window?) : JDialog(owner) {
         }
 
         val version = UpdateChecker.loadConfig()?.currentVersion ?: ""
-        val appName = JLabel("Internet Supreme Download Manager $version".trim()).apply {
+        val appName = JLabel("Internet Supreme Download Manager by Don PELY $version".trim()).apply {
             font = font.deriveFont(Font.PLAIN, 16f.px)
             horizontalAlignment = SwingConstants.CENTER
         }

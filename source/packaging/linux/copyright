@@ -1,0 +1,8 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Source: https://github.com/yourbossdonpely/isdm
+
+Files: *
+Copyright: 2026 Don PELY
+License: GPL-3.0-or-later
+ See /usr/share/common-licenses/GPL-3 on Debian systems, or
+ https://www.gnu.org/licenses/gpl-3.0.txt for the full text.

@@ -21,10 +21,10 @@
      xmlns:fw="http://wixtoolset.org/schemas/v4/wxs/firewall">
 
   <!-- UpgradeCode is ISDM's own (new fork identity), so this MSI upgrades ISDM installs and never touches other products (§5.1). -->
-  <Package Name="Internet Supreme Download Manager" Manufacturer="Internet Supreme Download Manager" Language="1033"
+  <Package Name="Internet Supreme Download Manager by Don PELY" Manufacturer="Internet Supreme Download Manager by Don PELY" Language="1033"
            Version="$(var.Version)" UpgradeCode="F5419F27-F0BB-474C-9C23-46C367B1A8BA"
            Scope="perMachineOrUser" Compressed="yes">
-    <SummaryInformation Description="Internet Supreme Download Manager" />
+    <SummaryInformation Description="Internet Supreme Download Manager by Don PELY" />
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
 
     <!-- afterInstallInitialize: the old version is removed first, inside this install's transaction (a failed
@@ -39,11 +39,11 @@
          version installs next to the old one (two entries in Apps & features). With it, the rebuild replaces it.
          Running the very same MSI again still opens Repair/Remove (same ProductCode). -->
     <MajorUpgrade Schedule="afterInstallInitialize" AllowSameVersionUpgrades="yes"
-                  DowngradeErrorMessage="A newer version of Internet Supreme Download Manager is already installed." />
+                  DowngradeErrorMessage="A newer version of Internet Supreme Download Manager by Don PELY is already installed." />
 
     <!-- On Windows 10 the Installer reports 8.1's version, so this lets 8.1 through too; JDK 25 needs 10. -->
     <Launch Condition="Installed OR VersionNT &gt; 602"
-            Message="Internet Supreme Download Manager needs Windows 10 or later." />
+            Message="Internet Supreme Download Manager by Don PELY needs Windows 10 or later." />
 
     <!-- §5.5: block installs that would leave two ISDMs fighting over port 8597. -->
     <Property Id="ISDM9_MACHINE">
@@ -53,9 +53,9 @@
       <RegistrySearch Root="HKCU" Key="Software\ISDM" Name="Installed" Type="raw" Bitness="always64" />
     </Property>
     <Launch Condition="Installed OR NOT (MSIINSTALLPERUSER = 1 AND ISDM9_MACHINE)"
-            Message="Internet Supreme Download Manager is already installed for all users on this computer." />
+            Message="Internet Supreme Download Manager by Don PELY is already installed for all users on this computer." />
     <Launch Condition="Installed OR MSIINSTALLPERUSER = 1 OR NOT ISDM9_USER"
-            Message="Internet Supreme Download Manager is installed for your account only. Uninstall it from Settings &gt; Apps first." />
+            Message="Internet Supreme Download Manager by Don PELY is installed for your account only. Uninstall it from Settings &gt; Apps first." />
     <!-- §5.8: the collector. ZGC needs Windows 10 1803 (build 17134) or later; the JVM exits at startup on older
          builds. The Installer's own VersionNT/WindowsBuild report 8.1 on Windows 10 (msiexec's manifest), so
          the build comes from the registry: a REG_SZ of digits, which a condition compares as an integer (a
@@ -129,7 +129,7 @@
     <CustomAction Id="IsdmWaitAfterClose" BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" DllEntry="WixQuietExec"
                   Execute="deferred" Impersonate="no" Return="ignore" />
     <!-- The close step runs after InstallValidate, whose files-in-use check would find the installing user's ISDM
-         and show "close Internet Supreme Download Manager" with Retry/Ignore/Exit (seen, Windows 11 ARM, 9.0.3). So kill that
+         and show "close Internet Supreme Download Manager by Don PELY" with Retry/Ignore/Exit (seen, Windows 11 ARM, 9.0.3). So kill that
          ISDM first: an immediate step, run as the installing user, which reaches only their own ISDM; other users'
          ISDM is still ended by the close step. ISDM never starts msiexec, so it can't take the installer down with
          it. The immediate WixQuietExec reads its command from WixQuietExecCmdLine (qtexecca.cpp). taskkill.exe is
@@ -158,7 +158,7 @@
       <Directory Id="INSTALLFOLDER" Name="ISDM" />
     </StandardDirectory>
 
-    <Feature Id="Main" Title="Internet Supreme Download Manager" Level="1">
+    <Feature Id="Main" Title="Internet Supreme Download Manager by Don PELY" Level="1">
       <ComponentGroupRef Id="AppImage" />
       <ComponentGroupRef Id="AppImageGc" />
       <ComponentGroupRef Id="Shortcuts" />
@@ -167,10 +167,10 @@
       <ComponentGroupRef Id="Firewall" />
     </Feature>
 
-    <!-- UI: licence, install folder, and "Launch Internet Supreme Download Manager" on the last page. -->
+    <!-- UI: licence, install folder, and "Launch Internet Supreme Download Manager by Don PELY" on the last page. -->
     <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
     <WixVariable Id="WixUILicenseRtf" Value="$(var.LicenseRtf)" />
-    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch Internet Supreme Download Manager" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch Internet Supreme Download Manager by Don PELY" />
     <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
     <!-- Unelevated: ISDM must run as the logged-in user even when msiexec itself was started elevated, or it
          would start in the wrong session and profile.
@@ -219,7 +219,7 @@
                  Text="Add Windows Firewall exception (recommended)" />
         <Control Id="Note" Type="Text" X="20" Y="130" Width="330" Height="60" NoPrefix="yes"
                  HideCondition="MSIINSTALLPERUSER = 1"
-                 Text="Adds an incoming rule for Internet Supreme Download Manager only. It is removed when Internet Supreme Download Manager is uninstalled. Without it, Windows asks the first time a torrent starts." />
+                 Text="Adds an incoming rule for Internet Supreme Download Manager by Don PELY only. It is removed when Internet Supreme Download Manager by Don PELY is uninstalled. Without it, Windows asks the first time a torrent starts." />
         <Control Id="PerUserNote" Type="Text" X="20" Y="130" Width="330" Height="60" NoPrefix="yes" Hidden="yes"
                  ShowCondition="MSIINSTALLPERUSER = 1"
                  Text="Needs an install for all users. Windows asks the first time a torrent starts." />
@@ -314,9 +314,9 @@
          the launch conditions above look for. -->
     <ComponentGroup Id="Shortcuts">
       <Component Id="StartMenuShortcut" Directory="ProgramMenuFolder">
-        <Shortcut Id="StartMenuShortcut" Name="Internet Supreme Download Manager - ISDM" Description="Internet Supreme Download Manager"
+        <Shortcut Id="StartMenuShortcut" Name="Internet Supreme Download Manager by Don PELY - ISDM" Description="Internet Supreme Download Manager by Don PELY"
                   Target="[INSTALLFOLDER]isdm-app.exe" WorkingDirectory="INSTALLFOLDER" />
-        <!-- 9.0.1 named it "Internet Supreme Download Manager". Its removal deletes that shortcut since 9.0.9 removes the
+        <!-- 9.0.1 named it "Internet Supreme Download Manager by Don PELY". Its removal deletes that shortcut since 9.0.9 removes the
              old version first (§5.1); kept for a 9.0.1 shortcut left behind by an earlier upgrade. -->
         <RemoveFile Id="OldStartMenuShortcut" Name="Internet Supreme Download Manager.lnk" On="install" />
         <RegistryValue Root="HKMU" Key="Software\ISDM" Name="Installed" Type="integer" Value="1" KeyPath="yes" />
@@ -325,14 +325,14 @@
            removes the old version (and its shortcut) first, then writes this one. msiexec /x works without
            elevation for a per-user install. -->
       <Component Id="UninstallShortcut" Directory="ProgramMenuFolder">
-        <Shortcut Id="UninstallShortcut" Name="Uninstall Internet Supreme Download Manager"
-                  Description="Uninstall Internet Supreme Download Manager"
+        <Shortcut Id="UninstallShortcut" Name="Uninstall Internet Supreme Download Manager by Don PELY"
+                  Description="Uninstall Internet Supreme Download Manager by Don PELY"
                   Target="[System64Folder]msiexec.exe" Arguments="/x [ProductCode]" />
         <RegistryValue Root="HKMU" Key="Software\ISDM" Name="UninstallShortcut" Type="integer" Value="1"
                        KeyPath="yes" />
       </Component>
       <Component Id="DesktopShortcut" Directory="DesktopFolder">
-        <Shortcut Id="DesktopShortcut" Name="Internet Supreme Download Manager" Description="Internet Supreme Download Manager"
+        <Shortcut Id="DesktopShortcut" Name="Internet Supreme Download Manager by Don PELY" Description="Internet Supreme Download Manager by Don PELY"
                   Target="[INSTALLFOLDER]isdm-app.exe" WorkingDirectory="INSTALLFOLDER" />
         <RegistryValue Root="HKMU" Key="Software\ISDM" Name="DesktopShortcut" Type="integer" Value="1"
                        KeyPath="yes" />
@@ -369,7 +369,7 @@
     <ComponentGroup Id="UrlScheme" Directory="INSTALLFOLDER">
       <Component Id="UrlSchemeKeys">
         <RegistryKey Root="HKMU" Key="Software\Classes\isdm-app">
-          <RegistryValue Type="string" Value="URL:Internet Supreme Download Manager Protocol" KeyPath="yes" />
+          <RegistryValue Type="string" Value="URL:Internet Supreme Download Manager by Don PELY Protocol" KeyPath="yes" />
           <!-- The marker that makes the key a URL scheme; its (empty) data is ignored. -->
           <RegistryValue Name="URL Protocol" Type="string" Value="" />
           <RegistryKey Key="shell\open\command">
@@ -400,7 +400,7 @@
         </RegistryKey>
         <RegistryValue Root="HKMU" Key="Software\Classes\.torrent\OpenWithProgids" Name="ISDM.Torrent" Type="string" Value="" />
         <RegistryKey Root="HKMU" Key="Software\Internet Supreme Download Manager\Capabilities">
-          <RegistryValue Name="ApplicationName" Type="string" Value="Internet Supreme Download Manager" />
+          <RegistryValue Name="ApplicationName" Type="string" Value="Internet Supreme Download Manager by Don PELY" />
           <RegistryValue Name="ApplicationDescription" Type="string" Value="Download manager with torrent support" />
           <RegistryValue Key="URLAssociations" Name="magnet" Type="string" Value="ISDM.Magnet" />
           <RegistryValue Key="FileAssociations" Name=".torrent" Type="string" Value="ISDM.Torrent" />
@@ -423,8 +423,8 @@
     <ComponentGroup Id="Firewall" Directory="INSTALLFOLDER">
       <Component Id="TorrentFirewallRule" Guid="8EFC146D-BD6A-4204-A741-E0661AFD0305"
                  Condition="ISDMFIREWALL = &quot;1&quot; AND ALLUSERS = 1 AND Privileged">
-        <fw:FirewallException Id="IsdmTorrentIn" Name="Internet Supreme Download Manager (torrents)"
-                              Description="Incoming torrent connections to Internet Supreme Download Manager"
+        <fw:FirewallException Id="IsdmTorrentIn" Name="Internet Supreme Download Manager by Don PELY (torrents)"
+                              Description="Incoming torrent connections to Internet Supreme Download Manager by Don PELY"
                               Program="[INSTALLFOLDER]isdm-app.exe" Profile="all" IgnoreFailure="yes" />
         <RegistryValue Root="HKLM" Key="Software\ISDM" Name="FirewallRule" Type="string" Value="1" KeyPath="yes" />
       </Component>

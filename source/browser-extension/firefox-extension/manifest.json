@@ -10,7 +10,7 @@
     },
     "manifest_version": 2,
     "version": "1.2",
-    "description": "Send downloads, videos and page links from Firefox to Internet Supreme Download Manager (ISDM). Works with ISDM 9.0 and higher.",
+    "description": "Send downloads, videos and page links from Firefox to Internet Supreme Download Manager (ISDM) by Don PELY. Works with ISDM 9.0 and higher.",
     "homepage_url": "https://github.com/yourbossdonpely/ISDM",
     "permissions": [
         "tabs",

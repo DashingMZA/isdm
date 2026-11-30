@@ -148,7 +148,7 @@ $JavaOptions = @(
 
 # One launcher, isdm-app.exe (PACKAGING.md sect. 3.3): the MSI's shortcuts carry the display name, and
 # the login entry and the isdm-app:// handler point at this same stable, space-free name.
-$AppName     = 'Internet Supreme Download Manager'
+$AppName     = 'Internet Supreme Download Manager by Don PELY'
 $Launcher    = 'isdm-app'
 $Vendor      = 'Subhra Das Gupta'
 $MainClass   = 'isdm.app.AppMain'

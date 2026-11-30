@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Internet Supreme Download Manager - ISDM
+Name=Internet Supreme Download Manager by Don PELY - ISDM
 GenericName=Download Manager
 Comment=Download accelerator and video downloader
 Exec=/opt/isdm-app/bin/isdm-app %U

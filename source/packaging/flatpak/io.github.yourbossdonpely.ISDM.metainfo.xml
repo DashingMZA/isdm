@@ -2,9 +2,10 @@
 <!-- Shown by GNOME Software and KDE Discover when the .flatpak bundle is opened (private-docs/docs/flatpak.md). -->
 <component type="desktop-application">
   <id>io.github.yourbossdonpely.ISDM</id>
-  <name>Internet Supreme Download Manager</name>
+  <name>Internet Supreme Download Manager by Don PELY</name>
   <summary>Download accelerator and video downloader</summary>
   <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
   <developer id="io.github.yourbossdonpely">
     <name>ISDM contributors</name>
   </developer>

@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+!/usr/bin/env bash
 #
 # Builds a self-contained ISDM bundle (trimmed JRE + app) with jlink/jpackage.
 #
@@ -109,11 +109,11 @@ JAVA_OPTIONS=(
 # The image, its one launcher and the macOS bundle are all "isdm-app" (isdm-app.app): a stable,
 # space-free name, which is also what ISDM registers with the OS (the login entry, the isdm-app://
 # handler). The name people see is set separately (FINDER_DISPLAY_NAME below, the .desktop Name=).
-APP_NAME="Internet Supreme Download Manager"
+APP_NAME="Internet Supreme Download Manager by Don PELY"
 LAUNCHER_NAME="isdm-app"
-VENDOR="Internet Supreme Download Manager"
+VENDOR="Internet Supreme Download Manager by Don PELY"
 URL_SCHEME="isdm-app"
-DESCRIPTION="Internet Supreme Download Manager"
+DESCRIPTION="Internet Supreme Download Manager by Don PELY"
 MAIN_CLASS="isdm.app.AppMain"
 MAIN_JAR="isdm-app.jar"
 APP_MODULE="isdm.app"
@@ -213,7 +213,7 @@ fi
 # ($FINDER_DISPLAY_NAME: Finder, Launchpad, Spotlight).
 IMAGE_NAME="$LAUNCHER_NAME"
 MAC_DISPLAY_NAME="ISDM"
-FINDER_DISPLAY_NAME="Internet Supreme Download Manager - ISDM"
+FINDER_DISPLAY_NAME="Internet Supreme Download Manager by Don PELY - ISDM"
 # A macOS dmg is made here from the patched app image (hdiutil, below), not by jpackage, whose dmg
 # would carry an unpatched Info.plist (no isdm-app:// scheme, broken signature).
 JPACKAGE_TYPE="$PKG_TYPE"
@@ -752,6 +752,7 @@ if [[ "$OS" == "mac" && "$JPACKAGE_TYPE" == "app-image" ]]; then
       rm -rf "$STAGE" && mkdir -p "$STAGE"
       ditto "$BUNDLE" "$STAGE/$(basename "$BUNDLE")"   # ditto keeps the signature intact
       ln -s /Applications "$STAGE/Applications"
+      cp "$PROJECT_ROOT/../LICENSE" "$STAGE/License.txt"   # drag-install DMGs show no license UI; ship the text
       # hdiutil create fails now and then with "Resource busy" when XProtect or Spotlight still holds
       # the fresh files (often on GitHub runners); -ov makes a retry safe.
       for attempt in 1 2 3 4 5; do
