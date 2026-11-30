@@ -77,9 +77,13 @@ def gold_master():
 
 
 def artwork_crop(img):
-    """Square crop around pixels with alpha > 16 (mirrors UiHelper.windowsLogoImage)."""
+    """Square crop around pixels with alpha > 64 (mirrors UiHelper.windowsLogoImage).
+
+    64 cuts the faint outer glow that spreads wider than the artwork; lower thresholds
+    measure the glow instead and produce no effective crop (the taskbar-icon bug).
+    """
     alpha = img.getchannel("A")
-    bbox = alpha.point(lambda v: 255 if v > 16 else 0).getbbox()
+    bbox = alpha.point(lambda v: 255 if v > 64 else 0).getbbox()
     if not bbox:
         return img
     x0, y0, x1, y1 = bbox

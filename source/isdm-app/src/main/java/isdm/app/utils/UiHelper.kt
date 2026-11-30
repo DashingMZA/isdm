@@ -75,7 +75,7 @@ private val croppedLogo: BufferedImage by lazy {
     var maxY = -1
     for (y in 0 until src.height) {
         for (x in 0 until src.width) {
-            if ((src.getRGB(x, y) ushr 24) > 16) {
+            if ((src.getRGB(x, y) ushr 24) > 64) {
                 if (x < minX) minX = x
                 if (x > maxX) maxX = x
                 if (y < minY) minY = y
@@ -93,11 +93,10 @@ private val croppedLogo: BufferedImage by lazy {
 }
 
 /**
- * The logo at [size] px for Windows: edge to edge, like other Windows icons. The 16 px PNG is
- * drawn by hand and already fills its canvas, so it is used as is.
+ * The logo at [size] px for Windows: cropped tight and scaled, edge to edge like other
+ * Windows icons, at every size including 16 px (the bundled PNGs all carry padding).
  */
-fun windowsLogoImage(size: Int): BufferedImage =
-    if (size <= 16) logoImage(16) else scaleImage(croppedLogo, size, size)
+fun windowsLogoImage(size: Int): BufferedImage = scaleImage(croppedLogo, size, size)
 
 /**
  * Icons for a top-level window's title bar and taskbar button. On Windows, edge-to-edge versions at
