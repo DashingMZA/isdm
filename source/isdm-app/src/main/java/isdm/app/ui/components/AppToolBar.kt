@@ -6,9 +6,7 @@ import isdm.app.I8N.text
 import isdm.app.ui.screens.AboutDialog
 import isdm.app.ui.screens.SettingsWindow
 import isdm.app.utils.RemixIcon
-import isdm.app.update.UpdateChecker
 import isdm.app.utils.SingleWindows
-import isdm.app.utils.UPDATE_CHECK_PAGE_URL
 import isdm.app.utils.WEBSITE_HELP_URL
 import isdm.app.utils.WEBSITE_URL
 import isdm.app.utils.createIcon
@@ -38,7 +36,7 @@ import kotlin.system.exitProcess
 
 class AppToolBar(
     searchCallback: (String) -> Unit,
-    buttonCallback: ActionListener,
+    private val buttonCallback: ActionListener,
     private val sortCallback: (SortKey, Boolean) -> Unit,
     /** Invoked after the settings window saves, so the main window can apply settings it reads once. */
     private val settingsSavedCallback: () -> Unit = {}
@@ -237,10 +235,7 @@ class AppToolBar(
                 }
 
                 "MENU_UPDATE" -> {
-                    val version = UpdateChecker.loadConfig()?.currentVersion
-                    openInDefaultBrowser(
-                        if (version != null) "$UPDATE_CHECK_PAGE_URL?v=$version" else "$WEBSITE_URL/download/"
-                    )
+                    buttonCallback.actionPerformed(e)
                 }
 
                 "MENU_HELP_SUP" -> {

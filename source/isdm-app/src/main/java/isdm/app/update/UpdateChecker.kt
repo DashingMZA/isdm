@@ -16,7 +16,7 @@ import java.io.InputStream
  * - [currentVersion]  the version this build identifies itself as.
  * - [updateCheckUrl]  endpoint that returns release info: the GitHub releases list (which, unlike
  *                     `/releases/latest`, includes pre-releases) or a single release object.
- * - [downloadUrl]     page opened when the user clicks the update button.
+ * - [downloadUrl]     page opened as a fallback when no installable asset matches this machine.
  */
 @Serializable
 data class AppVersionConfig(
@@ -25,26 +25,41 @@ data class AppVersionConfig(
     val downloadUrl: String
 )
 
+/** A file attached to a GitHub release (the `assets` array). */
+@Serializable
+data class GithubAsset(
+    val name: String = "",
+    val browser_download_url: String = "",
+    val size: Long = 0
+)
+
 /**
- * Subset of a GitHub release we care about: the version and whether it is a pre-release. The release
- * page itself is never opened - updates go through [AppVersionConfig.downloadUrl], our website.
+ * Subset of a GitHub release we care about: the version, its flags, and the attached
+ * installer files the in-app updater picks from.
  */
 @Serializable
 internal data class GithubRelease(
     val tag_name: String = "",
     val name: String = "",
     val prerelease: Boolean = false,
-    val draft: Boolean = false
+    val draft: Boolean = false,
+    val assets: List<GithubAsset> = emptyList()
 )
 
 /** A release version found by the check; [isPreRelease] is GitHub's flag or a `-suffix` on the tag. */
-internal data class ReleaseVersion(val version: String, val isPreRelease: Boolean)
+internal data class ReleaseVersion(val version: String, val isPreRelease: Boolean, val assets: List<GithubAsset>)
 
 /**
- * Result handed to the UI when a newer release is found; [downloadUrl] is always our website, also
- * for a pre-release.
+ * Result handed to the UI when a newer release is found. [assetName]/[assetUrl] name the
+ * installer for this machine when one matches, else null and the UI falls back to [downloadUrl].
  */
-data class UpdateInfo(val latestVersion: String, val downloadUrl: String, val isPreRelease: Boolean)
+data class UpdateInfo(
+    val latestVersion: String,
+    val downloadUrl: String,
+    val isPreRelease: Boolean,
+    val assetName: String? = null,
+    val assetUrl: String? = null
+)
 
 object UpdateChecker {
 
@@ -90,10 +105,16 @@ object UpdateChecker {
         return if (compareVersions(latest.version, config.currentVersion) > 0) {
             Logger.info("UPDATE", "Newer version available: ${latest.version}" +
                     "${if (latest.isPreRelease) " (pre-release)" else ""} (current ${config.currentVersion})")
+            val asset = UpdateInstaller.selectAsset(latest.assets.map { it.name to it.browser_download_url })
+            if (asset == null) {
+                Logger.info("UPDATE", "No installable asset for this machine; update opens the download page")
+            }
             UpdateInfo(
                 latestVersion = latest.version.trim().removePrefix("v").removePrefix("V"),
                 downloadUrl = config.downloadUrl,
-                isPreRelease = latest.isPreRelease
+                isPreRelease = latest.isPreRelease,
+                assetName = asset?.first,
+                assetUrl = asset?.second
             )
         } else {
             Logger.info("UPDATE", "Already up to date (current ${config.currentVersion}, latest ${latest.version})")
@@ -114,7 +135,7 @@ object UpdateChecker {
             .mapNotNull { release ->
                 val tag = release.tag_name.ifBlank { release.name }.trim()
                 if (tag.isEmpty()) null
-                else ReleaseVersion(tag, release.prerelease || splitVersion(tag).second.isNotEmpty())
+                else ReleaseVersion(tag, release.prerelease || splitVersion(tag).second.isNotEmpty(), release.assets)
             }
             .maxWithOrNull { a, b -> compareVersions(a.version, b.version) }
     }

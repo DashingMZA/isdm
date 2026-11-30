@@ -1,22 +1,34 @@
 package isdm.app.ui.components
 
+import isdm.app.update.UpdateChecker
+import isdm.app.update.UpdateInfo
+import isdm.app.update.UpdateInstaller
 import isdm.app.utils.RemixIcon
 import isdm.app.utils.openInDefaultBrowser
+import java.io.File
+import javax.swing.SwingUtilities
 
 /**
  * A slim banner shown at the bottom of the main window when a newer release is
- * available. Hidden by default; [showUpdate] makes it visible and wires the
- * button to open the download page. Must be mutated on the EDT.
+ * available. Hidden by default; [showUpdate] arms it. The button downloads the
+ * matching installer inside the app, then asks for a restart to install it — the
+ * browser only opens as a fallback when no installer fits this machine (or the
+ * download keeps failing). Must be mutated on the EDT, except [startDownload]'s
+ * worker thread which marshals back for every UI touch.
  */
 class UpdatePanel : BannerPanel(RemixIcon.INSTALL_FILL, "BTN_UPDATE_NOW", "BTN_UPDATE_DISMISS") {
 
-    private var downloadUrl: String = ""
+    private enum class State { IDLE, AVAILABLE, DOWNLOADING, READY }
+
+    private var info: UpdateInfo? = null
+    private var state = State.IDLE
+    private var installer: File? = null
 
     init {
         actionButton.apply {
             text = "Update"
-            toolTipText = "Open the ISDM downloads page"
-            addActionListener { openDownloadPage() }
+            toolTipText = "Download and install the update inside ISDM"
+            addActionListener { onAction() }
         }
         badgeLabel.apply {
             text = "Pre-release"
@@ -25,19 +37,118 @@ class UpdatePanel : BannerPanel(RemixIcon.INSTALL_FILL, "BTN_UPDATE_NOW", "BTN_U
     }
 
     /**
-     * Shows the banner with a message referencing [version] and remembers [url]; a [preRelease]
-     * version also gets the "Pre-release" badge.
+     * Shows the banner for [newInfo] and arms the button: in-app download when the
+     * release carries an installer for this machine, else the download page.
      */
-    fun showUpdate(version: String, url: String, preRelease: Boolean) {
-        downloadUrl = url
-        messageLabel.text = if (preRelease) "A new pre-release version ($version) of ISDM is available."
-        else "A new version ($version) of ISDM is available."
-        badgeLabel.isVisible = preRelease
+    fun showUpdate(newInfo: UpdateInfo) {
+        info = newInfo
+        installer = null
+        state = State.AVAILABLE
+        messageLabel.text = if (newInfo.isPreRelease) {
+            "A new pre-release version (${newInfo.latestVersion}) of ISDM is available."
+        } else {
+            "A new version (${newInfo.latestVersion}) of ISDM is available."
+        }
+        actionButton.text = "Update"
+        actionButton.isEnabled = true
+        badgeLabel.isVisible = newInfo.isPreRelease
         setShown(true)
     }
 
-    private fun openDownloadPage() {
-        if (downloadUrl.isBlank()) return
-        openInDefaultBrowser(downloadUrl)
+    /** Menu entry point: starts the pending download, if one waits. EDT only. */
+    fun startDownload() {
+        if (state == State.AVAILABLE) {
+            onAction()
+        }
+    }
+
+    private fun onAction() {
+        when (state) {
+            State.AVAILABLE -> {
+                val pending = info ?: return
+                if (pending.assetUrl == null || pending.assetName == null) {
+                    if (pending.downloadUrl.isNotBlank()) openInDefaultBrowser(pending.downloadUrl)
+                    return
+                }
+                downloadInBackground(pending.assetUrl, pending.assetName, pending.latestVersion)
+            }
+            State.READY -> askRestartAndInstall()
+            State.IDLE, State.DOWNLOADING -> {}
+        }
+    }
+
+    private fun downloadInBackground(url: String, name: String, version: String) {
+        state = State.DOWNLOADING
+        actionButton.isEnabled = false
+        actionButton.text = "Downloading…"
+        messageLabel.text = "Downloading ISDM $version…"
+        Thread({
+            val file = UpdateInstaller.downloadInstaller(url, name) { downloaded, total ->
+                SwingUtilities.invokeLater {
+                    if (state == State.DOWNLOADING) {
+                        messageLabel.text = if (total != null && total > 0) {
+                            "Downloading ISDM $version… ${(downloaded * 100 / total).toInt()}%"
+                        } else {
+                            "Downloading ISDM $version… ${downloaded / 1024} KB"
+                        }
+                    }
+                }
+            }
+            SwingUtilities.invokeLater {
+                if (file != null) {
+                    installer = file
+                    state = State.READY
+                    messageLabel.text = "ISDM $version is downloaded and ready to install."
+                    actionButton.text = "Restart to install"
+                    actionButton.isEnabled = true
+                    setShown(true)
+                } else if (state == State.DOWNLOADING) {
+                    state = State.AVAILABLE
+                    messageLabel.text = "The update download failed. Check your connection and retry."
+                    actionButton.text = "Retry"
+                    actionButton.isEnabled = true
+                    setShown(true)
+                }
+            }
+        }, "isdm-update-download").apply { isDaemon = true }.start()
+    }
+
+    private fun askRestartAndInstall() {
+        val file = installer ?: return
+        val version = info?.latestVersion ?: return
+        val window = SwingUtilities.getWindowAncestor(this)
+        if (!MessageBox.confirm(window, "ISDM", "Restart ISDM now to install version $version?")) {
+            return
+        }
+        state = State.DOWNLOADING
+        actionButton.isEnabled = false
+        messageLabel.text = "Installing ISDM $version…"
+        Thread({
+            val ok = UpdateInstaller.installAndRestart(file)
+            // Success never returns here (the process exits); anything landing here failed.
+            if (!ok) {
+                SwingUtilities.invokeLater {
+                    state = State.READY
+                    installer = file
+                    messageLabel.text = "Could not start the installer. " +
+                            "Run it by hand: ${file.absolutePath}"
+                    actionButton.text = "Retry"
+                    actionButton.isEnabled = true
+                }
+            }
+        }, "isdm-update-install").apply { isDaemon = true }.start()
+    }
+
+    /** Re-checks on demand (menu); the result flows back through [showUpdate] like always. */
+    fun checkNow() {
+        if (state == State.DOWNLOADING || state == State.READY) {
+            setShown(true)
+            return
+        }
+        UpdateChecker.checkForUpdate { found ->
+            if (found != null) {
+                SwingUtilities.invokeLater { showUpdate(found) }
+            }
+        }
     }
 }

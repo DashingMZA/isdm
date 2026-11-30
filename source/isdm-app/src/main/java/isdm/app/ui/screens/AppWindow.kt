@@ -108,12 +108,12 @@ class AppWindow(image: Image, startHidden: Boolean = false) : JFrame(), ActionLi
      * not on screen also announces it with a system notification.
      */
     private fun checkForUpdates() {
-        // GitHub only supplies the latest version number; the button always opens our download page
-        // (downloadUrl in app-version.json), never the GitHub release.
+        // The banner downloads the matching installer inside the app and offers a restart to
+        // install it; only machines with no matching asset fall back to the download page.
         UpdateChecker.checkForUpdate { info ->
             if (info != null) {
                 SwingUtilities.invokeLater {
-                    updatePanel.showUpdate(info.latestVersion, info.downloadUrl, info.isPreRelease)
+                    updatePanel.showUpdate(info)
                     if (!isVisible) {
                         notifyUpdate(info.latestVersion)
                     }
@@ -263,6 +263,11 @@ class AppWindow(image: Image, startHidden: Boolean = false) : JFrame(), ActionLi
             when (name) {
                 "TOOL_DOWNLOAD" -> {
                     app.addDownload(null)
+                    return
+                }
+
+                "MENU_UPDATE" -> {
+                    updatePanel.checkNow()
                     return
                 }
 
