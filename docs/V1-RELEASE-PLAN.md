@@ -1,17 +1,20 @@
-# ISDM v1.0.0 — first stable gold release
+# ISDM v10.0.0 — first stable gold release
 
 Goal (from README): first STABLE gold release with **signed installers** for
 Windows, macOS and Linux. This file tracks the work; check items off as they land.
+(Why 10 and not 1.0.0: versions must stay above everything already shipped —
+the updater and the extensions both compare numerically — so the stable line
+continues at 10. See "Version story".)
 
-## Where v0.3.0 left us
+## Where v0.4.0 left us
 
-- Tag `v0.3.0-isdm` published with: isdm-app.jar + sha256, macOS DMG
+- Tag `v0.4.0-isdm` published with: isdm-app.jar + sha256, macOS DMG
   (built + auto-attached by CI), all 5 Linux packages, Windows MSI.
-  (v0.1.0 and v0.2.0 stay as history.)
-- Full suite green: 1,330 tests, 0 failures (core 786, capture 75,
-  manager 44, app 425). The torrent-timing flake was root-caused
+  (v0.1.0–v0.3.0 stay as history.)
+- Full suite green: 1,345 tests, 0 failures (core 786, capture 75,
+  manager 44, app 440). The torrent-timing flake was root-caused
   (AtomicIO read/write race) and fixed.
-- Shipped since v0.2.0: System Monitor (processes/memory/performance),
+- Shipped since v0.3.0: System Monitor (processes, memory, performance),
   per-page accents, gold primary buttons/bars/titles, CI release attach.
 - Still missing: CHANGELOG; PACKAGING.md (referenced by dozens of code
   comments but absent); no installer signing anywhere (see below).
@@ -19,12 +22,22 @@ Windows, macOS and Linux. This file tracks the work; check items off as they lan
 ## Version story
 
 Single source of truth: `currentVersion` in
-`source/isdm-app/src/main/resources/app-version.json` (now `9.0.12`). It feeds
-the DMG name, deb/rpm/Arch versions, the Windows kit and the MSI `Version`.
-Maven poms say `0.0.1-SNAPSHOT` (jar file names only).
+`source/isdm-app/src/main/resources/app-version.json` (now `9.1.0`). It feeds
+the DMG name, deb/rpm/Arch versions, the Windows kit, the MSI `Version`,
+the About dialog, the torrent peer-id, and the extension handshake.
 
-At release time: set `currentVersion` to `1.0.0`, tag `v1.0.0`.
-(Optional: align pom versions to `1.0.0` too.)
+Rules (learned the hard way — two systems compare this numerically):
+- Stay on the 9.x line and keep climbing: tags `v9.x[.y][-suffix]` with a
+  matching `currentVersion`. Anything at or below an installed version never
+  triggers an update, so versions only ever go up from `9.0.12`.
+- Never drop below `9.0.9`: both shipped extensions warn when the app reports
+  older, and installed extensions can't be updated in place.
+- A `-suffix` on the tag marks pre-releases (shown with the badge); the bare
+  `v9.x` / `v10.0.0` tag is the stable one.
+- Maven poms say `0.0.1-SNAPSHOT` (jar file names only; harmless, align never).
+
+At release time: set `currentVersion` to the release (e.g. `9.1.0`), tag to
+match (e.g. `v9.1.0-isdm` for a preview), push tag.
 
 ## Workstreams
 
@@ -35,7 +48,7 @@ At release time: set `currentVersion` to `1.0.0`, tag `v1.0.0`.
 - [ ] Manual GUI smoke pass (user, ~15 min): launch, new HTTP download,
       video dialog, torrent window + tabs, stream dialog tabs, settings tabs,
       System Monitor 3 tabs, light + dark theme, restart (config persists).
-- [ ] `CHANGELOG.md`: write 1.0.0 entry (gold UI, System Monitor, installer
+- [ ] `CHANGELOG.md`: write the stable entry (gold UI, System Monitor, installer
       matrix, known issues).
 - [ ] Decide: recover or rewrite the missing PACKAGING.md (or drop the references).
 
@@ -58,9 +71,9 @@ At release time: set `currentVersion` to `1.0.0`, tag `v1.0.0`.
 
 ## Checklist (release day, in order)
 
-1. [ ] `currentVersion` → `1.0.0`, commit, tag `v1.0.0`, push tag.
+1. [ ] `currentVersion` → next version, commit, tag to match, push tag.
 2. [ ] CI macOS DMG green; Windows MSI + Linux packages built.
 3. [ ] All three installers signed (macOS notarized + stapled).
 4. [ ] Smoke-install each package on its OS; verify version + update check.
-5. [ ] Attach all assets + SHA256SUMS.txt (hash the exact release bytes, like v0.3.0); publish.
+5. [ ] Attach all assets + SHA256SUMS.txt (hash the exact release bytes); publish.
 6. [ ] Announce (README/SUPPORT channels).

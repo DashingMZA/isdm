@@ -146,8 +146,17 @@ class UpdatePanel : BannerPanel(RemixIcon.INSTALL_FILL, "BTN_UPDATE_NOW", "BTN_U
             return
         }
         UpdateChecker.checkForUpdate { found ->
-            if (found != null) {
-                SwingUtilities.invokeLater { showUpdate(found) }
+            SwingUtilities.invokeLater {
+                if (found != null) {
+                    showUpdate(found)
+                } else {
+                    val current = UpdateChecker.loadConfig()?.currentVersion?.let { " (version $it)" } ?: ""
+                    MessageBox.show(
+                        SwingUtilities.getWindowAncestor(this),
+                        "ISDM",
+                        "You're up to date$current."
+                    )
+                }
             }
         }
     }

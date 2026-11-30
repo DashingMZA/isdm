@@ -101,7 +101,18 @@ object UpdateChecker {
 
     private fun check(): UpdateInfo? {
         val config = loadConfig() ?: return null
-        val body = fetchReleases(config.updateCheckUrl) ?: return null
+        return checkWithConfig(config)
+    }
+
+    /**
+     * [check] against an explicit [config] and [fetch]; the seam the tests drive with a stub
+     * fetcher instead of the network.
+     */
+    internal fun checkWithConfig(
+        config: AppVersionConfig,
+        fetch: (String) -> String? = { fetchReleases(it) },
+    ): UpdateInfo? {
+        val body = fetch(config.updateCheckUrl) ?: return null
         val latest = newestRelease(body) ?: return null
         return if (compareVersions(latest.version, config.currentVersion) > 0) {
             Logger.info("UPDATE", "Newer version available: ${latest.version}" +
