@@ -321,6 +321,6 @@ class FilterListPanel(
         get() = this.root
 
     private companion object {
-        const val SUPPORT_URL = "https://github.com/yourbossdonpely/ISDM/blob/master/SUPPORT.md"
+        const val SUPPORT_URL = "https://github.com/yourbossdonpely/isdm/blob/main/SUPPORT.md"
     }
 }
