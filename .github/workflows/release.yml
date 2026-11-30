@@ -137,8 +137,55 @@ jobs:
           set -euo pipefail
           tag="${{ github.ref_name }}"
           if ! gh release view "$tag" >/dev/null 2>&1; then
+            # A sibling job may create it at the same moment; only the upload below must succeed.
             gh release create "$tag" --draft --prerelease \
               --title "$tag" \
-              --notes "Draft cut by CI from tag $tag. Edit these notes and publish when the other installers land."
+              --notes "Draft cut by CI from tag $tag. Edit these notes and publish when the other installers land." || true
           fi
           gh release upload "$tag" source/build/dist/*.dmg --clobber
+
+  browser-extensions:
+    name: Browser extensions (Chrome + Firefox)
+    # The in-app one-click install fetches these exact stable names from every release
+    # (/releases/latest/download/isdm-chrome.zip and isdm-firefox.zip), so they are built
+    # and attached here on every tag - never only by hand, or releases silently ship without
+    # them. Ubuntu runners carry node and zip; the scripts do the store-readiness validation.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Build both extension zips
+        run: |
+          set -euo pipefail
+          bash source/browser-extension/package-chrome.sh
+          bash source/browser-extension/package-firefox.sh
+
+      - name: Upload the zips
+        uses: actions/upload-artifact@v4
+        with:
+          name: isdm-browser-extensions
+          path: source/browser-extension/build/*.zip
+          if-no-files-found: error
+          retention-days: 14
+
+      # Tags only: the stable names the app downloads. A manual run keeps just the artifact.
+      - name: Attach the zips to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          tag="${{ github.ref_name }}"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            # A sibling job may create it at the same moment; only the upload below must succeed.
+            gh release create "$tag" --draft --prerelease \
+              --title "$tag" \
+              --notes "Draft cut by CI from tag $tag. Edit these notes and publish when the other installers land." || true
+          fi
+          cp source/browser-extension/build/isdm-chrome-*.zip source/browser-extension/build/isdm-chrome.zip
+          cp source/browser-extension/build/isdm-firefox-*.zip source/browser-extension/build/isdm-firefox.zip
+          gh release upload "$tag" source/browser-extension/build/isdm-chrome.zip \
+            source/browser-extension/build/isdm-firefox.zip --clobber
