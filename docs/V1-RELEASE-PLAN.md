@@ -62,5 +62,5 @@ At release time: set `currentVersion` to `1.0.0`, tag `v1.0.0`.
 2. [ ] CI macOS DMG green; Windows MSI + Linux packages built.
 3. [ ] All three installers signed (macOS notarized + stapled).
 4. [ ] Smoke-install each package on its OS; verify version + update check.
-5. [ ] Attach all assets + checksums to the GitHub release; publish.
+5. [ ] Attach all assets + SHA256SUMS.txt (hash the exact release bytes, like v0.3.0); publish.
 6. [ ] Announce (README/SUPPORT channels).

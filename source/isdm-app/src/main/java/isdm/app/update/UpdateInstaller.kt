@@ -87,12 +87,22 @@ object UpdateInstaller {
     /**
      * Downloads [url] to a temp file, blocking; [onProgress] gets (downloaded, total-or-null)
      * from this thread. Proxy-aware like the update check. Null on any failure.
+     *
+     * When [checksumsUrl] advertises the release's SHA256SUMS file, the download is verified
+     * against it and rejected (deleted) on any mismatch, missing entry, or unreachable file.
+     * Releases without that asset install unverified, as before.
      */
     fun downloadInstaller(
         url: String,
         fileName: String,
+        checksumsUrl: String? = null,
         onProgress: (downloaded: Long, total: Long?) -> Unit,
     ): File? {
+        val checksums = checksumsUrl?.let { fetchText(it)?.let(::parseSha256Sums) }
+        if (checksumsUrl != null && checksums == null) {
+            Logger.info("UPDATE", "Advertised checksums unreachable; refusing to install blind")
+            return null
+        }
         val config = AppContext.config
         val client = HttpClientImpl(
             1, config.toProxy(), readTimeoutSeconds = 30,
@@ -132,6 +142,17 @@ object UpdateInstaller {
                         dest.delete()
                         return null
                     }
+                    val expected = checksums?.get(fileName)
+                    if (checksums != null && expected == null) {
+                        Logger.info("UPDATE", "$fileName has no checksums entry; refusing to install it")
+                        dest.delete()
+                        return null
+                    }
+                    if (expected != null && !verifyChecksum(dest, expected)) {
+                        Logger.info("UPDATE", "$fileName checksum mismatch; refusing to install it")
+                        dest.delete()
+                        return null
+                    }
                     return dest
                 }
         } catch (e: Exception) {
@@ -141,6 +162,49 @@ object UpdateInstaller {
             client.close()
         }
     }
+
+    private fun fetchText(url: String): String? {
+        val config = AppContext.config
+        val client = HttpClientImpl(
+            1, config.toProxy(), readTimeoutSeconds = 15,
+            proxyUser = config.proxyUser, proxyPassword = config.proxyPass,
+        )
+        return try {
+            client.getResponse(url, mapOf("User-Agent" to listOf("ISDM-Updater")), null, null)
+                .getOrThrow().use { response ->
+                    if (response.statusCode !in 200..299) null
+                    else response.inputStream.readBytes().decodeToString()
+                }
+        } catch (e: Exception) {
+            Logger.error("UPDATE", "Checksums fetch failed", e)
+            null
+        } finally {
+            client.close()
+        }
+    }
+
+    /** Parses `sha256sum` output (`<hex>[ *]<name>`, comments and blanks skipped) into name to hex. */
+    fun parseSha256Sums(text: String): Map<String, String> = text.lineSequence()
+        .map { it.trim() }
+        .filter { it.isNotEmpty() && !it.startsWith("#") }
+        .mapNotNull { line ->
+            val parts = line.split(Regex("\\s+"), limit = 2)
+            if (parts.size != 2 || !parts[0].matches(Regex("[0-9a-fA-F]{64}"))) null
+            else parts[1].removePrefix("*") to parts[0].lowercase()
+        }.toMap()
+
+    fun verifyChecksum(file: File, expectedHex: String): Boolean = runCatching {
+        val digest = java.security.MessageDigest.getInstance("SHA-256")
+        file.inputStream().use { input ->
+            val buf = ByteArray(256 * 1024)
+            while (true) {
+                val n = input.read(buf)
+                if (n < 0) break
+                digest.update(buf, 0, n)
+            }
+        }
+        digest.digest().joinToString("") { "%02x".format(it) } == expectedHex.lowercase()
+    }.getOrDefault(false)
 
     /**
      * Installs [installer] and restarts into it: launches the platform installer detached

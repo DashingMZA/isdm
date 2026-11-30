@@ -58,7 +58,8 @@ data class UpdateInfo(
     val downloadUrl: String,
     val isPreRelease: Boolean,
     val assetName: String? = null,
-    val assetUrl: String? = null
+    val assetUrl: String? = null,
+    val checksumsUrl: String? = null
 )
 
 object UpdateChecker {
@@ -109,12 +110,16 @@ object UpdateChecker {
             if (asset == null) {
                 Logger.info("UPDATE", "No installable asset for this machine; update opens the download page")
             }
+            val checksumsUrl = latest.assets.firstOrNull {
+                it.name.equals("SHA256SUMS.txt", ignoreCase = true) && it.browser_download_url.isNotBlank()
+            }?.browser_download_url
             UpdateInfo(
                 latestVersion = latest.version.trim().removePrefix("v").removePrefix("V"),
                 downloadUrl = config.downloadUrl,
                 isPreRelease = latest.isPreRelease,
                 assetName = asset?.first,
-                assetUrl = asset?.second
+                assetUrl = asset?.second,
+                checksumsUrl = checksumsUrl
             )
         } else {
             Logger.info("UPDATE", "Already up to date (current ${config.currentVersion}, latest ${latest.version})")

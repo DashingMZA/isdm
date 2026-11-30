@@ -70,14 +70,14 @@ class UpdatePanel : BannerPanel(RemixIcon.INSTALL_FILL, "BTN_UPDATE_NOW", "BTN_U
                     if (pending.downloadUrl.isNotBlank()) openInDefaultBrowser(pending.downloadUrl)
                     return
                 }
-                downloadInBackground(pending.assetUrl, pending.assetName, pending.latestVersion)
+                downloadInBackground(pending.assetUrl, pending.assetName, pending.latestVersion, pending.checksumsUrl)
             }
             State.READY -> askRestartAndInstall()
             State.IDLE, State.DOWNLOADING -> {}
         }
     }
 
-    private fun downloadInBackground(url: String, name: String, version: String) {
+    private fun downloadInBackground(url: String, name: String, version: String, checksumsUrl: String?) {
         state = State.DOWNLOADING
         actionButton.isEnabled = false
         actionButton.text = "Downloading…"
