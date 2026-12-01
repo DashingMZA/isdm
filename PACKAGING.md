@@ -547,8 +547,6 @@ cost); staleness is checked where the list was recorded.
 These are cited from code or scripts but were never committed. Either
 write them or drop the references:
 
-- `docs/class-list-recording.md` (cited by `jdk.properties`,
-  `build-bundle.*`, `build-linux.sh`, `fetch-jdk.sh`).
 - `docs/batch-downloader.md` (cited by `Models.kt`).
 - `torrent.md` (cited by `isdm.wxs`).
 - `signpath.md` (cited by `build-bundle.ps1`).

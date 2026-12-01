@@ -218,3 +218,8 @@ gh release edit vX.Y.Z --draft=false
 - Reconstructed from the build scripts' dump/verify blocks, the `java.vm.info` "sharing" check in AppMain,
   and the real `# isdm-jdk:` stamps in `packaging/cds/`. Sections 1-13; cited §§10, 12, 13 all resolve.
 - Removed from PACKAGING.md's missing-docs appendix.
+
+## 2026-12-01 — docs/class-list-recording.md written (was never committed)
+- Reconstructed from record-all.sh, record-common.sh, record-{liberica,jbr}.sh, record-windows.ps1,
+  RecordServer.java (session() keys) and RecordingSession.kt (19 steps). Cited §§0, 0.1, 3.1 all resolve.
+- Removed from PACKAGING.md's missing-docs appendix.
