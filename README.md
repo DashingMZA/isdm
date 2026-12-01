@@ -2,7 +2,7 @@
   <img src="branding/isdm-gold-icon.jpg" height="120" alt="ISDM gold download icon"/>
 </p>
 
-<h1 align="center">Internet Supreme Download Manager (ISDM)</h1>
+<h1 align="center">Internet Supreme Download Manager by Don PELY (ISDM)</h1>
 
 <p align="center">
   <b>Fast, resumable downloads with a premium gold + black UI — free and open-source forever.</b>
@@ -14,8 +14,8 @@
   <img src="https://img.shields.io/badge/UI-gold%20%2B%20black-black?style=flat-square" alt="Gold UI"/>
 </p>
 
-> **Status:** Day 1 — project bootstrapped from `source/` . Gold redesign in progress.
-> Android / iOS apps come after desktop.
+> **Status:** v0.4.0 published — gold UI shipped in Windows, macOS, and Linux installers.
+> Desktop only (Windows / macOS / Linux); mobile was removed from scope.
 
 ## What is ISDM?
 
@@ -26,16 +26,19 @@ ISDM is a desktop download manager for **Windows, macOS, and Linux**:
 - Browser integration (Chrome / Firefox / Edge / Brave) over local-only `127.0.0.1`
 - Scheduler, queues, categories, checksum verify, antivirus hook, proxy + auth
 - **New premium UI:** gold-shine light theme + black-gold dark theme, multicolor category/file-type icons, gold selection highlight, gold download popups
+- System Monitor: processes, memory, and performance pages, each with its own accent colors
+- Insights dashboard: lifetime totals, speed charts, biggest files, category breakdowns
+- In-app updates: new releases download and install inside the app, no GitHub trip needed
 
 GPL does not mean "no one can sell it" — it means anyone who distributes it must also share source under the same license. That keeps ISDM free and open forever.
 
 ## Icon
 
-Gold rounded-square, black interior, gold down-arrow with sparkles. Used for app, installers, README, and later mobile.
+Gold rounded-square, black interior, gold down-arrow with sparkles. Used for app, installers, and README.
 
 - `branding/isdm-gold-icon.png` — canonical (JPG alongside for README/docs)
 - `assets/icons/isdm-gold-icon.jpg` — app copy
-- `app-icon.jpg` / `isdm-icon.jpg` — original upload, kept for history
+- `isdm-icon.jpg` — original upload, kept for history
 
 ## Layout
 
@@ -83,14 +86,15 @@ Read that file first before touching any build/packaging work, and append to it 
 
 ## Releases
 
-`v0.1.0-isdm` published: https://github.com/yourbossdonpely/isdm/releases/tag/v0.1.0-isdm
-(Windows `.exe` + `.msi` installers; macOS dmg + Linux deb/rpm need native hosts — see `guide/app-build.md`).
+Latest `v0.4.0-isdm`: https://github.com/yourbossdonpely/isdm/releases/tag/v0.4.0-isdm
+(Full set: Windows `.msi`, macOS `.dmg` built by CI, Linux `.deb` / `.rpm` / Arch / `.tar.gz` / `.flatpak`, portable `.jar`, `SHA256SUMS.txt`, Chrome + Firefox extension zips.)
+
+Earlier milestones: `v0.1.0-isdm` (rebrand + gold preview), `v0.2.0-isdm` (first full installer set), `v0.3.0-isdm` (System Monitor preview).
 
 Release plan:
 
-- `v0.1.0-isdm` — rebrand + gold theme preview (Windows built; macOS/Linux via portable jar for now)
-- `v1.0.0` — first stable gold release with signed installers
-- Tags + GitHub Releases with images, checksums, notes
+- `v10.0.0` — first stable gold release with signed installers (spec: [`docs/V1-RELEASE-PLAN.md`](docs/V1-RELEASE-PLAN.md))
+- Tags + GitHub Releases with notes, images, checksums
 
 ## Contributing + lawful use
 

@@ -7,8 +7,8 @@
 > in `README.md` ("Build log" section) which points here.
 
 Desktop scope: **Windows, macOS, Linux only** (mobile removed, `xdm-android` deleted).
-Engine version comes from the jar's `app-version.json` (`currentVersion`, currently `9.0.12`).
-Release tag for the gold rebrand: `v0.1.0-isdm` (published on GitHub).
+Engine version comes from the jar's `app-version.json` (`currentVersion`, currently `9.1.0`).
+Latest release tag: `v0.4.0-isdm` (published on GitHub; earlier: `v0.1.0-isdm`, `v0.2.0-isdm`, `v0.3.0-isdm`).
 
 ## 2026-11-28 — Full read + first successful build (Windows host)
 - Read: root `README.md`, `ATTRIBUTION.md`, `docs/GOLD-UI-PLAN.md`, `preview_gold.py`,
@@ -187,3 +187,21 @@ gh release edit vX.Y.Z --draft=false
 - The ad-hoc build assembled by hand on this PC earlier (`build/dist/ISDM-9.0.12-arm64.dmg`, genisoimage
   + libdmg-hfsplus HFS hybrid) is **not** the release path — a Linux-made HFS image has no codesign step
   and no real Mac signing; ignore/delete it, take the CI artifact instead.
+
+## 2026-11-29 — `v0.2.0-isdm` (Windows, macOS, Linux installers)
+- Published 2026-11-29. Assets (8): `ISDM-9.0.12.exe`, `ISDM-9.0.12.msi`,
+  `ISDM-9.0.12-arm64.dmg`, `ISDM-9.0.12.amd64.deb`, `ISDM-9.0.12.x86_64.rpm`,
+  `ISDM-9.0.12-arch-x64.pkg.tar.zst`, `ISDM-9.0.12-linux-x64.tar.gz`,
+  `ISDM-9.0.12-linux-x64.flatpak`. (Built in a parallel session; steps not in this log.)
+
+## 2026-11-29 — `v0.3.0-isdm` (System Monitor preview)
+- Published 2026-11-29. Full 12-asset set: MSI, CI-built `isdm-app-9.0.12-arm64.dmg`,
+  jar + `isdm-app.jar.sha256`, 5 Linux packages, `SHA256SUMS.txt`,
+  `isdm-chrome.zip` + `isdm-firefox.zip`.
+- Headline: System Monitor (processes, memory, performance) with per-page accents.
+
+## 2026-11-30 — `v0.4.0-isdm` (Insights and in-app updates)
+- Published 2026-11-30. Same full 12-asset set as v0.3.0.
+- Headline: Insights dashboard + in-app updater (releases download and install inside the app).
+- Engine `currentVersion` is `9.1.0` (`source/isdm-app/src/main/resources/app-version.json`);
+  installer file names still carry `9.0.12`.
