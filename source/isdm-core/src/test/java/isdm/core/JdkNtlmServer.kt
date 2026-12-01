@@ -1,4 +1,5 @@
-// Copyright 2026 Subhra Das Gupta
+// Copyright (C) 2026 Don PELY
+// SPDX-License-Identifier: GPL-3.0-or-later
 
 @file:Suppress("JAVA_MODULE_DOES_NOT_EXPORT_PACKAGE")
 

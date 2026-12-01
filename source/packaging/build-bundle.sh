@@ -117,7 +117,7 @@ DESCRIPTION="Internet Supreme Download Manager by Don PELY"
 MAIN_CLASS="isdm.app.AppMain"
 MAIN_JAR="isdm-app.jar"
 APP_MODULE="isdm.app"
-COPYRIGHT="Copyright (c) Subhra Das Gupta"
+COPYRIGHT="Copyright (C) 2026 Don PELY"
 
 BUILD_DIR="$PROJECT_ROOT/build"
 RUNTIME_DIR="$BUILD_DIR/runtime"

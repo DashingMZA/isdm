@@ -150,7 +150,7 @@ $JavaOptions = @(
 # the login entry and the isdm-app:// handler point at this same stable, space-free name.
 $AppName     = 'Internet Supreme Download Manager by Don PELY'
 $Launcher    = 'isdm-app'
-$Vendor      = 'Subhra Das Gupta'
+$Vendor      = 'Don PELY'
 $MainClass   = 'isdm.app.AppMain'
 $MainJar     = 'isdm-app.jar'
 $AppModule   = 'isdm.app'

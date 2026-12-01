@@ -3,6 +3,16 @@
 All notable changes to ISDM (Internet Supreme Download Manager by Don PELY).
 Releases live at <https://github.com/yourbossdonpely/isdm/releases>.
 
+## [v9.2.1-isdm] - 2026-12-02 — Copyright holder corrected everywhere
+
+- Every source file header now reads `// Copyright (C) 2026 Don PELY` with
+  `// SPDX-License-Identifier: GPL-3.0-or-later`; 274 Kotlin files still carried
+  the previous maintainer's name from the fork.
+- Installer metadata fixed to match: the macOS bundle copyright
+  (`NSHumanReadableCopyright`, previously "Copyright (c) Subhra Das Gupta"),
+  the Windows publisher/vendor, and the Flatpak/AppStream developer name (was
+  "ISDM contributors").
+
 ## [v9.2.0-isdm] - 2026-12-02 — CI, signing, accessibility, licence
 
 - Engine version 9.1.0 (`app-version.json`).

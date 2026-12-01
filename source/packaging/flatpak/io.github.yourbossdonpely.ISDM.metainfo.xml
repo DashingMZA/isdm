@@ -7,10 +7,10 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
   <developer id="io.github.yourbossdonpely">
-    <name>ISDM contributors</name>
+    <name>Don PELY</name>
   </developer>
   <!-- Older AppStream readers (Flatpak 1.12 era) only know developer_name. -->
-  <developer_name>ISDM contributors</developer_name>
+  <developer_name>Don PELY</developer_name>
   <description>
     <p>
       Segmented downloads, HLS and DASH video, and browser integration through the ISDM browser extension.
