@@ -1,4 +1,4 @@
-# Sandbox permissions for the bundle, one flatpak build-finish argument per line (private-docs/docs/flatpak.md §3).
+# Sandbox permissions for the bundle, one flatpak build-finish argument per line (PACKAGING.md §7.8).
 # Portals (file chooser, Inhibit, OpenURI, Settings) need no permission.
 --share=network
 --share=ipc

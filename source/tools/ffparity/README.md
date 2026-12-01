@@ -102,7 +102,7 @@ Any difference fails unless `allow.json` covers it:
 - `"status": "open"`: a decision not taken yet. Makes the case WARN.
 
 Entries match `check` (glob), optionally `cases` (globs) and `refs`. Each names its row in the
-decision table, [private-docs/docs/transmuxer-ffmpeg-parity.md](../../private-docs/docs/transmuxer-ffmpeg-parity.md).
+decision table, docs/TRANSMUXER-PARITY.md.
 A new deliberate difference goes into both.
 
 Verdicts: PASS, WARN (only open items), FAIL, NOREF (ffmpeg couldn't write MP4: nothing to compare

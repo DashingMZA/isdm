@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Shown by GNOME Software and KDE Discover when the .flatpak bundle is opened (private-docs/docs/flatpak.md). -->
+<!-- Shown by GNOME Software and KDE Discover when the .flatpak bundle is opened (PACKAGING.md §7.8). -->
 <component type="desktop-application">
   <id>io.github.yourbossdonpely.ISDM</id>
   <name>Internet Supreme Download Manager by Don PELY</name>

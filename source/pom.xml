@@ -6,6 +6,19 @@
     <artifactId>isdm</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
+
+    <licenses>
+        <license>
+            <name>GNU General Public License v3.0 or later</name>
+            <url>https://www.gnu.org/licenses/gpl-3.0.html</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+    <organization>
+        <name>Don PELY</name>
+        <url>https://github.com/yourbossdonpely/ISDM</url>
+    </organization>
+
     <properties>
         <!-- Tests are skipped by default (install/package stay fast). Run them with -DskipTests=false. -->
         <skipTests>true</skipTests>

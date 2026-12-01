@@ -1,0 +1,57 @@
+# Pull-request CI: run the full Maven test suite on every PR so regressions
+# surface before a tag, not at release time (the SpeedLimiter and AtomicIO
+# flakes both hid until a release build).
+#
+# Uses the repo's own verification path: JDK 25 via toolchains.xml, the
+# SerialGC build flags, and `mvn test`. No packaging or signing here.
+name: PR tests
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Maven tests (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      MAVEN_OPTS: "-XX:+UseSerialGC -Xmx1024m"
+
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Point Maven at JDK 25
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.m2"
+          cat > "$HOME/.m2/toolchains.xml" <<EOF
+          <toolchains>
+            <toolchain>
+              <type>jdk</type>
+              <provides><version>25</version></provides>
+              <configuration><jdkHome>${{ env.JAVA_HOME }}</jdkHome></configuration>
+            </toolchain>
+          </toolchains>
+          EOF
+          mvn -v
+
+      - name: Full test suite
+        shell: bash
+        run: mvn -f source/pom.xml test -B -DskipTests=false

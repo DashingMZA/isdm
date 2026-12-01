@@ -40,12 +40,22 @@ Drop-in files in `branding/` mirror `source/isdm-app/src/main/resources/isdm/app
 - `isdm-gold-light.properties` -> FlatMacLightLaf override, keys `ISDM.*`
 - `isdm-gold-dark.properties` -> FlatMacDarkLaf override
 
-Next code steps:
-1. Copy branding props into `source/isdm-app/src/main/resources/isdm/app/themes/` for preview
-2. Extend `AppTheme.kt` with `goldGlow`, `selectionEdge` helpers (no behavior change)
-3. Recolor `CategoryStyle.kt` + toolbar icons from `Color.gray` to category hues
-4. Replace window/dialog headers + download popup with gold band
-5. Export PNG icons per type + installer icons (Windows .ico, macOS .icns, Linux .png)
+Next code steps — **all shipped** (`981bc37`, `be48df8`, `054a38f`, `c42764c`, `f2a9553`;
+cleanup `ede8ba1`/`ceb3de9`):
+
+1. [x] Copy branding props into `source/isdm-app/src/main/resources/isdm/app/themes/` for preview
+2. [x] Extend `AppTheme.kt` with `goldGlow`, `selectionEdge` helpers (no behavior change)
+3. [x] Recolor `CategoryStyle.kt` + toolbar icons from `Color.gray` to category hues
+4. [x] Replace window/dialog headers + download popup with gold band
+5. [x] Export PNG icons per type + installer icons (Windows .ico, macOS .icns, Linux .png)
+
+Added after this plan (also shipped): gold primary buttons and progress bars
+(`258dd7a`), System Monitor per-page accents (`c703fe6`, `0d0d4fa`), the
+Insights dashboard (`056be1f`), and `ISDM.accentText` — a darker gold for text,
+because `#C9A227` is 2.24:1 on the light background and can't carry words. See
+`docs/ACCESSIBILITY.md`; `bash scripts/contrast.sh` re-measures the palette.
+
+Status: **done.** Nothing in this plan is still open.
 
 ## 5. Non-goals (v0.1)
 

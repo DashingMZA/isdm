@@ -16,7 +16,15 @@ agreements are all yours). This file is the complete click-list.
 | Privacy policy | `chrome-store/PRIVACY.md` (link the GitHub page URL) | same URL |
 | Source code | plain JS, nothing extra needed | plain JS, nothing extra needed |
 
-Before submitting, eyeball `screenshot-3-app.jpg`: it may predate the gold UI.
+Before submitting, replace `screenshot-3-app.jpg`: it was captured before the gold UI
+shipped, so it shows the old gray window. Retake it from a v0.4.0+ install (1280×800,
+main window with at least one finished download) and drop it in
+`source/browser-extension/chrome-store/assets/out/`. The two popup screenshots are
+still accurate.
+
+Store copy to reuse: "Send downloads and videos from your browser straight to ISDM,
+the free gold download manager for Windows, macOS and Linux. Everything stays on
+your computer."
 
 ## Chrome Web Store
 
@@ -47,10 +55,9 @@ Before submitting, eyeball `screenshot-3-app.jpg`: it may predate the gold UI.
 1. Create a free Firefox account and open [AMO developer hub](https://addons.mozilla.org/developers/).
 2. Submit `isdm-firefox-1.2.zip` as a listed add-on.
 3. Fill name, description, screenshots and the privacy policy URL as above.
-4. License: pick the one matching the source. The app is GPL-3.0-or-later;
-   if the extension code follows it, choose that; if it came from the
-   MIT-licensed upstream base, choose MIT instead. (The JS files carry no
-   headers, so this is your call — tell me and I'll add them.)
+4. License: **GPL-3.0-or-later** ("GNU General Public License v3.0 or later"),
+   the same licence as the app. Both extensions are part of ISDM and are
+   Copyright (C) 2026 Don PELY; there is no other licence option to pick.
 5. `data_collection_permissions` in the manifest says `none` (everything stays
    on localhost); reviewers may ask about the cookie/URL access — same answer
    as the Chrome data-safety section above.

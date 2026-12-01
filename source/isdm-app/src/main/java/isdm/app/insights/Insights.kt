@@ -27,6 +27,9 @@ data class CategoryShare(
 
 data class BigFile(val name: String, val bytes: Long, val date: Long)
 
+/** Downloads that stopped on an error, and what they had fetched by then. */
+data class Failures(val count: Int, val bytes: Long, val batchFiles: Int)
+
 object Insights {
     fun creditedBytes(e: DbRecord): Long =
         if (e.status == RecordStatus.FINISHED && e.size > 0) e.size else e.downloaded.coerceAtLeast(0)
@@ -72,6 +75,38 @@ object Insights {
         records.map { BigFile(it.fileName, creditedBytes(it), it.date) }
             .sortedByDescending { it.bytes }
             .take(n.coerceAtLeast(0))
+
+    /** Records stopped by an error (batches included), plus failed files inside batches. */
+    fun failures(records: List<DbRecord>): Failures = Failures(
+        count = records.count { it.status == RecordStatus.ERROR },
+        bytes = records.filter { it.status == RecordStatus.ERROR }.sumOf { it.downloaded.coerceAtLeast(0) },
+        batchFiles = records.sumOf { it.failedFiles },
+    )
+
+    /**
+     * The whole history as CSV (one row per record, RFC 4180 quoting). [separator] stays `,` for
+     * the exported file; the tests pass another one to keep the expected text readable.
+     */
+    fun toCsv(records: List<DbRecord>, separator: Char = ','): String {
+        fun cell(s: String): String =
+            if (s.any { it == separator || it == '"' || it == '\n' || it == '\r' }) "\"" + s.replace("\"", "\"\"") + "\"" else s
+        val sb = StringBuilder()
+        sb.append(listOf("date", "name", "size", "downloaded", "progress", "status", "type", "category")
+            .joinToString(separator.toString(), postfix = "\n"))
+        for (e in records) {
+            sb.append(listOf(
+                java.time.Instant.ofEpochMilli(e.date.coerceAtLeast(0)).toString(),
+                cell(e.fileName),
+                e.size.toString(),
+                creditedBytes(e).toString(),
+                e.progress.toString(),
+                e.status.name.lowercase(),
+                e.downloadType.name.lowercase(),
+                cell(e.categoryId ?: ""),
+            ).joinToString(separator.toString(), postfix = "\n"))
+        }
+        return sb.toString()
+    }
 
     /** Sum of live speeds over downloading records; 0 when nothing runs. */
     fun liveSpeed(records: List<DbRecord>): Float =

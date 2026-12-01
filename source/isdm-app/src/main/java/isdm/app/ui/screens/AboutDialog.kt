@@ -58,7 +58,7 @@ class AboutDialog private constructor(owner: Window?) : JDialog(owner) {
             horizontalAlignment = SwingConstants.CENTER
         }
 
-        val copyright = JLabel("© 2013 - 2026 Subhra Das Gupta · ISDM gold edition").apply {
+        val copyright = JLabel("© 2026 Don PELY · GPL-3.0-or-later").apply {
             font = font.deriveFont(Font.PLAIN, 13f.px)
             horizontalAlignment = SwingConstants.CENTER
         }
@@ -112,7 +112,7 @@ class AboutDialog private constructor(owner: Window?) : JDialog(owner) {
 
                 override fun mouseEntered(e: java.awt.event.MouseEvent) {
                     icon = hover
-                    foreground = AppTheme.accent
+                    foreground = AppTheme.accentText
                 }
 
                 override fun mouseExited(e: java.awt.event.MouseEvent) {

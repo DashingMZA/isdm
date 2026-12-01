@@ -111,6 +111,10 @@ object AppMain {
         }.init(args, configDir, tempDir)
 
         AppContext.scheduler.start()
+        // Keeps a yt-dlp/deno already in ISDM's tools folder current (at most once a day), so a site
+        // change does not wait for the user to open Video download. Never installs or replaces a tool
+        // the user points at themselves; silent on failure.
+        isdm.app.ytdlp.ToolAutoUpdater.startIfDue()
         // --no-gc: none of ISDM's explicit GCs, the periodic ones nor xdm-core's after a client closes.
         if (args.contains("--no-gc")) Gc.install {} else GcScheduler.start()
     }

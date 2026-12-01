@@ -1,8 +1,9 @@
 # Release installers.
 #
-# The macOS DMG is built here, on a GitHub-hosted macOS runner, because jpackage only makes a
-# .app/dmg on macOS (it needs jpackage's mac bundler: plutil, codesign, hdiutil). The Windows PC
-# builds the .exe/.msi and the Linux Docker image builds deb/rpm/Arch/tar.gz/flatpak.
+# The macOS DMGs (arm64 + Intel) are built here, on GitHub-hosted macOS runners, because jpackage
+# only makes a .app/dmg on macOS (it needs jpackage's mac bundler: plutil, codesign, hdiutil).
+# Windows .exe/.msi and Linux deb/rpm/Arch/tar.gz/flatpak stay manual local builds by maintainer
+# decision (proven; see PACKAGING.md \u00a70) \u2014 they are not CI-built. PR tests live in pr-tests.yml.
 #
 # The job runs the repo's own packaging script rather than a bare jpackage call, so the DMG carries
 # everything the script sets up: the jlink runtime, the trimmed jar with only this platform's
@@ -19,6 +20,11 @@ on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      windows:
+        description: "Also build + sign the Windows MSI on a windows-latest runner (needs the signing secrets; off by default because the MSI is normally built locally)"
+        type: boolean
+        default: false
 
 permissions:
   # The attach step uploads the DMG to the tag's GitHub release.
@@ -74,8 +80,40 @@ jobs:
           EOF
           mvn -v
 
+      # Signing is optional and off until the maintainer adds the secrets (docs/SIGNING.md):
+      # with MAC_CERT_P12 + MAC_CERT_PASSWORD set, the certificate lands in a temporary keychain
+      # and ISDM_MAC_SIGN_IDENTITY makes build-bundle.sh sign with it instead of ad-hoc.
+      - name: Apple Developer ID certificate (skipped when not configured)
+        id: apple-cert
+        env:
+          MAC_CERT_P12: ${{ secrets.MAC_CERT_P12 }}
+          MAC_CERT_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${MAC_CERT_P12:-}" ]]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo ">> no signing certificate configured; the DMG will be ad-hoc signed"
+            exit 0
+          fi
+          keychain="$RUNNER_TEMP/isdm-signing.keychain-db"
+          password="$(openssl rand -hex 16)"
+          echo "$MAC_CERT_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p "$password" "$keychain"
+          security set-keychain-settings -lut 900 "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          security import "$RUNNER_TEMP/cert.p12" -k "$keychain" -P "$MAC_CERT_PASSWORD" \
+            -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$password" "$keychain" >/dev/null
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          identity="$(security find-identity -v -p codesigning "$keychain" | sed -n 's/.*"\(.*\)".*/\1/p' | head -1)"
+          test -n "$identity" || { echo "no codesigning identity in the imported certificate" >&2; exit 1; }
+          echo "ISDM_MAC_SIGN_IDENTITY=$identity" >> "$GITHUB_ENV"
+          echo "configured=true" >> "$GITHUB_OUTPUT"
+          echo ">> signing as: $identity"
+
       # mvn package -> jlink runtime -> AppCDS archive -> app image -> Info.plist patches ->
-      # ad-hoc codesign -> hdiutil UDZO dmg in source/build/dist/isdm-app-<version>-<arch>.dmg.
+      # codesign (Developer ID when configured, else ad-hoc) -> hdiutil UDZO dmg in
+      # source/build/dist/isdm-app-<version>-<arch>.dmg.
       - name: Build the app image and the DMG
         run: bash source/packaging/build-bundle.sh --type dmg
 
@@ -119,6 +157,54 @@ jobs:
           echo ">> version:   $(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")"
           echo ">> isdm-app:// scheme: $(/usr/libexec/PlistBuddy -c 'Print :CFBundleURLTypes:0:CFBundleURLSchemes:0' "$app/Contents/Info.plist")"
 
+      # Signing and notarizing the DMG, not the .app: the .app inside is already signed by
+      # build-bundle.sh (hardened runtime + timestamp when ISDM_MAC_SIGN_IDENTITY is set), but
+      # Gatekeeper assesses the *container* the user opens, and notarytool accepts a DMG rather
+      # than a bare .app. The DMG is signed with a timestamp, submitted, then stapled so it works
+      # offline. Everything is skipped, with a notice, while the secrets are absent
+      # (docs/SIGNING.md has the full secret list and what Apple requires).
+      - name: Sign, notarize and staple the DMG (skipped when not configured)
+        if: steps.apple-cert.outputs.configured == 'true'
+        env:
+          AC_API_KEY_ID: ${{ secrets.AC_API_KEY_ID }}
+          AC_API_ISSUER_ID: ${{ secrets.AC_API_ISSUER_ID }}
+          AC_API_KEY_P8: ${{ secrets.AC_API_KEY_P8 }}
+          IDENTITY: ${{ env.ISDM_MAC_SIGN_IDENTITY }}
+        run: |
+          set -euo pipefail
+          dmg="$(ls -1 source/build/dist/*.dmg | head -1)"
+          echo ">> signing the DMG as $IDENTITY"
+          codesign --force --timestamp --sign "$IDENTITY" "$dmg"
+          codesign --verify --strict --verbose=2 "$dmg"
+
+          if [[ -z "${AC_API_KEY_ID:-}" ]]; then
+            echo ">> notary credentials not configured; shipping the signed DMG un-notarized"
+            exit 0
+          fi
+          key="$RUNNER_TEMP/AuthKey.p8"
+          # A secret can carry the key with real newlines or with literal \n; accept both.
+          if [[ "$AC_API_KEY_P8" == *'\n'* && "$AC_API_KEY_P8" != *$'\n'* ]]; then
+            printf '%b' "$AC_API_KEY_P8" > "$key"
+          else
+            printf '%s' "$AC_API_KEY_P8" > "$key"
+          fi
+          chmod 600 "$key"
+          # --wait blocks until Apple answers; on a timeout check the id rather than resubmitting.
+          xcrun notarytool submit "$dmg" --key "$key" \
+            --key-id "$AC_API_KEY_ID" --issuer "$AC_API_ISSUER_ID" --wait \
+            --timeout 30m || {
+              echo "notarytool failed; the DMG is signed but not notarized" >&2
+              exit 1
+            }
+          xcrun stapler staple "$dmg"
+          xcrun stapler validate "$dmg"
+          # Gatekeeper's own verdict, the same check a user's Mac runs on first open.
+          spctl --assess --type open --verbose=4 "$dmg" || {
+            echo "Gatekeeper did not accept the DMG (expected source=Notarized Developer ID)" >&2
+            exit 1
+          }
+          echo ">> notarized and stapled: $(basename "$dmg")"
+
       - name: Upload the DMG
         uses: actions/upload-artifact@v4
         with:
@@ -143,6 +229,250 @@ jobs:
               --notes "Draft cut by CI from tag $tag. Edit these notes and publish when the other installers land." || true
           fi
           gh release upload "$tag" source/build/dist/*.dmg --clobber
+
+  desktop-macos-intel:
+    name: macOS DMG (x64 / Intel)
+    # GitHub's last x86_64 macOS image; supported to ~Aug 2027. Mirrors the arm64
+    # job above with the mac-x64 JDK pin (see source/packaging/jdk.properties).
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Pinned Liberica JDK 25 (x64)
+        run: |
+          set -euo pipefail
+          jdk_home="$(bash source/packaging/fetch-jdk.sh mac-x64 | tail -1)"
+          test -x "$jdk_home/bin/javac" || { echo "fetch-jdk.sh did not produce a JDK at $jdk_home" >&2; exit 1; }
+          echo "JAVA_HOME=$jdk_home" >> "$GITHUB_ENV"
+          echo "$jdk_home/bin" >> "$GITHUB_PATH"
+          "$jdk_home/bin/java" -version
+
+      - name: Maven toolchain for the Java 25 compiler
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.m2"
+          cat > "$HOME/.m2/toolchains.xml" <<EOF
+          <toolchains>
+            <toolchain>
+              <type>jdk</type>
+              <provides><version>25</version></provides>
+              <configuration><jdkHome>$JAVA_HOME</jdkHome></configuration>
+            </toolchain>
+          </toolchains>
+          EOF
+          mvn -v
+
+      # Same optional signing as the arm64 job; both architectures share the one certificate.
+      - name: Apple Developer ID certificate (skipped when not configured)
+        id: apple-cert
+        env:
+          MAC_CERT_P12: ${{ secrets.MAC_CERT_P12 }}
+          MAC_CERT_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${MAC_CERT_P12:-}" ]]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo ">> no signing certificate configured; the DMG will be ad-hoc signed"
+            exit 0
+          fi
+          keychain="$RUNNER_TEMP/isdm-signing.keychain-db"
+          password="$(openssl rand -hex 16)"
+          echo "$MAC_CERT_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p "$password" "$keychain"
+          security set-keychain-settings -lut 900 "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          security import "$RUNNER_TEMP/cert.p12" -k "$keychain" -P "$MAC_CERT_PASSWORD" \
+            -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$password" "$keychain" >/dev/null
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          identity="$(security find-identity -v -p codesigning "$keychain" | sed -n 's/.*"\(.*\)".*/\1/p' | head -1)"
+          test -n "$identity" || { echo "no codesigning identity in the imported certificate" >&2; exit 1; }
+          echo "ISDM_MAC_SIGN_IDENTITY=$identity" >> "$GITHUB_ENV"
+          echo "configured=true" >> "$GITHUB_OUTPUT"
+          echo ">> signing as: $identity"
+
+      - name: Build the app image and the DMG
+        run: bash source/packaging/build-bundle.sh --type dmg
+
+      - name: Verify the DMG
+        run: |
+          set -euo pipefail
+          dmg="$(ls -1 source/build/dist/*.dmg | head -1)"
+          echo ">> $dmg"
+          hdiutil verify "$dmg"
+          mount="$(mktemp -d)"
+          mount="$(cd "$mount" && pwd -P)"
+          hdiutil attach -nobrowse -readonly -mountpoint "$mount" "$dmg"
+          trap 'hdiutil detach "$mount" >/dev/null || true' EXIT
+          app="$mount/isdm-app.app"
+          [ -x "$app/Contents/MacOS/isdm-app" ] || { echo "launcher is not executable" >&2; exit 1; }
+          java_bin="$(find "$app/Contents/runtime" -type f -name java -perm -u+x | head -1)"
+          [ -n "$java_bin" ] || { echo "no java binary in the bundle's runtime" >&2; exit 1; }
+          "$java_bin" -version
+          codesign --verify --deep --strict "$app"
+          plutil -lint "$app/Contents/Info.plist"
+
+      - name: Sign, notarize and staple the DMG (skipped when not configured)
+        if: steps.apple-cert.outputs.configured == 'true'
+        env:
+          AC_API_KEY_ID: ${{ secrets.AC_API_KEY_ID }}
+          AC_API_ISSUER_ID: ${{ secrets.AC_API_ISSUER_ID }}
+          AC_API_KEY_P8: ${{ secrets.AC_API_KEY_P8 }}
+          IDENTITY: ${{ env.ISDM_MAC_SIGN_IDENTITY }}
+        run: |
+          set -euo pipefail
+          dmg="$(ls -1 source/build/dist/*.dmg | head -1)"
+          echo ">> signing the DMG as $IDENTITY"
+          codesign --force --timestamp --sign "$IDENTITY" "$dmg"
+          codesign --verify --strict --verbose=2 "$dmg"
+          if [[ -z "${AC_API_KEY_ID:-}" ]]; then
+            echo ">> notary credentials not configured; shipping the signed DMG un-notarized"
+            exit 0
+          fi
+          key="$RUNNER_TEMP/AuthKey.p8"
+          printf '%s' "$AC_API_KEY_P8" > "$key"
+          xcrun notarytool submit "$dmg" --key "$key" \
+            --key-id "$AC_API_KEY_ID" --issuer "$AC_API_ISSUER_ID" --wait --timeout 30m
+          xcrun stapler staple "$dmg"
+          xcrun stapler validate "$dmg"
+          spctl --assess --type open --verbose=4 "$dmg"
+
+      - name: Upload the DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: isdm-macos-dmg-x64
+          path: source/build/dist/*.dmg
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Attach the DMG to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          tag="${{ github.ref_name }}"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --draft --prerelease \
+              --title "$tag" \
+              --notes "Draft cut by CI from tag $tag. Edit these notes and publish when the other installers land." || true
+          fi
+          gh release upload "$tag" source/build/dist/*.dmg --clobber
+
+  # Windows MSI, built and signed on a runner. Off by default: the MSI is normally built on the
+  # maintainer's machine (PACKAGING.md sect. 0), and this job exists so signing can happen where
+  # the certificate lives. It needs the Azure Artifact Signing (formerly Trusted Signing)
+  # variables; without them it builds and says the MSI is unsigned. Untested on a runner until the
+  # first real run - check the log before relying on it.
+  desktop-windows:
+    name: Windows MSI (x64, signed when configured)
+    if: github.event_name == 'workflow_dispatch' && inputs.windows
+    runs-on: windows-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Maven toolchain for the Java 25 compiler
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:USERPROFILE '.m2'
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+          @"
+          <toolchains>
+            <toolchain>
+              <type>jdk</type>
+              <provides><version>25</version></provides>
+              <configuration><jdkHome>$env:JAVA_HOME</jdkHome></configuration>
+            </toolchain>
+          </toolchains>
+          "@ | Set-Content -Encoding ascii (Join-Path $dir 'toolchains.xml')
+          mvn -v
+
+      # build-bundle.ps1 wants the WiX 7 CLI with its extensions; the EULA has to be accepted once.
+      - name: WiX 7 CLI
+        shell: pwsh
+        run: |
+          dotnet tool install -g wix --version 7.*
+          wix eula accept wix7
+          $v = ((wix --version) -split '\+')[0].Trim()
+          foreach ($ext in 'WixToolset.Util.wixext','WixToolset.UI.wixext','WixToolset.Firewall.wixext') {
+            wix extension add -g "$ext/$v"
+          }
+          wix --version
+
+      - name: Build the app image and the MSI
+        shell: pwsh
+        run: |
+          # -Arch x64: the arm64 MSI is a separate local build on an arm64 machine.
+          ./source/packaging/build-bundle.ps1 -Type msi -Arch x64
+          Get-ChildItem build/dist -Filter *.msi | Select-Object Name, Length
+
+      # Azure Artifact Signing (formerly Trusted Signing): the key never leaves Microsoft's HSM, so
+      # no .pfx is stored. Skipped, leaving the MSI unsigned, until the account variables exist:
+      #   secrets AZURE_TENANT_ID / AZURE_CLIENT_ID / AZURE_CLIENT_SECRET
+      #   vars    SIGNING_ENDPOINT (e.g. eus.codesigning.azure.net/)
+      #           SIGNING_ACCOUNT, SIGNING_PROFILE
+      # The app registration needs the "Trusted Signing Certificate Profile Signer" role on the
+      # account. See docs/SIGNING.md.
+      - name: Sign the MSI (Azure Artifact Signing, skipped when not configured)
+        if: vars.SIGNING_ACCOUNT != ''
+        uses: azure/artifact-signing-action@v2
+        with:
+          azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          azure-client-secret: ${{ secrets.AZURE_CLIENT_SECRET }}
+          endpoint: ${{ vars.SIGNING_ENDPOINT }}
+          signing-account-name: ${{ vars.SIGNING_ACCOUNT }}
+          certificate-profile-name: ${{ vars.SIGNING_PROFILE }}
+          files-folder: ${{ github.workspace }}\build\dist
+          files-folder-filter: msi
+          files-folder-depth: 1
+          file-digest: SHA256
+          timestamp-rfc3161: timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+
+      - name: Verify the MSI signature (skipped when not configured)
+        if: vars.SIGNING_ACCOUNT != ''
+        shell: pwsh
+        run: |
+          Get-ChildItem build/dist -Filter *.msi | ForEach-Object {
+            signtool verify /pa /v $_.FullName
+            if ($LASTEXITCODE -ne 0) { throw "signature does not verify on $($_.Name)" }
+          }
+
+      - name: Upload the MSI
+        uses: actions/upload-artifact@v4
+        with:
+          name: isdm-windows-msi
+          path: build/dist/*.msi
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Attach the MSI to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="${{ github.ref_name }}"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --draft --prerelease --title "$tag" \
+              --notes "Draft cut by CI from tag $tag." || true
+          fi
+          gh release upload "$tag" build/dist/*.msi --clobber
 
   browser-extensions:
     name: Browser extensions (Chrome + Firefox)

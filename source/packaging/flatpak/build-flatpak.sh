@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Makes the .flatpak bundle from the app image (private-docs/docs/flatpak.md §6). Runs inside the
+# Makes the .flatpak bundle from the app image (PACKAGING.md \u00a77.8). Runs inside the
 # Linux build image after the other packages (packaging/linux/package.sh), one architecture per run.
 #
 #   build-flatpak.sh <app image folder> <output .flatpak> <version>

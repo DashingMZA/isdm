@@ -739,9 +739,16 @@ if [[ "$OS" == "mac" && "$JPACKAGE_TYPE" == "app-image" ]]; then
     fi
     # jpackage signed the bundle before the plist edits above, so its signature no longer matches
     # ("invalid Info.plist"); a downloaded copy would then be "damaged and can't be opened".
-    # Re-sign ad-hoc and fail the build if the result does not verify (PACKAGING.md §6).
-    echo ">> re-signing the bundle ad-hoc"
-    codesign --force --deep -s - "$BUNDLE"
+    # Re-sign and fail the build if the result does not verify (PACKAGING.md §6, §9).
+    # ISDM_MAC_SIGN_IDENTITY carries a Developer ID Application identity in CI once the secrets
+    # exist (docs/SIGNING.md); without it the bundle is ad-hoc signed, which is the current state.
+    if [[ -n "${ISDM_MAC_SIGN_IDENTITY:-}" ]]; then
+      echo ">> re-signing the bundle with \"$ISDM_MAC_SIGN_IDENTITY\""
+      codesign --force --deep --options runtime --timestamp -s "$ISDM_MAC_SIGN_IDENTITY" "$BUNDLE"
+    else
+      echo ">> re-signing the bundle ad-hoc"
+      codesign --force --deep -s - "$BUNDLE"
+    fi
     codesign --verify --deep --strict "$BUNDLE"
 
     # ---- macOS dmg: the patched bundle plus an /Applications link (PACKAGING.md §6 step 5) ----

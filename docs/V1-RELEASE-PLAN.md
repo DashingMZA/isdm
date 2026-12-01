@@ -48,26 +48,46 @@ match (e.g. `v9.1.0-isdm` for a preview), push tag.
 - [ ] Manual GUI smoke pass (user, ~15 min): launch, new HTTP download,
       video dialog, torrent window + tabs, stream dialog tabs, settings tabs,
       System Monitor 3 tabs, light + dark theme, restart (config persists).
-- [ ] `CHANGELOG.md`: write the stable entry (gold UI, System Monitor, installer
-      matrix, known issues).
+      **The checklist is now written: `docs/SMOKETEST.md`.** Still needs a human
+      at the app.
+- [x] `CHANGELOG.md`: exists with v0.1.0–v0.4.0, `Unreleased` and known issues
+      (the stable-entry rewrite happens when the stable tag is cut).
 - [x] Decide: recover or rewrite the missing PACKAGING.md — rewritten at repo root (never in history; reconstructed from the scripts).
 
 ### 2. Sign installers (needs user accounts + secrets — agent cannot do this part)
 
-- [ ] macOS: Apple Developer ID Application certificate + notarytool profile as
-      GitHub secrets; extend `release.yml` to codesign (not ad-hoc) + notarize
-      + staple. (DMG attach already done.)
-- [ ] Windows: pick a signing story (SignPath, Azure Trusted Signing, or a
-      purchased cert) and wire it into the MSI build. (Local MSI build proven.)
+- [x] macOS: **wired** in `release.yml` — certificate import into a temporary
+      keychain, Developer ID signing (hardened runtime + timestamp), DMG signed,
+      `notarytool submit --wait`, `stapler staple`/`validate`, `spctl` check, on
+      both arm64 and Intel. Secrets: `MAC_CERT_P12`, `MAC_CERT_PASSWORD`,
+      `AC_API_KEY_ID`, `AC_API_ISSUER_ID`, `AC_API_KEY_P8`. Skipped with a notice
+      while they are absent. Steps: `docs/SIGNING.md` §1.
+- [ ] macOS: create the Apple Developer Program account and the five secrets
+      (user), then run a dispatch build and confirm `source=Notarized Developer ID`.
+- [x] Windows: signing story researched and **wired both ways** —
+      `build-bundle.ps1` signs the MSI + launcher with SignTool when
+      `ISDM_SIGN_PFX` is set (local builds), and `release.yml`'s
+      `desktop-windows` job (manual dispatch) signs with Azure Artifact Signing.
+      Costs: $9.99/mo Basic, paid Azure subscription, individuals US/CA only.
+      SignPath Foundation is the free OSS alternative.
+- [ ] Windows: choose Artifact Signing vs SignPath Foundation and add the
+      account/secrets (user). See `docs/SIGNING.md` §2.
 - [ ] Linux (optional): GPG-sign debs/rpms, publish the public key.
       (Local Docker build proven.)
 
 ### 3. Release mechanics
 
 - [x] `release.yml` attaches the DMG to the tag's release (proven on v0.3.0).
-- [ ] Windows/Linux CI jobs, or keep the proven manual builds (document which).
-- [ ] Intel Mac DMG (`macos-15-intel` job) or explicitly Apple-Silicon-only.
-- [ ] Keep `app-version.json` `updateCheckUrl` pointing at this repo's releases.
+- [x] Windows/Linux CI jobs, or keep the proven manual builds (document which):
+      **kept manual** by maintainer decision, documented in `PACKAGING.md` §0 and
+      in the `release.yml` header. Only macOS is CI-built.
+- [x] Intel Mac DMG: `desktop-macos-intel` job added on `macos-15-intel` with
+      `fetch-jdk.sh mac-x64`.
+- [x] Keep `app-version.json` `updateCheckUrl` pointing at this repo's releases
+      (`yourbossdonpely/ISDM`; GitHub owner/repo lookups are case-insensitive).
+- [x] Tag/version drift guard: `scripts/release-check.sh <tag>` fails when the
+      tag's numeric core and `currentVersion` disagree.
+- [x] `SHA256SUMS.txt` automation: `scripts/release-check.sh --checksums <dir>`.
 
 ## Checklist (release day, in order)
 

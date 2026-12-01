@@ -16,6 +16,8 @@
 
 > **Status:** v0.4.0 published — gold UI shipped in Windows, macOS, and Linux installers.
 > Desktop only (Windows / macOS / Linux); mobile was removed from scope.
+> Next: `v10.0.0` stable with signed installers ([plan](docs/V1-RELEASE-PLAN.md),
+> [signing steps](docs/SIGNING.md)).
 
 ## What is ISDM?
 
@@ -27,8 +29,9 @@ ISDM is a desktop download manager for **Windows, macOS, and Linux**:
 - Scheduler, queues, categories, checksum verify, antivirus hook, proxy + auth
 - **New premium UI:** gold-shine light theme + black-gold dark theme, multicolor category/file-type icons, gold selection highlight, gold download popups
 - System Monitor: processes, memory, and performance pages, each with its own accent colors
-- Insights dashboard: lifetime totals, speed charts, biggest files, category breakdowns
+- Insights dashboard: lifetime totals, speed charts, biggest files, category breakdowns, failed count, CSV export
 - In-app updates: new releases download and install inside the app, no GitHub trip needed
+- Self-updating Video download: yt-dlp is kept current in the background (once a day)
 
 GPL does not mean "no one can sell it" — it means anyone who distributes it must also share source under the same license. That keeps ISDM free and open forever.
 
@@ -44,12 +47,29 @@ Gold rounded-square, black interior, gold down-arrow with sparkles. Used for app
 
 ```
 isdm/
-  source/          # upstream code we are rebranding (isdm-app, isdm-core, browser-extension, packaging)
+  source/          # the app (isdm-app, isdm-core, isdm-manager, isdm-capture, browser-extension, packaging)
   branding/        # gold icon + theme specs
-  docs/GOLD-UI-PLAN.md
+  docs/            # plans, signing, accessibility, smoke test, help pages
+  scripts/         # release-check.sh (tag/version guard, checksums), contrast.sh
   assets/icons/
-  README.md LICENSE ATTRIBUTION.md
+  README.md LICENSE ATTRIBUTION.md CHANGELOG.md PACKAGING.md APPCDS.md
 ```
+
+## Docs map
+
+| File | What it covers |
+|---|---|
+| [`docs/V1-RELEASE-PLAN.md`](docs/V1-RELEASE-PLAN.md) | what's left before the stable release |
+| [`docs/SIGNING.md`](docs/SIGNING.md) | installer signing: current state + steps |
+| [`docs/SMOKETEST.md`](docs/SMOKETEST.md) | the 15-minute manual pass before a tag |
+| [`docs/ACCESSIBILITY.md`](docs/ACCESSIBILITY.md) | measured contrast, keyboard, screen readers |
+| [`docs/BUNDLE-SIZE.md`](docs/BUNDLE-SIZE.md) | what is inside an installer, and why |
+| [`PACKAGING.md`](PACKAGING.md) | build scripts, runtimes, MSI/macOS/Linux packaging |
+| [`APPCDS.md`](APPCDS.md) | class-data archives: recording, dumping, verifying |
+| [`guide/app-build.md`](guide/app-build.md) | running build log |
+| [`CHANGELOG.md`](CHANGELOG.md) | release history |
+| [`docs/STORE-SUBMISSION.md`](docs/STORE-SUBMISSION.md) | browser-store click-list |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`SECURITY.md`](SECURITY.md) | how to help, how to report |
 
 ## Gold UI plan
 
@@ -78,6 +98,9 @@ java -jar source/isdm-app/target/isdm-app.jar
 ```
 
 Packaging scripts (Windows / Linux / Flatpak / macOS) live in `source/packaging/`.
+Before tagging: `bash scripts/release-check.sh <tag>` (fails when the tag and
+`currentVersion` disagree), and `bash scripts/release-check.sh --checksums build/dist`
+to write `SHA256SUMS.txt` for the exact files you upload.
 
 ## Build log (for humans + AI)
 
@@ -87,7 +110,10 @@ Read that file first before touching any build/packaging work, and append to it 
 ## Releases
 
 Latest `v0.4.0-isdm`: https://github.com/yourbossdonpely/isdm/releases/tag/v0.4.0-isdm
-(Full set: Windows `.msi`, macOS `.dmg` built by CI, Linux `.deb` / `.rpm` / Arch / `.tar.gz` / `.flatpak`, portable `.jar`, `SHA256SUMS.txt`, Chrome + Firefox extension zips.)
+(Full set: Windows `.msi`, macOS `.dmg` for Apple Silicon and Intel — both built by CI,
+Linux `.deb` / `.rpm` / Arch / `.tar.gz` / `.flatpak`, `SHA256SUMS.txt`, Chrome + Firefox
+extension zips. The portable `isdm-app.jar` is also attached: it is an *advanced* option
+for anyone who already has JDK 25, not an installer — use the installers above.)
 
 Earlier milestones: `v0.1.0-isdm` (rebrand + gold preview), `v0.2.0-isdm` (first full installer set), `v0.3.0-isdm` (System Monitor preview).
 
@@ -104,6 +130,12 @@ Release plan:
 
 ## License
 
-GPL-3.0-or-later. See `LICENSE`. Original MIT notice preserved in `ATTRIBUTION.md`.
+**GPL-3.0-or-later**, Copyright (C) 2026 **Don PELY** — the owner and author of ISDM.
+See [`LICENSE`](LICENSE) for the full text and [`ATTRIBUTION.md`](ATTRIBUTION.md) for
+third-party components.
+
+Anyone distributing ISDM or a modified version must also publish the source under
+GPL-3.0. That is what keeps ISDM free and open forever; it does not stop anyone
+from selling it.
 
 <p align="center">Made for downloaders who like gold.</p>

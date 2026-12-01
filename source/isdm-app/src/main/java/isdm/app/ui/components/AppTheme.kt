@@ -31,7 +31,15 @@ object AppTheme {
     val sidebarCount: Color get() = color("ISDM.sidebar.countForeground", "Label.disabledForeground")
     val sidebarSelectedCount: Color get() = color("ISDM.sidebar.selectedCountForeground", "Label.foreground")
 
+    /** Gold for fills, borders, bands and icons. Not for text: see [accentText]. */
     val accent: Color get() = color("ISDM.accent", "Component.accentColor")
+
+    /**
+     * Gold for text. The light theme's [accent] is only 2.24:1 against its backgrounds,
+     * so gold *words* use this darker gold (5.7:1, WCAG AA) while the bright one stays on
+     * surfaces. Falls back to [accent] where a theme does not set it.
+     */
+    val accentText: Color get() = color("ISDM.accentText", "ISDM.accent")
 
     val pausedForeground: Color get() = color("ISDM.list.pausedForeground", "Label.foreground")
     val pausedBackground: Color get() = color("ISDM.list.pausedBackground", "Button.background")

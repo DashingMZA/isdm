@@ -528,7 +528,7 @@ if ($LASTEXITCODE -ne 0) { throw 'jpackage failed' }
 # One version resource in the launcher. jpackage writes its own (isdm-app.properties) as language neutral
 # (0000) next to the one in Liberica's launcher template (0409, ProductName "Liberica Platform <ver>"), which
 # it leaves in. Windows shows the neutral one, but SignPath read the 0409 one and refused the product name
-# (signpath.md). Every non-neutral RT_VERSION goes; jpackage leaves the exe read-only.
+# (docs/SIGNING.md, Windows section). Every non-neutral RT_VERSION goes; jpackage leaves the exe read-only.
 $LauncherExe = Join-Path $ImageDir "$Launcher.exe"
 Add-Type @'
 using System;
@@ -687,6 +687,32 @@ if ($Type -eq 'msi') {
   } finally {
     [System.Runtime.InteropServices.Marshal]::ReleaseComObject($msiHandle) | Out-Null
     [System.Runtime.InteropServices.Marshal]::ReleaseComObject($msiDb) | Out-Null
+  }
+
+  # ---- Signing, last (PACKAGING.md sect. 9) ------------------------------------------
+  # The BrowseDlg row above edits the finished database, so signing must come after it, and the
+  # launcher must keep its single language-neutral version resource (sect. 5.11).
+  # Set ISDM_SIGN_PFX (and ISDM_SIGN_PFX_PASSWORD) to sign; unset builds stay unsigned, which is
+  # the current release state. Azure Artifact Signing is the CI route instead (docs/SIGNING.md).
+  if ($env:ISDM_SIGN_PFX) {
+    if (-not (Get-Command signtool -ErrorAction SilentlyContinue)) {
+      throw 'ISDM_SIGN_PFX is set but signtool is not on PATH (install the Windows SDK)'
+    }
+    $timestamp = if ($env:ISDM_SIGN_TIMESTAMP) { $env:ISDM_SIGN_TIMESTAMP } else { 'http://timestamp.digicert.com' }
+    # The launcher plus the MSI: the two files a user actually double-clicks. Every .exe under
+    # app/ comes from the JDK or is ISDM's own launcher, so signing the launcher covers the
+    # SmartScreen prompt; SignPath signs the whole payload when it is the chosen route.
+    $toSign = @($LauncherExe, $Msi) | Where-Object { $_ -and (Test-Path $_) }
+    foreach ($f in $toSign) {
+      Write-Host ">> signing $(Split-Path -Leaf $f)"
+      & signtool sign /fd SHA256 /td SHA256 /tr $timestamp /f $env:ISDM_SIGN_PFX `
+        /p $env:ISDM_SIGN_PFX_PASSWORD /a $f
+      if ($LASTEXITCODE -ne 0) { throw "signtool failed on $f" }
+      & signtool verify /pa /v $f
+      if ($LASTEXITCODE -ne 0) { throw "signature does not verify on $f" }
+    }
+  } else {
+    Write-Host '>> no ISDM_SIGN_PFX: the MSI is unsigned (docs/SIGNING.md)'
   }
 }
 

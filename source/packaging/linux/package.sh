@@ -45,7 +45,7 @@ done
 tar -C "$OUT/image" -czf "$OUT/isdm-app-$VERSION-linux-$ARCH.tar.gz" \
   --transform "s,^isdm-app,isdm-app-$VERSION," isdm-app
 
-# The Flatpak bundle from the same image (private-docs/docs/flatpak.md).
+# The Flatpak bundle from the same image (PACKAGING.md §7.8).
 packaging/flatpak/build-flatpak.sh "$IMAGE" "$OUT/isdm-app-$VERSION-linux-$ARCH.flatpak" "$VERSION"
 
 echo

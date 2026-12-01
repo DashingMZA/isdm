@@ -3,7 +3,7 @@
 All notable changes to ISDM (Internet Supreme Download Manager by Don PELY).
 Releases live at <https://github.com/yourbossdonpely/isdm/releases>.
 
-## [Unreleased]
+## [v9.2.0-isdm] - 2026-12-02 — CI, signing, accessibility, licence
 
 - Engine version 9.1.0 (`app-version.json`).
 - Full troubleshooting guides for all 12 download errors, linked from the
@@ -11,6 +11,63 @@ Releases live at <https://github.com/yourbossdonpely/isdm/releases>.
 - Smoother progress display for downloads with unknown total size
   (indeterminate bar/ring, no stuck percentage).
 - README and build guide refreshed for v0.4.0.
+
+Added:
+
+- Insights: a **Failed** stat card and **Export CSV** of the whole history
+  (`Insights.failures`, `Insights.toCsv`).
+- Intel Mac DMG built by CI (`desktop-macos-intel` job, `macos-15-intel`).
+- Pull-request CI: the full Maven suite runs on every PR (`pr-tests.yml`).
+- `scripts/release-check.sh`: fails when a tag disagrees with `currentVersion`,
+  and writes `SHA256SUMS.txt` with `--checksums`.
+- `source/packaging/tools/translation-audit.sh`: coverage report per language.
+- Docs: `SECURITY.md`, `CONTRIBUTING.md`, `docs/SIGNING.md`, `docs/SMOKETEST.md`,
+  `docs/ACCESSIBILITY.md`, `docs/batch-downloader.md`, `docs/torrent.md`,
+  `docs/TRANSMUXER-PARITY.md`, plus rewritten `PACKAGING.md`/`APPCDS.md` and
+  `docs/class-list-recording.md`.
+
+Changed:
+
+- Accessibility: new `ISDM.accentText` (`#7A5E00` light, `#E8B923` dark) carries
+  gold **text** — the bright `#C9A227` was only 2.24:1 on light surfaces. Fills,
+  bands and icons keep the bright gold. Measured in `docs/ACCESSIBILITY.md`.
+- Icon-only download-row buttons now have tooltips and accessible names, so
+  hover text and screen readers agree.
+- Stale doc citations in the build scripts and `isdm.wxs` now point at files
+  that exist.
+
+Licensing:
+
+- ISDM is **GPL-3.0-or-later, Copyright (C) 2026 Don PELY** everywhere it is
+  stated: `LICENSE`, `ATTRIBUTION.md`, `README.md`, the About dialog, the Maven
+  POMs, the Linux copyright file and the Flatpak metadata.
+- The browser extensions are GPL-3.0-or-later too (store listing guidance
+  updated to say so).
+- No permissive-licence notice remains for ISDM: the upstream notice block is
+  gone, and the unused vendored Bootstrap/jQuery assets under `source/docs/`
+  were deleted. `ATTRIBUTION.md` now credits the XDM fork historically, without
+  carrying another licence for ISDM's own source.
+- `fonts/fa-LICENSE.txt` is now the SIL OFL 1.1 text alone, the licence that
+  covers the one Font Awesome file ISDM ships (`fa-brands-400.ttf`).
+- Third-party libraries and fonts keep their own licences (Apache-2.0, OFL);
+  they are used by ISDM, not part of it.
+
+Signing (prepared, switches on with secrets — `docs/SIGNING.md`):
+
+- macOS: the DMG is signed with a Developer ID identity, submitted to Apple's
+  notary service with an App Store Connect API key, `stapler`-stapled and checked
+  with `spctl` on both architectures. Without secrets the build stays ad-hoc
+  signed exactly as before.
+- Windows: `build-bundle.ps1` signs the MSI and the launcher with SignTool when
+  `ISDM_SIGN_PFX` is set; a manual-dispatch CI job builds and signs the MSI with
+  Azure Artifact Signing (formerly Trusted Signing).
+- Both paths are skipped, with a notice, while the secrets are absent.
+
+Housekeeping:
+
+- Removed the stale `isdm.zip`/`isdmb4.zip`/`isdmold.zip` archives, the leftover
+  WiX cache, the personal icon files and the empty `source;C/` folder from the
+  working tree.
 
 ## [v0.4.0-isdm] - 2026-11-30 — Insights and in-app updates
 
@@ -28,6 +85,8 @@ Added:
 Fixed:
 
 - Dead extension links and the broken sidebar support link.
+- Orphaned `TestContentRangeTotal` left behind by the Content-Range revert — it
+  made the suite red on `main`.
 - Installers now carry the full license text.
 
 Branding:

@@ -36,6 +36,7 @@ import javax.swing.JButton
 import javax.swing.JFrame
 import javax.swing.JLabel
 import javax.swing.JPanel
+import javax.swing.JFileChooser
 import javax.swing.JScrollPane
 import javax.swing.JTable
 import javax.swing.ListSelectionModel
@@ -51,14 +52,15 @@ import javax.swing.table.AbstractTableModel
  * copy); the poller stops when the window closes.
  */
 class InsightsWindow : JFrame() {
-    private val totalValue = statValue(AppTheme.accent)
+    private val totalValue = statValue(AppTheme.accentText)
     private val filesValue = statValue(CategoryStyle.SKY)
     private val finishedValue = statValue(CategoryStyle.EMERALD)
     private val activeValue = statValue(CategoryStyle.VIOLET)
+    private val failedValue = statValue(CategoryStyle.RED)
     private val liveGraph = LiveGraph()
     private val liveNow = JLabel().apply {
         font = font.deriveFont(Font.BOLD, 20f.px)
-        foreground = AppTheme.accent
+        foreground = AppTheme.accentText
     }
     private val bars = BarChart()
     private val donut = DonutChart()
@@ -94,6 +96,7 @@ class InsightsWindow : JFrame() {
             rowHeight = 22.px
             preferredScrollableViewportSize = scaledSize(200, 22 * 6)
         })))
+        val btnExport = JButton(text("LBL_EXPORT_CSV")).apply { addActionListener { exportCsv() } }
         val btnClose = JButton(text("LBL_CLOSE")).apply { addActionListener { dispose() } }
         rootPane.defaultButton = btnClose
         contentPane.layout = BorderLayout()
@@ -102,6 +105,8 @@ class InsightsWindow : JFrame() {
             border = ScaledEmptyBorder(0, 14, 12, 14)
             add(Box.createHorizontalBox().apply {
                 add(Box.createHorizontalGlue())
+                add(btnExport)
+                add(Box.createHorizontalStrut(8.px))
                 add(btnClose)
             })
         }, BorderLayout.SOUTH)
@@ -144,11 +149,28 @@ class InsightsWindow : JFrame() {
         }, BorderLayout.CENTER)
     }
 
-    private fun statCards() = JPanel(GridLayout(1, 4, 10.px, 0)).apply {
+    private fun statCards() = JPanel(GridLayout(1, 5, 10.px, 0)).apply {
         add(statCard(text("SM_TOTAL_DOWNLOADED"), totalValue, AppTheme.accent))
         add(statCard(text("SM_FILES"), filesValue, CategoryStyle.SKY))
         add(statCard(text("SM_FINISHED"), finishedValue, CategoryStyle.EMERALD))
         add(statCard(text("SM_ACTIVE_NOW"), activeValue, CategoryStyle.VIOLET))
+        add(statCard(text("SM_FAILED"), failedValue, CategoryStyle.RED))
+    }
+
+    /** Writes the whole history as CSV wherever the user points the file chooser. */
+    private fun exportCsv() {
+        val chooser = JFileChooser().apply {
+            dialogTitle = text("LBL_EXPORT_CSV")
+            selectedFile = java.io.File("isdm-insights.csv")
+        }
+        if (chooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) return
+        val target = chooser.selectedFile
+        val records = runCatching { AppContext.db.findAll { true } }.getOrDefault(emptyList())
+        runCatching { target.writeText(Insights.toCsv(records), Charsets.UTF_8) }
+            .onFailure { javax.swing.JOptionPane.showMessageDialog(this, it.message, text("LBL_ERROR"),
+                javax.swing.JOptionPane.ERROR_MESSAGE) }
+            .onSuccess { javax.swing.JOptionPane.showMessageDialog(this, target.absolutePath, text("LBL_EXPORT_CSV"),
+                javax.swing.JOptionPane.INFORMATION_MESSAGE) }
     }
 
     private fun livePanel() = JPanel(BorderLayout(0, 4.px)).apply {
@@ -191,6 +213,8 @@ class InsightsWindow : JFrame() {
         filesValue.text = totals.files.toString()
         finishedValue.text = totals.finished.toString()
         activeValue.text = totals.active.toString()
+        val failures = Insights.failures(records)
+        failedValue.text = (failures.count + failures.batchFiles).toString()
         bars.values = Insights.bytesPerDay(records, 14)
         val shares = Insights.byCategory(records, AppContext.config.categories)
         donut.shares = shares.map { it.bytes to categoryHue(it.categoryId) }

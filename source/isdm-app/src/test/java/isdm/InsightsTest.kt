@@ -28,11 +28,42 @@ class InsightsTest {
         status: RecordStatus = RecordStatus.FINISHED,
         categoryId: String? = null,
         speed: Float = 0f,
+        downloaded: Long? = null,
+        failedFiles: Int = 0,
     ) = DbRecord(
-        id = name.hashCode().toLong(), size = bytes, downloaded = bytes, progress = 100,
+        id = name.hashCode().toLong(), size = bytes, downloaded = downloaded ?: bytes, progress = 100,
         date = date, fileName = name, eta = 0, speed = speed, selected = false,
         status = status, downloadType = DownloadType.Http, categoryId = categoryId,
+        failedFiles = failedFiles,
     )
+
+    @Test
+    fun failuresCountErroredRecordsAndBatchFiles() {
+        val rs = listOf(
+            rec("ok.iso", 1000),
+            rec("bad.iso", 4000, status = RecordStatus.ERROR, downloaded = 1200),
+            rec("batch", 900, failedFiles = 3),
+        )
+        val f = Insights.failures(rs)
+        assertEquals(1, f.count, "errored records")
+        assertEquals(1200, f.bytes, "bytes fetched by the errored record")
+        assertEquals(3, f.batchFiles, "failed files inside a batch")
+    }
+
+    @Test
+    fun toCsvQuotesOnlyWhenNeededAndCoversEveryRow() {
+        val rs = listOf(rec("plain.iso", 10), rec("a,b \"quoted\".zip", 20))
+        val lines = Insights.toCsv(rs, separator = ';').lines().filter { it.isNotEmpty() }
+        assertEquals(3, lines.size, "header + two rows")
+        assertEquals(
+            "date;name;size;downloaded;progress;status;type;category", lines[0], "header",
+        )
+        assertTrue(lines[1].contains(";plain.iso;"), "an unquoted name stays as it is: ${lines[1]}")
+        assertTrue(
+            lines[2].contains("\"a,b \"\"quoted\"\".zip\""),
+            "separator and quotes are quoted and doubled: ${lines[2]}",
+        )
+    }
 
     @Test
     fun totalsCountFilesBytesAndStates() {

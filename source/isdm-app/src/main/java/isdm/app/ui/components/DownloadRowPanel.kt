@@ -154,21 +154,21 @@ class DownloadRowPanel(val root: JPanel = JPanel()) {
         val buttonContainer = Box.createHorizontalBox()
         buttonContainer.border = ScaledEmptyBorder(10, 0, 10, 0)
 
-        btnPause = createButton(RemixIcon.PAUSE_CIRCLE_LINE) {
+        btnPause = createButton(RemixIcon.PAUSE_CIRCLE_LINE, "MENU_PAUSE") {
             entry?.let {
                 Logger.info(it)
                 onPauseClick?.invoke(it)
             }
         }
-        btnResume = createButton(RemixIcon.PLAY_CIRCLE_LINE) {
+        btnResume = createButton(RemixIcon.PLAY_CIRCLE_LINE, "MENU_RESUME") {
             entry?.let {
                 Logger.info(it)
                 onResumeClick?.invoke(it)
             }
         }
-        btnDelete = createButton(RemixIcon.DELETE_BIN_LINE) { entry?.let { onDeleteClick?.invoke(it) } }
-        btnMenu = createButton(RemixIcon.MORE_2_FILL) { entry?.let { onMenuClick?.invoke(it) } }
-        btnOpenFolder = createButton(RemixIcon.FOLDER_6_LINE) { entry?.let { onOpenFolderClick?.invoke(it) } }
+        btnDelete = createButton(RemixIcon.DELETE_BIN_LINE, "TOOL_DELETE") { entry?.let { onDeleteClick?.invoke(it) } }
+        btnMenu = createButton(RemixIcon.MORE_2_FILL, "TW_MORE") { entry?.let { onMenuClick?.invoke(it) } }
+        btnOpenFolder = createButton(RemixIcon.FOLDER_6_LINE, "CTX_OPEN_FOLDER") { entry?.let { onOpenFolderClick?.invoke(it) } }
 
         pauseGap = Box.createRigidArea(scaledSize(5, 10))
         resumeGap = Box.createRigidArea(scaledSize(5, 10))
@@ -195,10 +195,18 @@ class DownloadRowPanel(val root: JPanel = JPanel()) {
         this.buttonContainer = buttonContainer
     }
 
-    private fun createButton(iconName: RemixIcon, e: ActionListener): JButton {
+    /**
+     * An icon-only row button. [labelKey] is the i18n key for its meaning: it becomes the tooltip and
+     * the accessible name, so hover and screen readers both say what the glyph does (the icons alone
+     * are not exposed). Keyboard users still reach the same actions through the row's menu.
+     */
+    private fun createButton(iconName: RemixIcon, labelKey: String, e: ActionListener): JButton {
         val btn = JButton(tileIcon(iconName, AppTheme.listButtonColor))
         btn.putClientProperty("JButton.buttonType", "toolBarButton")
         btn.isFocusable = false
+        val label = isdm.app.I8N.text(labelKey)
+        btn.toolTipText = label
+        btn.accessibleContext.accessibleName = label
         btn.addActionListener(e)
         buttonGlyphs[btn] = iconName
         return btn

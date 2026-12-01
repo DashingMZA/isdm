@@ -388,7 +388,7 @@
           </RegistryKey>
         </RegistryKey>
       </Component>
-      <!-- magnet: links and .torrent files (torrent.md 3e): registered as a choice only, never as the default.
+      <!-- magnet: links and .torrent files (docs/torrent.md \u00a73): registered as a choice only, never as the default.
            ISDM's own ProgIds, listed under Capabilities and RegisteredApplications so Windows offers ISDM in
            Default apps and "Open with"; Software\Classes\magnet and the .torrent default are left alone
            (another client's choice stays). OpenWithProgids adds ISDM to .torrent's "Open with" list. -->

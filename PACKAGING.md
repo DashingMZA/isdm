@@ -477,9 +477,20 @@ is rewritten on start.
 
 Current state: the MSI is **unsigned** (Windows shows "Unknown
 publisher"), the macOS bundle is **ad-hoc signed only** (first launch
-needs right-click → Open), and the Linux packages are unsigned. The
-plan (accounts, costs, CI wiring) lives in
-`docs/V1-RELEASE-PLAN.md` §2, not here.
+needs right-click → Open), and the Linux packages are unsigned.
+
+Both paths are **already wired** and switch on when the secrets exist:
+
+- macOS: `release.yml` imports the Developer ID certificate into a temporary
+  keychain and sets `ISDM_MAC_SIGN_IDENTITY`, which `build-bundle.sh` uses
+  instead of the ad-hoc `-s -` (hardened runtime + timestamp); the DMG is then
+  signed, notarized, stapled and Gatekeeper-assessed.
+- Windows: `build-bundle.ps1` signs the launcher and the MSI with SignTool when
+  `ISDM_SIGN_PFX` is set (after the BrowseDlg edit above); a manual-dispatch CI
+  job does the same with Azure Artifact Signing.
+
+Accounts, prices, secret names and eligibility: `docs/SIGNING.md`.
+The plan's own checklist: `docs/V1-RELEASE-PLAN.md` §2.
 
 Mechanics this file owns:
 
@@ -489,7 +500,9 @@ Mechanics this file owns:
   with the product name (§5.11): signing reads the 0409 one and
   rejects anything else.
 - On macOS, signing replaces step 4 of §6 (Developer ID + notarize +
-  staple) without changing the other steps.
+  staple) without changing the other steps. Notarize the **DMG**, not the
+  `.app`: notarytool does not accept a bare bundle, and Gatekeeper assesses the
+  container the user opens.
 
 ## 10. Versioning
 
@@ -542,13 +555,23 @@ cost); staleness is checked where the list was recorded.
 - Re-record when the JDK pin changes, when a list has no stamp, or
   when the dump reports the list out of sync.
 
-## Appendix: referenced docs that don't exist yet
+## Appendix: doc citations (resolved December 2026)
 
-These are cited from code or scripts but were never committed. Either
-write them or drop the references:
+These used to point at files that were never committed. Each now resolves:
 
-- `docs/batch-downloader.md` (cited by `Models.kt`).
-- `torrent.md` (cited by `isdm.wxs`).
-- `signpath.md` (cited by `build-bundle.ps1`).
-- `private-docs/docs/flatpak.md`, `private-docs/docs/transmuxer-ffmpeg-parity.md`
-  (cited by `build-flatpak.sh`, `ffparity/README.md`).
+- `docs/batch-downloader.md` (cited by `Models.kt`) — written.
+- `docs/torrent.md` §3 (cited by `isdm.wxs`) — written; the citation points
+  at the section that explains the ProgIds.
+- `build-bundle.ps1` used to cite `signpath.md`; it now points at
+  `docs/SIGNING.md`, the signing plan this repo actually has.
+- `private-docs/docs/flatpak.md` (cited by `build-flatpak.sh`, `linux/package.sh`,
+  `flatpak/finish-args`, the metainfo file) now cites §7.8 above.
+- `private-docs/docs/transmuxer-ffmpeg-parity.md` (cited by `tools/ffparity/`)
+  is `docs/TRANSMUXER-PARITY.md` — the decision table the harness's
+  `allow.json` rows name.
+
+Remaining `private-docs/` mentions in source comments (`ytdlp-download.md`,
+`linux-file-chooser.md`, `hls-size-estimate.md`, `ntlm.md`) are internal design
+notes that were never published; they are comments only, and the code beside
+them describes the behaviour. Either publish them or fold their content into
+`docs/` if contributors keep asking.

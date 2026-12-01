@@ -223,3 +223,56 @@ gh release edit vX.Y.Z --draft=false
 - Reconstructed from record-all.sh, record-common.sh, record-{liberica,jbr}.sh, record-windows.ps1,
   RecordServer.java (session() keys) and RecordingSession.kt (19 steps). Cited §§0, 0.1, 3.1 all resolve.
 - Removed from PACKAGING.md's missing-docs appendix.
+
+## 2026-12-02 — Engineering batch: CI, signing, accessibility, Insights, licence
+- **PR CI**: new `.github/workflows/pr-tests.yml` runs the full Maven suite on every
+  pull request to `main` (windows-latest, Temurin 25, toolchains.xml, SerialGC
+  `MAVEN_OPTS`, `-DskipTests=false`). Tags-only CI was how the SpeedLimiter and
+  AtomicIO regressions reached release day.
+- **Intel Mac DMG**: `release.yml` gained `desktop-macos-intel` (`macos-15-intel`,
+  `fetch-jdk.sh mac-x64`, same build + verify + attach steps as arm64).
+- **Signing (wired, secrets still needed)**: macOS jobs import a Developer ID
+  `.p12` into a throwaway keychain and set `ISDM_MAC_SIGN_IDENTITY`;
+  `build-bundle.sh` then signs with `--options runtime --timestamp` instead of
+  ad-hoc. New step signs the **DMG**, `notarytool submit --wait`, `stapler
+  staple`/`validate`, `spctl --assess` (fails unless `source=Notarized Developer
+  ID`). Windows: `build-bundle.ps1` signs launcher + MSI with SignTool when
+  `ISDM_SIGN_PFX` is set (after the BrowseDlg edit); a manual-dispatch
+  `desktop-windows` job builds and signs the MSI with Azure Artifact Signing
+  (formerly Trusted Signing). Details and prices: `docs/SIGNING.md`.
+  Research: Azure Artifact Signing ~$9.99/mo (paid sub required, individuals
+  US/CA only); SignPath Foundation free for OSS; Apple $99/yr, Account Holder
+  creates Developer ID certs.
+- **Tooling**: `scripts/release-check.sh` (tag vs `currentVersion` guard, plus
+  `--checksums <dir>` to write `SHA256SUMS.txt`), `scripts/contrast.sh` (WCAG
+  pairs), `source/packaging/tools/translation-audit.sh` (coverage per language).
+- **Insights**: `Insights.failures()` + `Insights.toCsv()`; the window gained a
+  Failed stat card and an Export CSV button. Tests: 2 new cases in
+  `InsightsTest` (7 total).
+- **yt-dlp auto-update**: new `ToolAutoUpdater` — at most once a day, on a
+  daemon thread, updates *only* tools already in ISDM's `tools` folder (never a
+  user-picked or system one), through `ToolInstaller` (hash + start check).
+  Wired from `AppMain`. New `ToolAutoUpdaterTest` (4 tests).
+- **Accessibility**: light-theme gold `#C9A227` measured 2.24:1 as text — new
+  `ISDM.accentText` (`#7A5E00` light = 5.68:1, `#E8B923` dark = 10.14:1) now
+  backs gold *text* (Insights stat value, live speed, sidebar support hover,
+  About repo link). Icon-only download-row buttons got tooltips + accessible
+  names. Written up in `docs/ACCESSIBILITY.md`.
+- **Docs**: `SECURITY.md`, `CONTRIBUTING.md`, `docs/SIGNING.md`,
+  `docs/SMOKETEST.md`, `docs/ACCESSIBILITY.md`, `docs/BUNDLE-SIZE.md` (measured:
+  101 MB .app = 63 MB runtime + 37 MB app), `docs/batch-downloader.md`,
+  `docs/torrent.md`, `docs/TRANSMUXER-PARITY.md`; stale `signpath.md` /
+  `private-docs/...` citations redirected to files that exist.
+- **Licence**: GPL-3.0-or-later, Copyright (C) 2026 Don PELY, stated in
+  `LICENSE`, `ATTRIBUTION.md`, `README.md`, the About dialog, `source/pom.xml`,
+  the Linux copyright file and Flatpak metadata; both extension zips now carry a
+  GPL `LICENSE`. Upstream permissive notice removed; vendored Bootstrap/jQuery
+  under `source/docs/` deleted (unused); `fonts/fa-LICENSE.txt` reduced to the
+  SIL OFL text that covers the one Font Awesome file shipped.
+- **Suite was red on `main`**: commit `9dd0a04` reverted the Content-Range
+  feature but left `TestContentRangeTotal`, which called the deleted
+  `getContentRangeTotal`. Deleted the orphan test (and the stale class in
+  `target/`). Full suite afterwards: **1,353 tests, 0 failures** (core 786,
+  capture 75, manager 44, app 448; 210 skipped, mostly live-network tests).
+- **Housekeeping**: removed `isdm.zip`, `isdmb4.zip`, `isdmold.zip`, the
+  `.wix/` cache and personal icon files, and the empty `source;C/` directory.

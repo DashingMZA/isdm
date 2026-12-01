@@ -1,5 +1,5 @@
 # HLS packagers the sites users download from are built on, to make MPEG-TS segments the way they do
-# (see private-docs/docs/transmuxer-ffmpeg-parity.md, "Where the streams come from"):
+# (see docs/TRANSMUXER-PARITY.md, "Where the streams come from"):
 #   nginx + nginx-vod-module  TS segments cut per request from MP4 files (tube sites)
 #   GPAC (gpac / MP4Box)      dasher with TS segments
 #   GStreamer                 hlssink2 (mpegtsmux)

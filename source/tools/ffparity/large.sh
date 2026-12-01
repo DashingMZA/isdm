@@ -1,6 +1,6 @@
 #!/bin/bash
 # Large parity cases shaped like the video-on-demand streams users download from tube sites (see
-# private-docs/docs/transmuxer-ffmpeg-parity.md, "Where the streams come from"). Same case layout as
+# docs/TRANSMUXER-PARITY.md, "Where the streams come from"). Same case layout as
 # cases.sh. About 1 GB of segments with the defaults.
 #   ./large.sh                ISDM_PARITY_CASES  where to put them (default: $TMPDIR/xdm-parity-cases)
 #   LARGE_SECONDS=600         length of the 1080p streams;  LONG_SECONDS=3600  the long low-resolution one

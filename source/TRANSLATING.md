@@ -6,6 +6,33 @@ don't need to send files to anyone.
 
 **Translation hosting is being set up. Until then, open an issue at https://github.com/yourbossdonpely/ISDM/issues if you want to help translate.**
 
+## Where the translations stand
+
+`bash source/packaging/tools/translation-audit.sh` prints the coverage of every
+language against `en.txt` (734 keys). The short version, 2026-12-01:
+
+| Coverage | Languages |
+|---|---|
+| 95% | `ko` |
+| 58–64% | most languages (`de`, `fr`, `es`, `ru`, `pt-br`, `zh-cn`, `zh-tw`, `tr`, `hr`, …) |
+| 12% | `ja` |
+| 3% or less | `am`, `kn`, `ta`, `si` |
+
+A key a file lacks shows in English, so these are usable — they simply have
+English gaps. The `--fail-under PCT` flag turns the audit into a gate (not wired
+into CI yet; the numbers above are the reason).
+
+### Getting Weblate live
+
+1. Create the Weblate project (free for libre projects) and add this repository
+   as a hosted component pointing at `source/isdm-app/src/main/resources/lang/`.
+2. Set English as the source language and `en.txt` as the base file.
+3. Enable Weblate's own checks (placeholders, duplicate keys, UTF-8) — they
+   mirror the build-time `LanguageFilesTest`.
+4. Turn on automatic translation of untranslated keys from English (optional).
+5. Replace the "being set up" line above with the project link, then update
+   `guide/app-build.md`.
+
 ## Translating on Weblate
 
 1. Open the project and sign in. You can use a GitHub, Google or email account.

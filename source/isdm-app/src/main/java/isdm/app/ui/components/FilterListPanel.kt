@@ -275,7 +275,7 @@ class FilterListPanel(
                 }
 
                 override fun mouseEntered(e: MouseEvent) {
-                    label.foreground = AppTheme.accent
+                    label.foreground = AppTheme.accentText
                 }
 
                 override fun mouseExited(e: MouseEvent) {
