@@ -141,10 +141,10 @@ License: GPL-3.0-or-later (see `LICENSE` and `ATTRIBUTION.md`).
 ## Known issues
 
 - Installers are **unsigned**: Windows shows "Unknown publisher", and
-  the macOS DMG is ad-hoc signed only (first launch needs right-click
-  → Open). Proper signing needs paid certificates (see
-  `docs/V1-RELEASE-PLAN.md`).
-- No Intel Mac DMG yet — Apple Silicon only.
+  the macOS DMGs are ad-hoc signed only (first launch needs right-click
+  → Open). The signing pipeline is wired on both platforms and switches on
+  as soon as the Developer ID / Azure Artifact Signing secrets exist (see
+  `docs/SIGNING.md`).
 - Browser extensions are not in the Chrome/Firefox stores yet: install
   from Settings → Browsers, or load the release zips by hand (Firefox
   needs Developer Edition or Nightly until the store listing ships).

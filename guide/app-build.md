@@ -276,3 +276,31 @@ gh release edit vX.Y.Z --draft=false
   capture 75, manager 44, app 448; 210 skipped, mostly live-network tests).
 - **Housekeeping**: removed `isdm.zip`, `isdmb4.zip`, `isdmold.zip`, the
   `.wix/` cache and personal icon files, and the empty `source;C/` directory.
+
+## 2026-12-02 — Release v9.2.0-isdm published
+- `currentVersion` 9.1.0 → **9.2.0** (`app-version.json`) so the in-app updater
+  sees this as newer than 9.1.0.
+- Tag `v9.2.0-isdm` pushed; `scripts/release-check.sh v9.2.0-isdm` passed before
+  the push (tag core == currentVersion).
+- **Windows**: `mvn -pl isdm-app -am package` (jar 36 MB) then
+  `build-bundle.ps1 -Type msi -Arch x64` with WiX 7.0.1 / JDK 25 →
+  `isdm-9.2.0-x64.msi`. No `ISDM_SIGN_PFX`, so the script skipped signing and
+  said so.
+- **Linux**: `build-linux.sh --skip-build` in Docker (Azul JDK per
+  `jdk.properties`) → `.deb` (75 MB), `.rpm` (75 MB), Arch `.pkg.tar.zst`
+  (73 MB), `.tar.gz` (74 MB), `.flatpak` (62 MB). All five verified present.
+- **macOS**: CI run [`46763165568`](https://github.com/yourbossdonpely/isdm/actions/runs/46763165568).
+  The Intel job succeeded first try; the **arm64 job was cancelled with zero
+  steps** after ~15 min in the queue (runner never assigned) — `gh run rerun
+  --job` re-queued it and it completed successfully. Both DMGs attached by CI.
+- **Assets on the release** (11): MSI, arm64 DMG, x64 DMG, .deb, .rpm, .zst,
+  tar.gz, flatpak, chrome zip, firefox zip, `SHA256SUMS.txt` (generated with
+  `release-check.sh --checksums` from the exact uploaded bytes, DMGs and zips
+  downloaded back from the release first so the hashes match what users get).
+- Release published (not a prerelease, marked latest):
+  https://github.com/yourbossdonpely/isdm/releases/tag/v9.2.0-isdm
+- Still unsigned: Windows MSI (no cert), macOS DMGs (ad-hoc), Linux packages.
+  Signing switches on with the secrets in `docs/SIGNING.md`; nothing else to do
+  in code.
+- Lesson for the next release: a queued macOS job can be cancelled before it
+  ever runs a step; re-running that single job is enough, no need to retag.
