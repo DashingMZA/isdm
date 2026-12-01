@@ -304,3 +304,23 @@ gh release edit vX.Y.Z --draft=false
   in code.
 - Lesson for the next release: a queued macOS job can be cancelled before it
   ever runs a step; re-running that single job is enough, no need to retag.
+
+## 2026-12-02 — Windows MSI rebuilt and licence content verified
+- Re-ran `build-bundle.ps1 -Type msi -Arch x64` (WiX 7.0.1, JDK 25) →
+  `isdm-9.2.0-x64.msi` (65 MB). Rebuild, not a re-upload: the installer carries
+  the same jar/module tree as the release.
+- **Licence page (WiX `WixUILicenseRtf`)**: `source/packaging/windows/gpl-3.0.rtf`
+  starts with `SPDX-License-Identifier: GPL-3.0-or-later`, then
+  `Copyright (C) 2026 Don PELY`, the three GPL paragraphs, then the full GPL v3
+  text. Verified **inside the built MSI bytes**: `Copyright (C) 2026 Don PELY`,
+  `SPDX-License-Identifier: GPL-3.0-or-later` and `GNU GENERAL PUBLIC LICENSE`
+  all present, and the permissive grant sentence ("Permission is hereby granted,
+  free of charge…") is absent.
+- **About dialog**: the class inside the packaged image says
+  `© 2026 Don PELY · GPL-3.0-or-later`, confirmed by extracting
+  `glob:**AboutDialog.class` from the image's `runtime/lib/modules` with
+  `jimage extract` and grepping the class for `Don PELY` / `GPL-3.0-or-later`.
+  The window title line is "Internet Supreme Download Manager by Don PELY 9.2.0".
+- Because the rebuild changed the MSI bytes, `ISDM-9.2.0.msi` was re-uploaded
+  with `--clobber` and `SHA256SUMS.txt` regenerated + re-uploaded so the
+  published hashes match the published file (msi = `1b6e6315…f102d`).
