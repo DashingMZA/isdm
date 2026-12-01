@@ -213,3 +213,8 @@ gh release edit vX.Y.Z --draft=false
   citation documented as removed.
 - Also newly present: `CHANGELOG.md`, `docs/help/errors/` guides (moved there from `source/` where the app
   links). V1 plan checkboxes updated.
+
+## 2026-12-01 — APPCDS.md rewritten (was never committed)
+- Reconstructed from the build scripts' dump/verify blocks, the `java.vm.info` "sharing" check in AppMain,
+  and the real `# isdm-jdk:` stamps in `packaging/cds/`. Sections 1-13; cited §§10, 12, 13 all resolve.
+- Removed from PACKAGING.md's missing-docs appendix.

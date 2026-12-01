@@ -547,8 +547,6 @@ cost); staleness is checked where the list was recorded.
 These are cited from code or scripts but were never committed. Either
 write them or drop the references:
 
-- `APPCDS.md` (§§10, 12, 13 cited: archive validation, GC
-  measurements, ZGC shared-memory numbers).
 - `docs/class-list-recording.md` (cited by `jdk.properties`,
   `build-bundle.*`, `build-linux.sh`, `fetch-jdk.sh`).
 - `docs/batch-downloader.md` (cited by `Models.kt`).
