@@ -16,8 +16,8 @@ continues at 10. See "Version story".)
   (AtomicIO read/write race) and fixed.
 - Shipped since v0.3.0: System Monitor (processes, memory, performance),
   per-page accents, gold primary buttons/bars/titles, CI release attach.
-- Still missing: CHANGELOG; PACKAGING.md (referenced by dozens of code
-  comments but absent); no installer signing anywhere (see below).
+- CHANGELOG.md and PACKAGING.md now exist (Dec 2026). Still missing:
+  installer signing anywhere (see below).
 
 ## Version story
 
@@ -50,7 +50,7 @@ match (e.g. `v9.1.0-isdm` for a preview), push tag.
       System Monitor 3 tabs, light + dark theme, restart (config persists).
 - [ ] `CHANGELOG.md`: write the stable entry (gold UI, System Monitor, installer
       matrix, known issues).
-- [ ] Decide: recover or rewrite the missing PACKAGING.md (or drop the references).
+- [x] Decide: recover or rewrite the missing PACKAGING.md — rewritten at repo root (never in history; reconstructed from the scripts).
 
 ### 2. Sign installers (needs user accounts + secrets — agent cannot do this part)
 

@@ -205,3 +205,11 @@ gh release edit vX.Y.Z --draft=false
 - Headline: Insights dashboard + in-app updater (releases download and install inside the app).
 - Engine `currentVersion` is `9.1.0` (`source/isdm-app/src/main/resources/app-version.json`);
   installer file names still carry `9.0.12`.
+
+## 2026-12-01 — PACKAGING.md rewritten (was never committed)
+- `git log --all -- '*PACKAGING.md'` empty: recovery impossible, rewrote from the ~50 code/script citations.
+- Root `PACKAGING.md`: sections 0-12 (build kits, runtime pins, MSI, macOS, Linux, per-user overrides,
+  signing, versioning, ISDM 8, class-list recording); every cited section exists, stale §5.7 heap-file
+  citation documented as removed.
+- Also newly present: `CHANGELOG.md`, `docs/help/errors/` guides (moved there from `source/` where the app
+  links). V1 plan checkboxes updated.
