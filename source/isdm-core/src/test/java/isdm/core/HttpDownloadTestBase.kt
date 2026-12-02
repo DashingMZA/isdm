@@ -243,9 +243,15 @@ class TestDownloadHost(
         initInfo = data
     }
 
+    /** The size and the percentage of every progress report, in order (see the unknown-size tests). */
+    val seenSizes: MutableList<Long> = java.util.concurrent.CopyOnWriteArrayList()
+    val seenProgress: MutableList<Int> = java.util.concurrent.CopyOnWriteArrayList()
+
     override fun onDownloadProgress(event: DownloadStatusInfo.ProgressInfo) {
         val n = event.segments.size
         maxSegmentsSeen.updateAndGet { if (n > it) n else it }
+        seenSizes.add(event.size)
+        seenProgress.add(event.progress)
     }
 
     override fun onAssembleStart(id: Long) {}

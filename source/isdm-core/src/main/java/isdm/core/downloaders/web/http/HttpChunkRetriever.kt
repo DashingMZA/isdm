@@ -88,9 +88,12 @@ class HttpChunkRetriever(
                         context.chunks[id]?.status?.compareAndSet(ChunkStatus.Ready, ChunkStatus.Downloading)
                         controller.onChunkConnected(
                             id,
-                            if (!context.init.get()) ChunkConfirmedData(
+                            // The first answer of this session, not of the download: a resume reports the
+                            // size and name it gets now (see [HttpTaskContext.initReported]).
+                            if (!context.initReported.getAndSet(true)) ChunkConfirmedData(
                                 resumeSupport = res.statusCode == 206,
                                 contentLength = res.contentLength,
+                                contentRangeTotal = res.contentRangeTotal,
                                 finalUrl = res.finalUrl,
                                 contentDisposition = res.contentDisposition,
                                 contentType = res.contentType,

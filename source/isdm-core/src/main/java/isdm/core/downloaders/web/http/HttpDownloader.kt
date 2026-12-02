@@ -10,6 +10,7 @@ import isdm.core.downloaders.web.SpeedLimiter
 import isdm.core.downloaders.web.loadState
 import isdm.core.network.http.HttpResponse
 import isdm.core.network.http.PoolingHttpClient
+import isdm.core.network.http.Range
 import isdm.core.network.http.impl.HttpClientImpl
 import isdm.core.storage.prepareForWriting
 import isdm.core.util.DownloadClock
@@ -180,6 +181,9 @@ class HttpDownloaderTask : ChunkController {
 //        this.config = config
 //        this.maxChunk = config.maxSegments
 //    }
+
+    /** Whether the one-shot size probe ran (see [probeTotalSize]); a second one would learn nothing. */
+    private val probeStarted = AtomicBoolean(false)
 
     /** Bytes written since the temp file was last forced to disk, when that was, and whether one is running. */
     private val unsyncedBytes = AtomicLong(0)
@@ -448,39 +452,101 @@ class HttpDownloaderTask : ChunkController {
         context.httpClient.close()
     }
 
+    /**
+     * The whole file's size when no header stated one. `Content-Length` is missing on chunked answers and
+     * on download endpoints that only size a file when asked for a range, which left the percentage stuck
+     * at 0 and the bar indeterminate for the whole download. One `Range: bytes=0-0` request answers with
+     * `Content-Range: bytes 0-0/<total>`; only its headers are read and the 1-byte body is dropped.
+     * The download itself keeps its single stream: the size is for the bar, the percentage and the ETA.
+     */
+    private fun probeTotalSize() {
+        val url = context.finalUrl ?: context.url
+        Logger.info("ISDM", "No Content-Length in the answer: probing the total size with a 1-byte range")
+        val response = try {
+            context.httpClient.getResponse(url, context.headers, context.cookie, Range(0, 0)).getOrNull()
+        } catch (e: Exception) {
+            Logger.info("ISDM", "Size probe failed: ${e.message}")
+            null
+        } ?: return
+        response.use { r ->
+            // A 206 states the total in Content-Range; a 200 to the ranged request is the whole file,
+            // whose own Content-Length is then the size.
+            val total = r.contentRangeTotal ?: r.contentLength?.takeIf { r.statusCode == 200 && it > 0 }
+            if (total == null || total <= 0) {
+                Logger.info("ISDM", "The server states no size either: progress stays indeterminate")
+                return
+            }
+            applyProbedSize(total)
+        }
+    }
+
+    /** Takes a probed size: the percentage, the ETA and the bar need it; the running stream does not change. */
+    private fun applyProbedSize(total: Long) {
+        context.write {
+            if (context.totalSize != null) return@write
+            context.totalSize = total
+            // One unbounded stream from byte 0: with the size known its piece covers the whole file,
+            // which is what the finished-file check compares the temp file against.
+            if (context.chunks.size == 1) context.chunks.values.first().length.set(total)
+            // Not saved: a state that already knows the size resumes without an init report, and the
+            // manager needs that report (file name, size) from the response it gets on resume. A resume
+            // whose answer has no size probes again instead.
+        }
+        Logger.info("ISDM", "Download size probed: $total bytes")
+    }
+
     override fun onChunkConnected(id: Long, data: ChunkConfirmedData?) {
-        if (!context.init.get() && data != null) {
+        if (data == null) {
             context.write {
-                context.totalSize = data.contentLength
-                data.contentLength?.let {
+                splitChuck(context.chunks)
+            }
+            return
+        }
+        context.write {
+            // [context.init] is saved with the state, so a resumed download already has it set while
+            // this session has reported nothing yet: the one-time setup and the report are separate.
+            val first = !context.init.get()
+            // A server without Content-Length (chunked, or an endpoint that only sizes a file when
+            // asked for a range) still states the whole size in Content-Range: take it when given.
+            val total = data.contentLength ?: data.contentRangeTotal
+            if (first) {
+                context.totalSize = total
+                total?.let {
                     context.chunks[id]?.length?.set(it)
                 }
                 context.validator = data.validator
                 context.contentType = data.contentType
                 context.init.set(true)
-                // Before the split below, which waits for it, and before this chunk opens the part file.
-                val size = data.contentLength
-                val filling = size != null && data.resumeSupport && needsAllocation(size)
-                if (filling) context.allocation.begin()
-                context.downloadHost.onDownloadInit(
-                    DownloadStatusInfo.InitInfo(
-                        id = context.id,
-                        url = data.finalUrl ?: context.url,
-                        isRedirect = data.isRedirect,
-                        fileSize = data.contentLength,
-                        contentDisposition = data.contentDisposition,
-                        contentType = data.contentType
-                    ),
-                    DownloadType.Http
-                )
-                splitChuck(context.chunks)
-                saveState()
-                if (filling) startAllocation()
+            } else if (context.totalSize == null && total != null) {
+                // A resumed session whose answer states the size at last.
+                context.totalSize = total
+                if (context.chunks.size == 1) context.chunks[id]?.length?.set(total)
             }
-        } else {
-            context.write {
-                splitChuck(context.chunks)
-            }
+            // Before the split below, which waits for it, and before this chunk opens the part file.
+            val size = context.totalSize
+            val filling = first && size != null && data.resumeSupport && needsAllocation(size)
+            if (filling) context.allocation.begin()
+            // Reported on the first answer of every session: a resume must tell the manager the file
+            // name and size the response it got now states, not the ones the state remembers.
+            context.downloadHost.onDownloadInit(
+                DownloadStatusInfo.InitInfo(
+                    id = context.id,
+                    url = data.finalUrl ?: context.url,
+                    isRedirect = data.isRedirect,
+                    fileSize = size,
+                    contentDisposition = data.contentDisposition,
+                    contentType = data.contentType
+                ),
+                DownloadType.Http
+            )
+            splitChuck(context.chunks)
+            saveState()
+            if (filling) startAllocation()
+        }
+        // Nothing in the headers said how big the file is: ask the server once for one byte and
+        // read the size from Content-Range, so the bar and percentage have something to show.
+        if (context.totalSize == null && probeStarted.compareAndSet(false, true)) {
+            Thread({ probeTotalSize() }, "isdm-size-probe").apply { isDaemon = true }.start()
         }
     }
 
@@ -838,6 +904,8 @@ class HttpDownloaderTask : ChunkController {
                 this.downloaded = progressTracker.totalDownloadedBytes
                 this.eta = progressTracker.eta
                 this.speed = progressTracker.downloadSpeed
+                // A size probed mid-download reaches the record through this, so the bar stops sweeping.
+                this.size = context.totalSize ?: 0
                 this.segments = progressTracker.segmentData
                 this.slots = progressTracker.slotData
             }

@@ -283,6 +283,7 @@ class HttpClientImpl @JvmOverloads constructor(
                 statusCode = response.code,
                 statusMessage = response.message,
                 contentLength = if (body.contentLength() > 0) body.contentLength() else null,
+                contentRangeTotal = ContentRange.total(response.headers.get("Content-Range")),
                 contentType = body.contentType()?.let { "${it.type}/${it.subtype}" }
                     ?: response.header("Content-Type"),
                 lastModifiedMillis = response.headers.getDate("Last-Modified")?.time,

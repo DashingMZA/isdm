@@ -358,3 +358,38 @@ disagree with the licence files.
 - Untested: the DMG's Info.plist could not be opened on Windows (UDZO image), so
   the macOS copyright is verified at the source (`--copyright` value) rather than
   read back from the built DMG.
+
+## 2026-12-02 — Total size and progress on servers that send no Content-Length
+Reported: on some sites the byte count climbs but the total is blank and the ring/percentage never
+moves until the file is done. Cause: the segmented HTTP path took the file size from the response's
+`Content-Length` only. A chunked answer has none, so `totalSize` stayed null for the whole transfer:
+`ProgressTracker` skips the percentage when the size is null, `DbRecord.size` stayed 0, and the ring
+looked frozen at 0%.
+- **`ContentRange`** (new, `core/network/http`): parses `bytes a-b/<total>` and `bytes */<total>`.
+  `HttpResponse.contentRangeTotal` exposes it, filled by the OkHttp client from the header.
+- **`HttpChunkRetriever`** passes it in `ChunkConfirmedData`; `HttpDownloader` takes
+  `contentLength ?: contentRangeTotal` as the total, so a server that answers `bytes=0-` with 206 but
+  no length now gives a real percentage (the case behind the report).
+- **Size probe**: with neither header, one `Range: bytes=0-0` request reads the total from its
+  headers (1-byte body dropped, one attempt, daemon thread `isdm-size-probe`). The stream is not
+  restarted or split; only `totalSize` and the single chunk's length are set.
+- **`ProgressInfo.size`** (new): carries a size learned mid-download to `DownloadManager`, which fills
+  `DbRecord.size` when it was 0 — that is what the row and the window plot.
+- **UI**: `ProgressWindow` sweeps the ring while the download runs (was keyed off `speed > 0`, which is
+  0 for the first second), and titles an unknown size `[ … ]` instead of `0%`. The row already showed
+  an indeterminate bar for `size <= 0`.
+- Tests: `ContentRangeTest` (4 cases) and `TestHttpUnknownSize` (chunked+ranges → size reaches the
+  record and the percentage moves; chunked+no ranges → completes with the size unknown, 0% → 100% at
+  the end). `TestDownloadHost` now records every progress report's size and percentage.
+- Untestable here: the probe against a real CDN that only sizes bounded ranges; covered by the mock
+  server contract (`Content-Range` on 206) instead.
+- Follow-up after the first suite run (2 failures in `TestHttpSegmentedDownload`):
+  - `unknownSize_neverSplits` encoded the old workaround ("the size is unknown, so keep one stream").
+    With the size now coming from `Content-Range`, a chunked server that *does* range is a normal sized
+    download: renamed to `unknownSizeWithRanges_learnsTheSizeAndSplits`, asserts the size reaches init
+    and more than one connection is used, content intact.
+  - `unknownSize_resumeGetsContentLength_completesAsSizedDownload` was a real bug I introduced:
+    `context.init` is saved with the state, so a resumed transfer never reported its first answer, and
+    the manager got no size. The report is now per session (`HttpTaskContext.initReported`, not saved)
+    while the one-time setup still keys off `init`; the probed size is no longer saved for the same
+    reason.

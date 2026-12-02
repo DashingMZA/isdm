@@ -3,6 +3,29 @@
 All notable changes to ISDM (Internet Supreme Download Manager by Don PELY).
 Releases live at <https://github.com/yourbossdonpely/isdm/releases>.
 
+## [v9.2.2-isdm] - 2026-12-02 — size and progress on servers that send none
+
+- **The total size is now read from `Content-Range`.** A chunked answer carries no `Content-Length`,
+  and the downloader used to keep the size unknown for the whole transfer: the row and the ring sat at
+  0% while the byte count climbed, and the file still finished. Ranged answers (`bytes a-b/<total>`,
+  including the `bytes */<total>` of a 416) now state the whole size, which drives the percentage, the
+  ETA and the bar.
+- **When no header has a size, one range probe asks for it.** After the first answer with neither
+  `Content-Length` nor `Content-Range`, ISDM sends a single `Range: bytes=0-0` request and reads the
+  total from its headers (the 1-byte body is dropped). The stream itself is untouched; the size reaches
+  the record through a new `ProgressInfo.size`, so the bar stops sweeping and starts counting.
+- **Progress is honest while the size is unknown.** The ring sweeps for as long as the download runs
+  (it used to key off the speed, which is 0 for the first second), the window title shows `[ … ]`
+  instead of a fake `0%`, and the row shows the bytes and speed it does know.
+- **A chunked server that supports ranges is now split** like any other sized download: the size that
+  comes from `Content-Range` makes that safe, where before it had to stay one stream.
+- **A resume reports its size again.** `init` is saved with the state, so a resumed download used to
+  skip its first report; the first answer of every session now reaches the manager with the name and
+  size it states.
+- Tests: `ContentRangeTest` (parser), `TestHttpUnknownSize` (a chunked server with ranges gets a
+  percentage that moves; one with neither completes with the size unknown), and
+  `TestHttpSegmentedDownload.unknownSizeWithRanges_learnsTheSizeAndSplits`.
+
 ## [v9.2.1-isdm] - 2026-12-02 — Copyright holder corrected everywhere
 
 - Every source file header now reads `// Copyright (C) 2026 Don PELY` with

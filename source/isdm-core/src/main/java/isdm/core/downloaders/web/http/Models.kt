@@ -22,6 +22,8 @@ import java.util.concurrent.locks.ReentrantReadWriteLock
 data class ChunkConfirmedData(
     val resumeSupport: Boolean,
     val contentLength: Long?,
+    /** The whole size from `Content-Range`, for a server whose answer has no `Content-Length`. */
+    val contentRangeTotal: Long? = null,
     val finalUrl: String?,
     val contentDisposition: String?,
     val contentType: String?,
@@ -91,6 +93,12 @@ data class HttpTaskContext(
     val id: Long,
     val chunks: MutableMap<Long, Chunk>,
     val init: AtomicBoolean,
+    /**
+     * Whether this session has already reported its first answer to the host. [init] survives a resume
+     * (it is saved with the state), so a resumed download would otherwise never tell the manager the
+     * size and name the response it got; this one is per session and never saved.
+     */
+    val initReported: AtomicBoolean = AtomicBoolean(false),
     var totalSize: Long?,
     var downloaded: AtomicLong,
     var url: String,

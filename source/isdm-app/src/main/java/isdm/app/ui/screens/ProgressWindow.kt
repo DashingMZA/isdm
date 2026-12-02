@@ -156,7 +156,8 @@ class ProgressWindow(val id: Long) : JFrame() {
         val retryAt = record?.retryAt?.takeIf { it > System.currentTimeMillis() && !assembling }
         lblStat.text = files?.let { batchFilesText(it) } ?: text(if (assembling) "STAT_ASSEMBLING" else "DWN_TITLE")
         lblFileName.text = fileName
-        title = "[ $prg% ] $fileName"
+        // No size from the server (and no probe answer): a percentage would be a lie, so show none.
+        title = if (size > 0) "[ $prg% ] $fileName" else "[ … ] $fileName"
         textBuf.clear()
         if (assembling) {
             textBuf.append(text("STAT_ASSEMBLING") + " " + prg + "%")
@@ -195,7 +196,10 @@ class ProgressWindow(val id: Long) : JFrame() {
             lblStat4.text = "---"
         }
         this.prg.value = prg
-        this.prg.tick(size > 0, speed > 0)
+        // Unknown size: the ring sweeps for as long as the download runs. It used to key off the speed,
+        // which is 0 for the first second and whenever the average is not recomputed yet, so the ring
+        // sat still and looked frozen next to a byte count that kept climbing.
+        this.prg.tick(size > 0, runState == RunState.RUNNING)
         // Not decided by [assembling]: that is the record's status now, and the download's last update (all
         // slots finished) often reaches this thread after the status has already turned to assembling.
         showSegments(segData, slots)

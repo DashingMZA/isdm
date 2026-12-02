@@ -338,6 +338,11 @@ sealed interface DownloadStatusInfo {
 
     data class ProgressInfo(
         var id: Long = 0,
+        /**
+         * The file's total size once it is known, 0 while unknown. Lets the record (and the bar) pick up a
+         * size the download only learned after it started, e.g. from a Content-Range probe.
+         */
+        var size: Long = 0,
         var progress: Int = 0,
         var speed: Float = 0.0f,
         var eta: Long = 0,

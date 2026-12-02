@@ -99,11 +99,12 @@ class TestHttpSegmentedDownload : HttpDownloadTestBase() {
     }
 
     /**
-     * Range support but no Content-Length: the size is unknown, so the download must stay one stream
-     * even though more segments are allowed.
+     * Range support but no Content-Length. The size comes from the 206's Content-Range, so this is a
+     * normal sized download that may split: the segments ask for bounded ranges, which this server
+     * serves, and the file still adds up byte for byte.
      */
     @Test
-    fun unknownSize_neverSplits() {
+    fun unknownSizeWithRanges_learnsTheSizeAndSplits() {
         val bytes = randomData(2 * 1024 * 1024, seed = 16)
         val ep = server.register("/nolen", Endpoint(bytes, plan = {
             ConnPlan(omitContentLength = true, throttleChunk = 64 * 1024, throttleSleepMs = 5)
@@ -112,7 +113,8 @@ class TestHttpSegmentedDownload : HttpDownloadTestBase() {
 
         awaitSuccess(host)
         assertDownloaded(host, bytes)
-        assertEquals(1, ep.connCount.get(), "a download of unknown size was split")
+        assertEquals(bytes.size.toLong(), host.initInfo?.fileSize, "the size came from Content-Range")
+        assertTrue(ep.connCount.get() > 1, "a sized download should use more than one connection")
     }
 
     /**

@@ -17,6 +17,13 @@ interface HttpResponse : AutoCloseable {
     val statusCode: Int
     val statusMessage: String
     val contentLength: Long?
+
+    /**
+     * The whole file's size when the response carries `Content-Range` (`bytes a-b/<total>`); see
+     * [ContentRange]. A 206's [contentLength] is only this part's length, and a chunked 200 has none
+     * at all, so this is how the size of a file is learned from a server that does not send one.
+     */
+    val contentRangeTotal: Long? get() = null
     val contentDisposition: String?
     val contentType: String?
     /** The Last-Modified header as epoch milliseconds, or null if absent or unparseable. */
@@ -32,6 +39,7 @@ class HttpResponseImpl(
     override val statusCode: Int,
     override val statusMessage: String,
     override val contentLength: Long?,
+    override val contentRangeTotal: Long? = null,
     override val contentType: String?,
     override val lastModifiedMillis: Long?,
     override val inputStream: InputStream,

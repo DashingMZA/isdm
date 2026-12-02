@@ -287,6 +287,9 @@ class DownloadManager(
                         it.eta = event.eta
                         it.torrent = event.torrent
                         it.retryAt = event.retryAt
+                        // A size the engine only learned after the download started (a Content-Range probe,
+                        // where the server sent no Content-Length): fill it in so the bar shows a percentage.
+                        if (event.size > 0 && it.size <= 0) it.size = event.size
                         size = it.size
                         fileName = it.fileName
                     }
