@@ -324,3 +324,37 @@ gh release edit vX.Y.Z --draft=false
 - Because the rebuild changed the MSI bytes, `ISDM-9.2.0.msi` was re-uploaded
   with `--clobber` and `SHA256SUMS.txt` regenerated + re-uploaded so the
   published hashes match the published file (msi = `1b6e6315…f102d`).
+
+## 2026-12-02 — Copyright holder corrected; release v9.2.1-isdm published
+GPL-3.0 for Don PELY was already the declared licence (LICENSE, ATTRIBUTION,
+README, About dialog, POMs, WiX licence RTF, Linux copyright, Flatpak
+`project_license`, extension zips). This pass fixed the places that still named
+the previous maintainer or another entity, which made the shipped installers
+disagree with the licence files.
+- **274 source files**: header `// Copyright 2026 Subhra Das Gupta` →
+  `// Copyright (C) 2026 Don PELY` + `// SPDX-License-Identifier: GPL-3.0-or-later`.
+  `mvn -pl isdm-app -am package` clean afterwards.
+- **macOS bundle**: `build-bundle.sh` `COPYRIGHT` was
+  `Copyright (c) Subhra Das Gupta` (drove `NSHumanReadableCopyright` in the
+  bundle's Info.plist and the DMG metadata) → `Copyright (C) 2026 Don PELY`.
+- **Windows**: `build-bundle.ps1` `$Vendor` was `Subhra Das Gupta` (jpackage
+  `--vendor`, i.e. the publisher shown in Apps & features) → `Don PELY`.
+- **Flatpak/AppStream**: `developer/name` and `developer_name` were
+  "ISDM contributors" → `Don PELY`.
+- Deliberately kept: `subhra74/libtorrent-binary` URLs + hashes in
+  `binaries.lock` (real download locations) and the legacy AppX package name
+  `56617subhra74.XtremeDownloadManager-XDM` in `isdm.wxs` (used to detect and
+  remove the old XDM store app). Neither is an attribution.
+- Version 9.2.0 → **9.2.1** so the updater offers the corrected build.
+- Rebuilds: MSI (WiX 7.0.1) 65 MB; Linux .deb 72 MB, .rpm 72 MB, .zst 70 MB,
+  tar.gz 71 MB, flatpak 60 MB; macOS DMGs from CI run
+  [`46771864853`](https://github.com/yourbossdonpely/isdm/actions/runs/46771864853)
+  (arm64 + Intel both succeeded first time).
+- Verification inside the 9.2.1 MSI: `Copyright (C) 2026 Don PELY` present,
+  `SPDX-License-Identifier: GPL-3.0-or-later` present, `GNU GENERAL PUBLIC
+  LICENSE` present, `Subhra Das Gupta` **absent**.
+- Release published (not a prerelease, latest, 11 assets incl. `SHA256SUMS.txt`):
+  https://github.com/yourbossdonpely/isdm/releases/tag/v9.2.1-isdm
+- Untested: the DMG's Info.plist could not be opened on Windows (UDZO image), so
+  the macOS copyright is verified at the source (`--copyright` value) rather than
+  read back from the built DMG.
