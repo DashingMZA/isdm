@@ -43,7 +43,7 @@ Latest release tag: `v0.4.0-isdm` (published on GitHub; earlier: `v0.1.0-isdm`, 
   `ISDM-9.0.12-universal-portable.zip` (14M, jar + README.txt).
 
 ## 2026-11-28 — Tags + GitHub release
-- `git tag -a v0.1.0-isdm -m "ISDM v0.1.0-isdm: gold rebrand + Windows installer (9.0.12 engine)"`
+- `git tag -a v0.1.0-isdm -m "ISDM v0.1.0-isdm: gold theme + Windows installer (9.0.12 engine)"`
   + `git push origin v0.1.0-isdm`.
 - `gh release create` timed out uploading ~170M at once; retried per-file
   `gh release upload v0.1.0-isdm <file> --clobber` — all 4 succeeded.

@@ -84,7 +84,7 @@ Theme data lives in FlatLaf properties — see `branding/isdm-gold-light.propert
 
 ## Build from source
 
-Requirements: JDK 25 (Maven toolchain) + Maven. Same as upstream.
+Requirements: JDK 25 (Maven toolchain) + Maven.
 
 ```bash
 # 1. Point Maven at JDK 25
@@ -115,7 +115,7 @@ Linux `.deb` / `.rpm` / Arch / `.tar.gz` / `.flatpak`, `SHA256SUMS.txt`, Chrome 
 extension zips. The portable `isdm-app.jar` is also attached: it is an *advanced* option
 for anyone who already has JDK 25, not an installer — use the installers above.)
 
-Earlier milestones: `v0.1.0-isdm` (rebrand + gold preview), `v0.2.0-isdm` (first full installer set), `v0.3.0-isdm` (System Monitor preview).
+Earlier milestones: `v0.1.0-isdm` (first preview, gold look), `v0.2.0-isdm` (first full installer set), `v0.3.0-isdm` (System Monitor preview).
 
 Release plan:
 

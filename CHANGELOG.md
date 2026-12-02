@@ -166,7 +166,7 @@ Fixed:
 - Full suite green on Windows for the first time: 1,326 tests,
   0 failures.
 
-## [v0.1.0-isdm] - 2026-11-28 — Gold rebrand preview
+## [v0.1.0-isdm] - 2026-11-28 — Gold preview
 
 Added:
 

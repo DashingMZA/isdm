@@ -1,6 +1,6 @@
 # ISDM Gold UI Plan — premium gold + black, multicolor icons
 
-Goal: same proven layout as upstream, completely unique gold look. No pixel-copy of old gray UI.
+Goal: the established layout, completely unique gold look. No pixel-copy of old gray UI.
 
 ## 1. Palette
 

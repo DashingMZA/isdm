@@ -263,19 +263,12 @@ would otherwise reboot by itself:
   Windows offers ISDM in Default apps / Open with) and
   `OpenWithProgids`; another client's defaults stay untouched.
 
-### 5.5 Scope conflicts and the Store predecessor
+### 5.5 Scope conflicts
 
 - Launch conditions block installs that would leave two ISDMs fighting
   over port 8597: no per-user install beside a per-machine one, and no
   per-machine install while the installing user has a per-user one
   (uninstalled from Settings → Apps first).
-- The predecessor app from the Microsoft Store (same port 8597) is
-  found by its package family folder; an extra wizard page offers to
-  remove it (ticked by default, including quiet installs unless
-  `REMOVESTOREISDM=0`). Removal runs deferred + impersonated just
-  before InstallFinalize: it ends the old app and deletes its data
-  (not imported; downloaded files stay). Failure is ignored — both
-  apps then compete for the port.
 
 ### 5.6 File times and AppCDS
 
@@ -320,8 +313,7 @@ earlier still wins and is left alone.
 
 ### 5.10 Installer UI
 
-`WixUI_InstallDir` (license → folder → firewall options → ready) plus
-the old-Store page when the predecessor is found (§5.5) and an
+`WixUI_InstallDir` (license → folder → firewall options → ready) and an
 unelevated "Launch ISDM" on the last page (the target is set on Finish
 from the folder the user chose, and runs as the logged-in user even
 from an elevated msiexec). The Change button opens a **modern folder
@@ -522,8 +514,7 @@ only; harmless). Full story: `docs/V1-RELEASE-PLAN.md`.
 
 - Linux: the packages `replaces`/`conflicts` `xdman` and `xdman_gtk`,
   ISDM 8's deb names — installing ISDM 9 removes them.
-- Windows: the Microsoft Store predecessor is removed by the flow in
-  §5.5; a 9.0.1-named shortcut is cleaned up on install (§5.2).
+- Windows: a 9.0.1-named shortcut is cleaned up on install (§5.2).
 - Settings and download lists are **not** imported; downloaded files
   stay where they are.
 
