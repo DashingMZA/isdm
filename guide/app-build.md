@@ -393,3 +393,10 @@ looked frozen at 0%.
     the manager got no size. The report is now per session (`HttpTaskContext.initReported`, not saved)
     while the one-time setup still keys off `init`; the probed size is no longer saved for the same
     reason.
+- Released as **v9.2.2** (`currentVersion` bumped, tag `v9.2.2-isdm`): MSI via WiX 7, five Linux
+  packages in Docker, both DMGs from CI run 46783543215 (4m54s, both arches green first time).
+- Disk: the flatpak step failed with `min-free-space-percent '3%' would be exceeded` (C: had 21 GB of
+  704 GB; 3% is 21.1 GB). Cleared only regenerable output — old `build/dist` artifacts (all published on
+  GitHub), old `source/build/dist` MSIs, `build/dist/universal`, and the Docker builder cache — which
+  took free space to 23 GB, and the flatpak built. Worth watching: this machine is at 97% full, so the
+  next flatpak build may need the same cleanup.
