@@ -757,3 +757,31 @@ LBL_ERROR=Error
 BROWSER_EXT_INSTALLED_TITLE=Extension downloaded for %s
 BROWSER_EXT_FAILED_TITLE=Extension download failed
 BROWSER_EXT_FAILED=ISDM could not download the extension. Grab it by hand:
+
+# Menu bar and menu items. These were missing from the English file (every locale inherited the hole),
+# so the app drew the raw keys: a menu bar reading "MENU_FILE  MENU_DOWNLOAD  MENU_TOOLS  MENU_HELP"
+# and items like "MENU_ADD_URL" instead of words.
+MENU_FILE=File
+MENU_DOWNLOAD=Download
+MENU_TOOLS=Tools
+MENU_HELP=Help
+MENU_ADD_URL=Add URL
+MENU_VIDEO_DWN=Video download
+MENU_DELETE_DWN=Delete download
+MENU_DELETE_COMPLETED=Delete completed
+MENU_EXPORT=Export downloads
+MENU_IMPORT=Import downloads
+MENU_OPTIONS=Options
+MENU_LANG=Language
+MENU_SPEED_LIMITER=Speed limiter
+MENU_MEDIA_CONVERTER=Media converter
+MENU_BROWSER_INT=Browser integration
+DESC_Q_TITLE=Queue
+MENU_CONTENTS=Contents
+MENU_HOME_PAGE=Home page
+LBL_SUPPORT_PAGE=Support page
+LBL_REPORT_PROBLEM=Report a problem
+LBL_TRANSLATE=Translate ISDM
+LBL_OPTIMIZE_NETWORK=Optimize network
+CTX_COPY_FILE=Copy file
+CTX_SAVE_AS=Save as

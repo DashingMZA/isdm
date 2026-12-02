@@ -3,6 +3,13 @@
 All notable changes to ISDM (Internet Supreme Download Manager by Don PELY).
 Releases live at <https://github.com/yourbossdonpely/isdm/releases>.
 
+## [Unreleased]
+
+- **Menus showed raw keys.** 24 labels had no English text (`MENU_FILE`, `MENU_DOWNLOAD`,
+  `MENU_TOOLS`, `MENU_HELP`, the items under them, and `DESC_Q_TITLE`), so the menu bar and the
+  File/Download/Tools/Help menus drew `MENU_ADD_URL` instead of "Add URL" and so on. Every locale
+  inherited the hole; the English values are now in `lang/en.txt`.
+
 ## [v9.2.2-isdm] - 2026-12-02 — size and progress on servers that send none
 
 - **The total size is now read from `Content-Range`.** A chunked answer carries no `Content-Length`,
