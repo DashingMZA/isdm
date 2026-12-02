@@ -68,7 +68,7 @@ class EbmlReader(private val raf: RandomAccessFile) {
         }
     }
 
-    fun readString(len: Int): String = String(readBytes(len), Charsets.UTF_8).trimEnd('')
+    fun readString(len: Int): String = String(readBytes(len), Charsets.UTF_8).trimEnd('\u0000')
 
     fun readBytes(len: Int): ByteArray {
         val b = ByteArray(len)
