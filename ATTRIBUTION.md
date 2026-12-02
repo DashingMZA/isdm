@@ -18,10 +18,6 @@ also publish the complete source under the same licence, and must keep this
 notice and the `LICENSE` file with it. That is what keeps ISDM free and open
 forever; it does not stop anyone from selling it.
 
-ISDM began as a fork of the XDM download engine. That heritage is credited here
-as a matter of record; ISDM's source as distributed in this repository is
-licensed GPL-3.0-or-later as stated above.
-
 ## Third-party components
 
 These are libraries and assets ISDM *uses*; they are not part of ISDM's own

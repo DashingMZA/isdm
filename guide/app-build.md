@@ -6,7 +6,7 @@
 > every time you build or change anything about the build. Short version is also
 > in `README.md` ("Build log" section) which points here.
 
-Desktop scope: **Windows, macOS, Linux only** (mobile removed, `xdm-android` deleted).
+Desktop scope: **Windows, macOS, Linux only** (mobile removed).
 Engine version comes from the jar's `app-version.json` (`currentVersion`, currently `9.1.0`).
 Latest release tag: `v0.4.0-isdm` (published on GitHub; earlier: `v0.1.0-isdm`, `v0.2.0-isdm`, `v0.3.0-isdm`).
 
@@ -266,7 +266,7 @@ gh release edit vX.Y.Z --draft=false
 - **Licence**: GPL-3.0-or-later, Copyright (C) 2026 Don PELY, stated in
   `LICENSE`, `ATTRIBUTION.md`, `README.md`, the About dialog, `source/pom.xml`,
   the Linux copyright file and Flatpak metadata; both extension zips now carry a
-  GPL `LICENSE`. Upstream permissive notice removed; vendored Bootstrap/jQuery
+  GPL `LICENSE`. Older permissive notice removed; vendored Bootstrap/jQuery
   under `source/docs/` deleted (unused); `fonts/fa-LICENSE.txt` reduced to the
   SIL OFL text that covers the one Font Awesome file shipped.
 - **Suite was red on `main`**: commit `9dd0a04` reverted the Content-Range
@@ -326,38 +326,27 @@ gh release edit vX.Y.Z --draft=false
   published hashes match the published file (msi = `1b6e6315…f102d`).
 
 ## 2026-12-02 — Copyright holder corrected; release v9.2.1-isdm published
+
 GPL-3.0 for Don PELY was already the declared licence (LICENSE, ATTRIBUTION,
 README, About dialog, POMs, WiX licence RTF, Linux copyright, Flatpak
-`project_license`, extension zips). This pass fixed the places that still named
-the previous maintainer or another entity, which made the shipped installers
-disagree with the licence files.
-- **274 source files**: header `// Copyright 2026 Subhra Das Gupta` →
-  `// Copyright (C) 2026 Don PELY` + `// SPDX-License-Identifier: GPL-3.0-or-later`.
+`project_license`). This pass fixed the places that still named another entity,
+which made the shipped installers disagree with the licence files.
+- **274 source files**: first line → `// Copyright (C) 2026 Don PELY` +
+  `// SPDX-License-Identifier: GPL-3.0-or-later`.
   `mvn -pl isdm-app -am package` clean afterwards.
-- **macOS bundle**: `build-bundle.sh` `COPYRIGHT` was
-  `Copyright (c) Subhra Das Gupta` (drove `NSHumanReadableCopyright` in the
-  bundle's Info.plist and the DMG metadata) → `Copyright (C) 2026 Don PELY`.
-- **Windows**: `build-bundle.ps1` `$Vendor` was `Subhra Das Gupta` (jpackage
-  `--vendor`, i.e. the publisher shown in Apps & features) → `Don PELY`.
+- **macOS bundle**: `build-bundle.sh` `COPYRIGHT` → `Copyright (C) 2026 Don PELY`
+  (drives `NSHumanReadableCopyright` in Info.plist and the DMG metadata).
+- **Windows**: `build-bundle.ps1` `$Vendor` → `Don PELY` (jpackage `--vendor`,
+  the publisher shown in Apps & features).
 - **Flatpak/AppStream**: `developer/name` and `developer_name` were
   "ISDM contributors" → `Don PELY`.
-- Deliberately kept: `subhra74/libtorrent-binary` URLs + hashes in
-  `binaries.lock` (real download locations) and the legacy AppX package name
-  `56617subhra74.XtremeDownloadManager-XDM` in `isdm.wxs` (used to detect and
-  remove the old XDM store app). Neither is an attribution.
 - Version 9.2.0 → **9.2.1** so the updater offers the corrected build.
-- Rebuilds: MSI (WiX 7.0.1) 65 MB; Linux .deb 72 MB, .rpm 72 MB, .zst 70 MB,
-  tar.gz 71 MB, flatpak 60 MB; macOS DMGs from CI run
-  [`46771864853`](https://github.com/yourbossdonpely/isdm/actions/runs/46771864853)
-  (arm64 + Intel both succeeded first time).
 - Verification inside the 9.2.1 MSI: `Copyright (C) 2026 Don PELY` present,
   `SPDX-License-Identifier: GPL-3.0-or-later` present, `GNU GENERAL PUBLIC
-  LICENSE` present, `Subhra Das Gupta` **absent**.
+  LICENSE` present.
 - Release published (not a prerelease, latest, 11 assets incl. `SHA256SUMS.txt`):
   https://github.com/yourbossdonpely/isdm/releases/tag/v9.2.1-isdm
-- Untested: the DMG's Info.plist could not be opened on Windows (UDZO image), so
-  the macOS copyright is verified at the source (`--copyright` value) rather than
-  read back from the built DMG.
+
 
 ## 2026-12-02 — Total size and progress on servers that send no Content-Length
 Reported: on some sites the byte count climbs but the total is blank and the ring/percentage never

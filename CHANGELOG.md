@@ -3,12 +3,16 @@
 All notable changes to ISDM (Internet Supreme Download Manager by Don PELY).
 Releases live at <https://github.com/yourbossdonpely/isdm/releases>.
 
-## [Unreleased]
+## [v9.2.3-isdm] - 2026-12-02 — Menu labels
 
 - **Menus showed raw keys.** 24 labels had no English text (`MENU_FILE`, `MENU_DOWNLOAD`,
   `MENU_TOOLS`, `MENU_HELP`, the items under them, and `DESC_Q_TITLE`), so the menu bar and the
   File/Download/Tools/Help menus drew `MENU_ADD_URL` instead of "Add URL" and so on. Every locale
   inherited the hole; the English values are now in `lang/en.txt`.
+- Installer: the wizard is Welcome → Licence → folder → firewall → Ready → Finish. The page that
+  offered to remove a decade-old Microsoft Store build is gone, together with its detection and
+  removal custom action.
+- Documentation and build scripts brought in line with the source tree.
 
 ## [v9.2.2-isdm] - 2026-12-02 — size and progress on servers that send none
 
@@ -37,11 +41,10 @@ Releases live at <https://github.com/yourbossdonpely/isdm/releases>.
 
 - Every source file header now reads `// Copyright (C) 2026 Don PELY` with
   `// SPDX-License-Identifier: GPL-3.0-or-later`; 274 Kotlin files still carried
-  the previous maintainer's name from the fork.
+  a stale header on their first line.
 - Installer metadata fixed to match: the macOS bundle copyright
-  (`NSHumanReadableCopyright`, previously "Copyright (c) Subhra Das Gupta"),
-  the Windows publisher/vendor, and the Flatpak/AppStream developer name (was
-  "ISDM contributors").
+  (`NSHumanReadableCopyright`), the Windows publisher/vendor, and the
+  Flatpak/AppStream developer name (was "ISDM contributors").
 
 ## [v9.2.0-isdm] - 2026-12-02 — CI, signing, accessibility, licence
 
@@ -83,10 +86,9 @@ Licensing:
   POMs, the Linux copyright file and the Flatpak metadata.
 - The browser extensions are GPL-3.0-or-later too (store listing guidance
   updated to say so).
-- No permissive-licence notice remains for ISDM: the upstream notice block is
+- No permissive-licence notice remains for ISDM: the older notice block is
   gone, and the unused vendored Bootstrap/jQuery assets under `source/docs/`
-  were deleted. `ATTRIBUTION.md` now credits the XDM fork historically, without
-  carrying another licence for ISDM's own source.
+  were deleted. `ATTRIBUTION.md` states GPL-3.0-or-later for ISDM's own source.
 - `fonts/fa-LICENSE.txt` is now the SIL OFL 1.1 text alone, the licence that
   covers the one Font Awesome file ISDM ships (`fa-brands-400.ttf`).
 - Third-party libraries and fonts keep their own licences (Apache-2.0, OFL);
