@@ -3,6 +3,12 @@
 All notable changes to ISDM (Internet Supreme Download Manager by Don PELY).
 Releases live at <https://github.com/yourbossdonpely/isdm/releases>.
 
+## [v9.2.4-isdm] - 2026-12-03 — Installer docs
+
+- Documents the installer as it exists (wizard pages, per-user and
+  per-machine scope, firewall option). No code changes: the binaries
+  match v9.2.3.
+
 ## [v9.2.3-isdm] - 2026-12-02 — Menu labels
 
 - **Menus showed raw keys.** 24 labels had no English text (`MENU_FILE`, `MENU_DOWNLOAD`,
@@ -191,3 +197,7 @@ License: GPL-3.0-or-later (see `LICENSE` and `ATTRIBUTION.md`).
   from Settings → Browsers, or load the release zips by hand (Firefox
   needs Developer Edition or Nightly until the store listing ships).
 - Linux packages are unsigned.
+- Reported, under diagnosis: on some servers a download's counted bytes
+  can run past the file size (progress over 100%, extra bytes fetched).
+  A fix with a regression test follows in the next patch once the log
+  confirms the path.
