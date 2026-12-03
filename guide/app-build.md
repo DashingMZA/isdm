@@ -389,3 +389,10 @@ looked frozen at 0%.
   GitHub), old `source/build/dist` MSIs, `build/dist/universal`, and the Docker builder cache — which
   took free space to 23 GB, and the flatpak built. Worth watching: this machine is at 97% full, so the
   next flatpak build may need the same cleanup.
+
+## 2026-12-03 — v9.2.4 (installer docs; binaries match v9.2.3)
+- Gate: isdm-core suite green (788 run, 0 failures, 0 errors, 203 platform-skipped). First attempt exited 1
+  with all 89 classes green — harness/JVM death, not a test failure; clean on re-run with full log.
+- `currentVersion` 9.2.3 → 9.2.4, tag `v9.2.4-isdm`. CHANGELOG: v9.2.4 entry + known-issue line for the
+  reported over-100% over-download (under diagnosis, fix follows with the user's log).
+- Plan: MSI via WiX 7 + five Linux packages in Docker locally; both DMGs + extension zips from CI on the tag.
