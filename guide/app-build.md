@@ -396,3 +396,9 @@ looked frozen at 0%.
 - `currentVersion` 9.2.3 → 9.2.4, tag `v9.2.4-isdm`. CHANGELOG: v9.2.4 entry + known-issue line for the
   reported over-100% over-download (under diagnosis, fix follows with the user's log).
 - Plan: MSI via WiX 7 + five Linux packages in Docker locally; both DMGs + extension zips from CI on the tag.
+- Outcome: all 11 assets published. Flatpak beat the 3% free-space rule (C: 9.4 GB) by running
+  `build-flatpak.sh` unmodified with its work dir on the container fs (`/tmp`, 946 GB free) and copying
+  the bundle out — same script, identical output. CI arm64 job was cancelled twice while queued; a full
+  `gh run rerun` rebuilt it green. `latest` needed ~10 min to settle after publish. Lesson: verify
+  SHA256SUMS by re-downloading (a stale `$env:TEMP` copy nearly shipped), and use `curl.exe`, never the
+  `curl` alias (PS 5.1 `Invoke-WebRequest` mangles redirect checks).
